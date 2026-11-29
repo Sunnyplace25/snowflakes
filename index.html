@@ -1152,7 +1152,7 @@ function sfShare(anchor) {
   </script>
 
   <!-- Sweet Encore 特設バナー（2026-11-28 ユーザー「デイリーの更新に特設バナー」「ショーケースの時と同じ」）。
-       表示：12/1 0:00〜12/31 24:00（日本時間）。連載 12/11〜12/25 毎日20時・全15話。状態は日付で自動 -->
+       表示：11/29 0:00〜12/31 24:00（日本時間・11/29 前倒し）。連載 12/11〜12/25 毎日20時・全15話。状態は日付で自動 -->
   <style>
     #banner-sweet { display: none; max-width: 680px; margin: 0 auto 16px; }
     /* 画像は夜のスタジオ（小雪）。文字は下側の暗い帯に載せる */
@@ -1195,7 +1195,7 @@ function sfShare(anchor) {
     function t(x) { return Date.parse(x); }
     function update() {
       var now = Date.now();
-      var vis = now >= t('2026-12-01T00:00:00+09:00') && now < t('2027-01-01T00:00:00+09:00');
+      var vis = now >= t('2026-11-29T00:00:00+09:00') && now < t('2027-01-01T00:00:00+09:00');   // 2026-11-29 ユーザー「もうスイートアンコールの告知カード出そう」で 12/1 から前倒し
       box.style.display = vis ? 'block' : 'none';
       if (!vis) return;
       var n = 0; for (var i = 0; i < 15; i++) if (now >= t('2026-12-' + (11 + i) + 'T20:00:00+09:00')) n++;

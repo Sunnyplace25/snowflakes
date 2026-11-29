@@ -23,7 +23,9 @@
 
   function card(w, root, showDates) {
     return '<article class="sc-card' + (w.image ? ' has-img' : '') + '">' +
-      (w.image ? '<div class="sc-card-img"><img src="' + esc(root + w.image) + '" alt="' + esc(w.title) + '" loading="lazy"' + (w.imagePos ? ' style="object-position:' + esc(w.imagePos) + '"' : '') + '></div>' : '') +
+      (w.image ? (w.imageFit === 'contain'   // 2026-11-29 文字入りの縦長画像を切らずに見せる（背景に同じ画像をぼかして敷く）
+        ? '<div class="sc-card-img sc-fit"><img class="sc-fit-bg" src="' + esc(root + w.image) + '" alt="" aria-hidden="true" loading="lazy"><img class="sc-fit-fg" src="' + esc(root + w.image) + '" alt="' + esc(w.title) + '" loading="lazy"></div>'
+        : '<div class="sc-card-img"><img src="' + esc(root + w.image) + '" alt="' + esc(w.title) + '" loading="lazy"' + (w.imagePos ? ' style="object-position:' + esc(w.imagePos) + '"' : '') + '></div>') : '') +
       '<div class="sc-meta">' + (w.kind ? '<span class="sc-kind">' + esc(w.kind) + '</span>' : '') +
         (showDates && w.date ? '<span>' + esc(w.date) + '</span>' : '') + (w.eps ? '<span>' + esc(w.eps) + '</span>' : '') + '</div>' +
       '<h3 class="sc-title">' + esc(w.title) + '</h3>' +
