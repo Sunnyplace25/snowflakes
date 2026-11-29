@@ -1953,7 +1953,7 @@ In One Sky
       tracks: ['mada-natteru', 'nigai-purin'] },
 
     // Sweet Encore（DistroKid 初・配信日 2026-12-25。announce で配信日前から「配信予定」として出す。Spotify・Amazon の URL は配信後に追加）
-    { id: 'sweet-encore', title: 'Sweet Encore', sub: 'Shining', type: 'single', artists: ['snowflakes'], status: 'public', announce: true,
+    { id: 'sweet-encore', title: 'Sweet Encore', sub: 'Shining', type: 'single', artists: ['snowflakes'], status: 'public', hiRes: true, announce: true,
       releaseDate: '2026-12-25', jacket: 'Discography/sweet_encore.webp',
       tracks: ['sweet-encore', 'shining'] },
 

@@ -90,6 +90,8 @@
     #se-toast.is-show { opacity: 1; }
     /* 告知動画（YouTube ショート・縦）2026-11-29 */
     .movie { max-width: 340px; margin: 0 auto; }
+    /* ハイレゾのバッジ（ディスコグラフィと同じ形）2026-11-29 */
+    .hires { display: inline-flex; align-items: center; font-family: 'Cormorant Garamond', serif; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; line-height: 1; padding: 4px 9px 3px; border-radius: 3px; color: #d9c79a; border: 1px solid rgba(217,199,154,0.45); background: rgba(217,199,154,0.06); vertical-align: middle; margin-left: 8px; }
     .movie-frame { position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 18px 50px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.06); }
     .movie-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .movie-note { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
@@ -168,7 +170,7 @@
       <img src="../../Discography/sweet_encore.webp" alt="シングル『Sweet Encore』ジャケット" loading="lazy">
       <div>
         <p class="card-kind">テーマ曲</p>
-        <p class="card-title">『Sweet Encore』</p>
+        <p class="card-title">『Sweet Encore』<span class="hires" title="ハイレゾ配信対応">Hi-Res</span></p>
         <p class="card-kind">Snow flakes ／ 2026年12月25日 配信予定</p>
         <p class="card-go">楽曲ページへ →</p>
       </div>
