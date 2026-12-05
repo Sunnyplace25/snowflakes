@@ -211,7 +211,7 @@ if (!window.__SE_LOCK) {
   // SIDE STORY の一覧（開いた話はそのページへ）
   function renderAcc() {
     const acc = document.getElementById('acc');
-    acc.innerHTML = eps.map((e, i) => '<div class="acc-item" data-i="' + i + '"><button class="acc-head"><span class="no">EPISODE ' + e.no + '</span><span class="t">' + esc(e.title) + '</span><span class="ic">' + (i < opened ? '▶' : '🔒') + '</span></button>'
+    acc.innerHTML = eps.map((e, i) => '<div class="acc-item" data-i="' + i + '"><button class="acc-head"><span class="no">EPISODE ' + e.no + '</span><span class="t">' + (i < opened ? esc(e.title) : '') + '</span><span class="ic">' + (i < opened ? '▶' : '🔒') + '</span></button>'
       + '<div class="acc-body"><p class="locked">🔒 まだ開いていません。<br>フォトギャラリーで、1 か所の写真 3 枚に ♡ を押すと開きます。</p></div></div>').join('');
     acc.querySelectorAll('.acc-item').forEach(it => {
       const i = +it.dataset.i, h = it.querySelector('.acc-head');

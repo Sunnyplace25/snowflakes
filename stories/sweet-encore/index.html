@@ -270,8 +270,8 @@
     var SIDE = ['それぞれの夜', '開演前の街', 'この街に響く音'], open = now >= at || /[?&]preview=1/.test(location.search);   // 確認用：?preview=1 で公開後の形を見る
     var side = '<li class="side"><details><summary><span class="ep-no">幕間</span><span class="ep-title">オフィシャルサイト SWEETs 限定<small>函館 SIDE STORY・全 3 話<span class="sp-br"></span>ギャラリーを見て鍵を手に入れよう！</small></span><span class="ep-date">' + (open ? '' : '12月12日 12:00 公開') + '</span><span class="ep-go acc" aria-hidden="true">▾</span></summary><ol class="side-eps">'
       + SIDE.map(function (t, k) { return open
-        ? '<li><a href="../../sweets/hakodate/side.html?ep=' + (k + 1) + '"><span class="ep-no">' + LOCK(hasKey || k < opened) + 'Episode ' + (k + 1) + '</span><span class="ep-title">' + t + '</span><span class="ep-go" aria-hidden="true">→</span></a></li>'
-        : '<li><div class="soon"><span class="ep-no">' + LOCK(hasKey || k < opened) + 'Episode ' + (k + 1) + '</span><span class="ep-title">' + t + '</span></div></li>'; }).join('')
+        ? '<li><a href="../../sweets/hakodate/side.html?ep=' + (k + 1) + '"><span class="ep-no">' + LOCK(hasKey || k < opened) + 'Episode ' + (k + 1) + '</span><span class="ep-title">' + ((hasKey || k < opened) ? t : '') + '</span><span class="ep-go" aria-hidden="true">→</span></a></li>'
+        : '<li><div class="soon"><span class="ep-no">' + LOCK(hasKey || k < opened) + 'Episode ' + (k + 1) + '</span><span class="ep-title"></span></div></li>'; }).join('')   /* 公開前は題を出さない（2026-12-05） */
       + '</ol></details></li>';
     return row + side;
   }).join('');
