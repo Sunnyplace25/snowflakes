@@ -1,0 +1,4 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- api hinata-chat hayatecchi-lp.html hayatecchi-thanks.html support-lp.html sweets/live-spring-archive.html sweets/live-summer-archive.html vercel.json package.json"
+}
