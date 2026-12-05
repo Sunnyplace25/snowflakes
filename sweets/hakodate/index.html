@@ -129,11 +129,12 @@
 <script>
   // 公開前のロック：2026年12月12日 12:00（幕間の入口と同じ）までは「公開前」の画面だけ出す（確認用：?preview=1）
   window.__SE_LOCK = Date.now() < Date.parse('2026-12-12T12:00:00+09:00') && !/[?&]preview=1/.test(location.search);
+  // 2026-12-05 ユーザー「フォトギャラリーは OPEN でいい・ポスター画像だけ見えるように・あとは 12 日 12 時から」
+  //   → 公開前はページを開けて、ポスターだけ見せる。写真・鍵・SIDE STORY は 12/12 12:00 から（本体のスクリプトは動かさない）
   if (window.__SE_LOCK) document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('main, .lb, .toast, .unlock').forEach(e => e.remove());
-    const m = document.createElement('main'); m.style.cssText = 'position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;font-family:"Noto Serif JP",serif;';
-    m.innerHTML = '<p style="font-family:Cormorant Garamond,serif;letter-spacing:.35em;color:#f9a8d4;font-size:13px">SWEET ENCORE — HAKODATE</p><p style="font-size:22px;letter-spacing:.12em">オフィシャルサイト SWEETs 限定</p><p style="font-size:15px;opacity:.8;line-height:2">2026年12月12日 12:00 公開</p><a href="../../stories/sweet-encore/" style="margin-top:10px;color:inherit;border:1px solid #f9a8d4;border-radius:999px;padding:10px 22px;text-decoration:none;font-size:13px">Sweet Encore へ戻る</a>';
-    document.body.appendChild(m);
+    ['#keybar', '#gprog', '#groups', '#side', '.lb', '.toast', '.unlock'].forEach(q => document.querySelectorAll(q).forEach(e => e.remove()));
+    const lead = document.querySelector('.lead'); if (lead) lead.innerHTML = 'オフィシャルサイト SWEETs 限定<br>函館ツアーの写真と SIDE STORY は<br><b style="font-weight:400;color:#f9a8d4">2026年12月12日 12:00</b> から公開します。';
+    const po = document.querySelector('.poster'); if (po) po.insertAdjacentHTML('afterend', '<p style="text-align:center;color:#cbd5e1;font-size:13px;line-height:2;margin-top:4px">写真は 12月12日 12:00 から見られます。</p>');
   });
 </script>
 </head>

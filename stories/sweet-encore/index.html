@@ -221,11 +221,11 @@
   </section>
   <script>
     (function () {
+      // 2026-12-05 ユーザー「フォトギャラリーは OPEN でいい」→ 枠は今からリンク。12/12 12:00 までは「ポスター公開中」
       var open = Date.now() >= Date.parse('2026-12-12T12:00:00+09:00') || /[?&]preview=1/.test(location.search);
-      if (!open) return;
       var c = document.getElementById('gal-card'), a = document.createElement('a');
       a.className = 'card'; a.href = '../../sweets/hakodate/'; a.innerHTML = c.innerHTML; c.replaceWith(a);
-      a.querySelector('#gal-go').textContent = 'ギャラリーへ →';
+      a.querySelector('#gal-go').textContent = open ? 'ギャラリーへ →' : 'ポスター公開中・写真は 12月12日 12:00 から →';
     })();
   </script>
 </main>
