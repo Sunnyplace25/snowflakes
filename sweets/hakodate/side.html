@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>函館 SIDE STORY | Snow flakes SWEETs</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+  <script src="../../snow.js"></script>
+  <!-- 2026-12-05 Sweet Encore HP 限定 SIDE STORY（函館）全 3 話。函館ギャラリーを全部見ると鍵がもらえて読める（鍵：localStorage se-hakodate-key）。確認用は ?preview=1 -->
+  <style>
+    /* 2026-12-05 ユーザー「なろうとおなじような白背景に黒がいい」→ 読むページは白地に黒文字（雪は出さない） */
+    :root { --bg:#ffffff; --text:#222222; --muted:#666666; --card:rgba(0,0,0,0.03); --border:rgba(0,0,0,0.12); --sweets:#d14d8f; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--bg); color:var(--text); font-family:'Noto Serif JP',serif; font-weight:300; min-height:100vh; }
+    #snow { display:none; }
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:16px 40px; background:rgba(255,255,255,0.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+    nav a { color:var(--muted); text-decoration:none; font-size:13px; letter-spacing:.08em; }
+    nav a:hover { color:var(--sweets); }
+    .nav-label { font-family:'Cormorant Garamond',serif; letter-spacing:.3em; color:var(--sweets); font-size:13px; }
+    main { position:relative; z-index:1; max-width:720px; margin:0 auto; padding:110px 24px 80px; }
+    .eyebrow { font-family:'Cormorant Garamond',serif; letter-spacing:.35em; color:var(--sweets); font-size:13px; text-align:center; }
+    h1 { text-align:center; font-weight:300; font-size:28px; letter-spacing:.12em; margin:10px 0 6px; }
+    .sub { text-align:center; color:var(--muted); font-size:13px; letter-spacing:.08em; }
+    .tabs { display:flex; gap:8px; justify-content:center; margin:34px 0 26px; flex-wrap:wrap; }
+    .tabs button { background:var(--card); border:1px solid var(--border); color:var(--muted); padding:10px 16px; border-radius:999px; font-family:inherit; font-size:13px; cursor:pointer; letter-spacing:.06em; }
+    .tabs button.on { border-color:var(--sweets); color:var(--text); background:rgba(209,77,143,0.08); }
+    .ep-title { text-align:center; font-weight:400; font-size:20px; letter-spacing:.14em; margin:8px 0 28px; }
+    .ep-title small { display:block; font-family:'Cormorant Garamond',serif; color:var(--sweets); letter-spacing:.3em; font-size:12px; margin-bottom:6px; }
+    .body p { line-height:2.1; font-size:15.5px; margin:0 0 1.05em; text-align:justify; white-space:pre-wrap; }
+    /* セットリストのカード（2026-12-05 ユーザー「ライブのセットリストのカードのような見た目」「各曲のリンク」） */
+    .setlist { margin:2.2em auto; max-width:380px; border:1px solid rgba(0,0,0,.18); border-radius:14px; padding:26px 24px 18px; background:#fafafa; }
+    .setlist .tour { text-align:center !important; font-family:'Cormorant Garamond',serif; font-size:13px !important; letter-spacing:.24em; color:#777; line-height:1.6 !important; margin:0 !important; }
+    .setlist h4 { text-align:center; font-family:'Cormorant Garamond',serif; font-weight:400; font-size:24px; letter-spacing:.35em; margin:4px 0 14px; padding-bottom:12px; border-bottom:1px solid rgba(0,0,0,.12); }
+    .setlist h5 { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:14px; letter-spacing:.35em; color:#888; margin:14px 0 4px; text-align:center; }
+    .setlist ol { list-style:none; margin:0; padding:0; }
+    .setlist li { display:flex; gap:14px; align-items:baseline; padding:5px 0; border-bottom:1px dotted rgba(0,0,0,.1); }
+    .setlist li:last-child { border-bottom:0; }
+    .setlist .no { width:3.2em; flex-shrink:0; color:#999; font-family:'Cormorant Garamond',serif; font-size:14px; text-align:right; }
+    .setlist a { color:#222; text-decoration:none; font-size:15.5px; letter-spacing:.04em; }
+    .setlist a:hover { color:#b04e7b; }
+    .setlist .soon { color:#444; font-size:15.5px; letter-spacing:.04em; }
+    .setlist .soon small { font-size:11px; color:#999; margin-left:4px; letter-spacing:0; }
+    .setlist a.pl { display:block; margin:16px 0 0; text-align:center; background:#222; color:#fff; border-radius:999px; padding:10px; font-size:14px; letter-spacing:.08em; }
+    .setlist a.pl:hover { background:#b04e7b; color:#fff; }
+    .setlist .hint { text-align:center !important; font-size:11px !important; color:#999; margin:12px 0 0 !important; line-height:1.6 !important; }
+    .body p.sep { text-align:center; color:var(--muted); letter-spacing:.4em; margin:1.6em 0; }
+    .lock { text-align:center; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:44px 24px; margin-top:36px; }
+    .lock .ic { font-size:34px; }
+    .lock p { color:var(--muted); line-height:2; font-size:14px; margin-top:12px; }
+    .lock a { display:inline-block; margin-top:18px; color:var(--text); border:1px solid var(--sweets); border-radius:999px; padding:10px 22px; text-decoration:none; font-size:13px; letter-spacing:.08em; }
+    .pager { display:flex; justify-content:space-between; margin-top:44px; gap:12px; }
+    .pager button { flex:1; background:none; border:1px solid var(--border); color:var(--muted); padding:12px; border-radius:12px; font-family:inherit; cursor:pointer; font-size:13px; }
+    .pager button:disabled { opacity:.3; cursor:default; }
+    @media (max-width:600px) { nav { padding:14px 16px; } main { padding:96px 16px 64px; } .body p { font-size:15px; } }
+  </style>
+<script>
+  // 公開前のロック：2026年12月12日 12:00（幕間の入口と同じ）までは「公開前」の画面だけ出す（確認用：?preview=1）
+  window.__SE_LOCK = Date.now() < Date.parse('2026-12-12T12:00:00+09:00') && !/[?&]preview=1/.test(location.search);
+  if (window.__SE_LOCK) document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('main, .lb, .toast, .unlock').forEach(e => e.remove());
+    const m = document.createElement('main'); m.style.cssText = 'position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;font-family:"Noto Serif JP",serif;';
+    m.innerHTML = '<p style="font-family:Cormorant Garamond,serif;letter-spacing:.35em;color:#f9a8d4;font-size:13px">SWEET ENCORE — HAKODATE</p><p style="font-size:22px;letter-spacing:.12em">オフィシャルサイト SWEETs 限定</p><p style="font-size:15px;opacity:.8;line-height:2">2026年12月12日 12:00 公開</p><a href="../../stories/sweet-encore/" style="margin-top:10px;color:inherit;border:1px solid #f9a8d4;border-radius:999px;padding:10px 22px;text-decoration:none;font-size:13px">Sweet Encore へ戻る</a>';
+    document.body.appendChild(m);
+  });
+</script>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<nav>
+  <a href="./index.html#side">← 函館ツアーへ</a>
+  <span class="nav-label">SIDE STORY</span>
+</nav>
+<main>
+  <p class="eyebrow">SWEET ENCORE — HAKODATE</p>
+  <h1>函館 SIDE STORY</h1>
+  <p class="sub">オフィシャルサイト限定・全 3 話</p>
+  <div id="area"></div>
+</main>
+<script src="side_stories.js"></script>
+<script>
+if (!window.__SE_LOCK) {
+  const KEY = 'se-hakodate-key';
+  // 曲ごとの YouTube Music のリンク（わかった曲から '曲名': 'https://music.youtube.com/watch?v=…' と入れる。入っていない曲は YouTube Music の検索に飛ぶ）
+  const SONG_LINKS = {
+  };
+  // セットリストの再生リスト（YouTube Music・ことりさんが作ったら URL を入れる。空のあいだはボタンを出さない）
+  const PLAYLIST = 'https://music.youtube.com/playlist?list=PLeRc5OMY3W3Q';   // 「Snow flakes – Winter Tour 2026【Sweet Encore】」（2026-12-05 ことりさん作成）
+  const eps = window.SE_SIDE_STORIES || [];
+  const qs = new URLSearchParams(location.search);
+  let unlocked = qs.has('preview');
+  try { unlocked = unlocked || localStorage.getItem(KEY) === '1'; } catch {}
+  // 2026-12-05 1 話ずつ開く形に（se-hakodate-open＝開いた話の数）
+  let opened = 0; try { opened = +(localStorage.getItem('se-hakodate-open') || 0); } catch {}
+  const canRead = (i) => unlocked || i < opened;
+  const area = document.getElementById('area');
+  const esc = (s) => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  function render(i) {
+    if (!canRead(i)) {
+      area.innerHTML = '<div class="lock"><div class="ic">🔒</div><p>この話はまだ開いていません。<br>函館ツアーのフォトギャラリーで写真に ♡ を押してください。<br>1 か所の写真 3 枚に ♡ を押すごとに、1 話ずつ開きます。</p><a href="./index.html">フォトギャラリーへ</a></div>';
+      return;
+    }
+    const e = eps[i];
+    const paras = e.body.split(/\n\s*\n/).map(p => p.replace(/^\n+|\n+$/g, '')).filter(p => p.length);
+    // セットリスト（「… TOUR … at …」の次が「SET LIST」）から次の ◇ まではカードにして、曲名を YouTube Music へのリンクにする（2026-12-05）
+    const ytm = (t) => SONG_LINKS[t] || 'https://music.youtube.com/search?q=' + encodeURIComponent('Snow flakes ' + t);
+    // まだ配信前の曲は「（2026年12月25日公開）」を付けてリンクにしない。公開日を過ぎたら自動で消えてリンクになる（2026-12-05 ユーザー）
+    const UPCOMING = { 'Sweet Encore': ['2026-12-25T00:00:00+09:00', '2026年12月25日公開'] };
+    const item = (line) => { const m = line.trim().match(/^((?:EN\.)?\d+)\s+(.+)$/); if (!m) return ''; const t = m[2].trim(), up = UPCOMING[t];
+      if (up && Date.now() < Date.parse(up[0])) return '<li><span class="no">' + m[1] + '</span><span class="soon">' + esc(t) + '<small>（' + up[1] + '）</small></span></li>';
+      return '<li><span class="no">' + m[1] + '</span><a href="' + ytm(t) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + '</a></li>'; };
+    const isSep = (p) => /^[\s　]*◇[\s　]*$/.test(p);
+    const blocks = [];
+    for (let k = 0; k < paras.length; k++) {
+      if (/TOUR/.test(paras[k]) && /SET ?LIST/i.test(paras[k + 1] || '')) {
+        let h = '<div class="setlist"><p class="tour">' + esc(paras[k].trim()) + '</p><h4>SET LIST</h4>';
+        k += 2;
+        for (; k < paras.length && !isSep(paras[k]); k++) h += /^ENCORE$/i.test(paras[k].trim()) ? '<h5>ENCORE</h5>' : '<ol>' + paras[k].split('\n').map(item).join('') + '</ol>';
+        blocks.push('<div class="setwrap">' + h + (PLAYLIST ? '<a class="pl" href="' + PLAYLIST + '" target="_blank" rel="noopener noreferrer">▶ このセットリストを通して聴く</a>' : '') + '<p class="hint">曲名を押すと YouTube Music で聴けます</p></div></div>');
+        k--; continue;
+      }
+      blocks.push(isSep(paras[k]) ? '<p class="sep">◇</p>' : `<p>${esc(paras[k])}</p>`);
+    }
+    area.innerHTML =
+      `<h2 class="ep-title"><small>EPISODE ${e.no}</small>${esc(e.title)}</h2>` +
+      '<div class="body">' + blocks.join('') + '</div>' +
+      `<div class="pager"><button data-i="${i - 1}" ${i === 0 ? 'disabled' : ''}>← 前の話</button><button data-i="${i + 1}" ${i === eps.length - 1 ? 'disabled' : ''}>次の話 →</button></div>`;
+    area.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { const j = +b.dataset.i; if (j >= 0 && j < eps.length) { location.href = 'side.html?ep=' + (j + 1) + (qs.has('preview') ? '&preview=1' : ''); } });
+  }
+  render(Math.min(eps.length, Math.max(1, +qs.get('ep') || 1)) - 1);
+}
+</script>
+</body>
+</html>

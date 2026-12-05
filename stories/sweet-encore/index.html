@@ -70,6 +70,20 @@
     .eps a { transition: background .2s; }
     .eps a:hover { background: rgba(243,210,139,0.05); }
     .eps .soon { color: var(--muted); }
+    .eps li.side .ep-no { color: #f9a8d4; }
+    .eps li.side details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+    .eps li.side details > summary::-webkit-details-marker { display: none; }
+    .eps li.side .acc { transition: transform .2s; }
+    .eps li.side details[open] .acc { transform: rotate(180deg); }
+    .eps .side-eps { list-style: none; margin: 6px 0 4px; padding: 0 0 0 4px; }
+    .eps li.side > details { display: block; padding: 13px 6px; }
+    .eps li.side > details > summary { align-items: baseline; gap: 14px; }
+    .eps .side-eps li > * { border-bottom: 0; padding: 8px 6px; }
+    .eps .side-eps .ep-no { color: #f9a8d4; font-size: 12px; letter-spacing: .04em; min-width: 6.8em; }   /* 2026-12-05「エピソード１（英語）でととのえて」 */
+    .eps .side-eps .lk { color: #f3d28b; margin-right: 6px; vertical-align: -1px; }
+    .eps li.side .sp-br::before { content: '　'; }   /* PC は 1 行・スマホは 2 段（2026-12-05） */
+    @media (max-width: 600px) { .eps li.side .sp-br { display: block; } .eps li.side .sp-br::before { content: none; } }
+    .eps li.side .ep-title small { display: block; font-size: 11px; color: var(--muted); letter-spacing: .06em; margin-top: 2px; }
     .ep-no { color: var(--muted); font-size: 13px; width: 4.6em; flex-shrink: 0; }
     .ep-title { flex: 1; }
     .ep-date { font-size: 12px; color: var(--muted); flex-shrink: 0; }
@@ -191,6 +205,29 @@
       </div>
     </a>
   </section>
+  <!-- 6. ギャラリー（函館の特設サイト）。2026-12-05 ユーザー「ギャラリーはテーマ曲と関連作品の下に作って」。12/12 12:00 からリンク（幕間と同じ） -->
+  <section class="sec" id="gallery">
+    <span class="sec-label">GALLERY</span>
+    <h2 class="sec-title">ギャラリー</h2>
+    <div class="card" id="gal-card">
+      <img src="../../sweets/hakodate/img/p15.webp" alt="" loading="lazy" style="object-position: center 30%;">
+      <div>
+        <p class="card-kind">オフィシャルサイト SWEETs 限定</p>
+        <p class="card-title">函館フォトギャラリー</p>
+        <p class="card-kind">写真を見て ♡ を押すと、幕間が 1 話ずつ開きます</p>
+        <p class="card-go" id="gal-go">12月12日 12:00 公開</p>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var open = Date.now() >= Date.parse('2026-12-12T12:00:00+09:00') || /[?&]preview=1/.test(location.search);
+      if (!open) return;
+      var c = document.getElementById('gal-card'), a = document.createElement('a');
+      a.className = 'card'; a.href = '../../sweets/hakodate/'; a.innerHTML = c.innerHTML; c.replaceWith(a);
+      a.querySelector('#gal-go').textContent = 'ギャラリーへ →';
+    })();
+  </script>
 </main>
 
 <footer class="se-footer">
@@ -222,6 +259,21 @@
       return '<li><a href="' + BASE + (i + 1) + '/" target="_blank" rel="noopener noreferrer"><span class="ep-no">' + no + '</span><span class="ep-title">' + esc(dec(t)) + '</span><span class="ep-go" aria-hidden="true">→</span></a></li>';
     }
     return '<li><div class="soon"><span class="ep-no">' + no + '</span><span class="ep-title"></span><span class="ep-date">12月' + day + '日 20:00 公開</span></div></li>';
+  }).map(function (row, i) {
+    // 2026-12-05 ユーザー「第一話と第二話の間に・オフィシャルサイト SWEETs 限定 幕間みたいなかんじ」→ 函館 SIDE STORY（全 3 話）の入口を 1 行。第一話と同じ 12/11 20:00 から押せる
+    if (i !== 0) return row;
+    var at = Date.parse('2026-12-12T12:00:00+09:00');   // 2026-12-05 ユーザー「12月12日の12時」（第一話 12/11 20:00 と第二話 12/12 20:00 の間）
+    // 2026-12-05 ユーザー「幕間 オフィシャルサイト SWEETs 限定 アコーディオンで話数出して」→ 押すと 3 話が開く。公開前は題と日付だけ（リンクにしない）
+    // 鍵マーク：特設サイトで鍵を手に入れていたら 🔓（同じサイトの localStorage se-hakodate-key）・まだなら 🔒（2026-12-05 ユーザー「鍵マークもつけて」）
+    var LOCK = function (open) { return '<svg class="lk" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3.2" y="7.2" width="9.6" height="6.6" rx="1.6" fill="currentColor" fill-opacity=".18"/><path d="M5.6 7.2V5.4a2.4 2.4 0 0 1 4.8 0' + (open ? '' : 'v1.8') + '"/></svg>'; };
+    var hasKey = false, opened = 0; try { hasKey = localStorage.getItem('se-hakodate-key') === '1'; opened = +(localStorage.getItem('se-hakodate-open') || 0); } catch (e) {}   // 1 話ずつ開く（2026-12-05）
+    var SIDE = ['それぞれの夜', '開演前の街', 'この街に響く音'], open = now >= at || /[?&]preview=1/.test(location.search);   // 確認用：?preview=1 で公開後の形を見る
+    var side = '<li class="side"><details><summary><span class="ep-no">幕間</span><span class="ep-title">オフィシャルサイト SWEETs 限定<small>函館 SIDE STORY・全 3 話<span class="sp-br"></span>ギャラリーを見て鍵を手に入れよう！</small></span><span class="ep-date">' + (open ? '' : '12月12日 12:00 公開') + '</span><span class="ep-go acc" aria-hidden="true">▾</span></summary><ol class="side-eps">'
+      + SIDE.map(function (t, k) { return open
+        ? '<li><a href="../../sweets/hakodate/side.html?ep=' + (k + 1) + '"><span class="ep-no">' + LOCK(hasKey || k < opened) + 'Episode ' + (k + 1) + '</span><span class="ep-title">' + t + '</span><span class="ep-go" aria-hidden="true">→</span></a></li>'
+        : '<li><div class="soon"><span class="ep-no">' + LOCK(hasKey || k < opened) + 'Episode ' + (k + 1) + '</span><span class="ep-title">' + t + '</span></div></li>'; }).join('')
+      + '</ol></details></li>';
+    return row + side;
   }).join('');
   var st = document.getElementById('status');
   if (open === EPS.length) st.textContent = '全十五話 完結';

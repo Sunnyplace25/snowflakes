@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>函館ツアー | Snow flakes SWEETs</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+  <script src="../../snow.js"></script>
+  <!-- 2026-12-05 Sweet Encore 函館ツアーの TOP（ユーザー「函館のページに飛ぶ感じでTOP」「3話のタイトルもアコーディオンでいれて、かぎでひらく」）。
+       フォトギャラリーを全部見ると鍵（localStorage se-hakodate-key = 1）。鍵があると 3 話の本文がアコーディオンで開く。確認用：?preview=1 -->
+  <style>
+    :root { --hinata:#93c5fd; --kouta:#fca5a5; --hayate:#fde68a; --bg:#0c1220; --text:#e2e8f0; --muted:#cbd5e1; --card:rgba(255,255,255,0.04); --border:rgba(255,255,255,0.08); --sweets:#f9a8d4; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:var(--bg); color:var(--text); font-family:'Noto Serif JP',serif; font-weight:300; min-height:100vh; }
+    #snow { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; opacity:0.3; z-index:0; }
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:16px 40px; background:rgba(12,18,32,0.88); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+    nav a { color:var(--muted); text-decoration:none; font-size:13px; letter-spacing:.08em; }
+    nav a:hover { color:var(--sweets); }
+    .nav-label { font-family:'Cormorant Garamond',serif; letter-spacing:.3em; color:var(--sweets); font-size:13px; }
+    main { position:relative; z-index:1; max-width:760px; margin:0 auto; padding:110px 24px 80px; }
+    .eyebrow { font-family:'Cormorant Garamond',serif; letter-spacing:.35em; color:var(--sweets); font-size:13px; text-align:center; }
+    h1 { text-align:center; font-weight:300; font-size:30px; letter-spacing:.14em; margin:10px 0 8px; }
+    .lead { text-align:center; color:var(--muted); font-size:14px; line-height:2; letter-spacing:.04em; }
+    .sec { margin-top:56px; }
+    .sec-label { display:block; text-align:center; font-family:'Cormorant Garamond',serif; letter-spacing:.35em; color:var(--sweets); font-size:13px; margin-bottom:6px; }
+    .sec h2 { text-align:center; font-weight:300; font-size:20px; letter-spacing:.12em; margin-bottom:20px; }
+    .keybar { display:flex; align-items:center; justify-content:center; gap:10px; font-size:13px; color:var(--muted); margin:18px 0 0; }
+    .keybar b { color:var(--text); font-weight:400; }
+    .keybar .key { font-size:18px; filter:grayscale(1); opacity:.5; }
+    .keybar.got .key { filter:none; opacity:1; }
+    /* 2026-12-05 仮のギャラリー（ユーザー「さっきの写真で仮のギャラリー作って」）：押して大きく見た写真に印。全部見ると鍵 */
+    .gprog { text-align:center; color:var(--muted); font-size:13px; margin:-8px 0 16px; letter-spacing:.06em; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .grid button { position:relative; aspect-ratio:3/4; border:1px solid var(--border); border-radius:10px; overflow:hidden; padding:0; background:#000; cursor:pointer; }
+    .grid img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s; }
+    .grid button:hover img { transform:scale(1.04); }
+    /* 2026-12-05 ユーザー「みるだけってなんかカギもらった感ない」→ 案 1：写真に ♡ を押して、場所ごとに鍵のかけら（3 つで鍵） */
+    /* 2026-12-05 ユーザー「ひらいた写真にははーといれないで。とじたらはーと押せるように」「3まいみたらエピソード1が開きました」「最初ぼかしておいて、ひらいていいねつけたらきれいに」 */
+    .grid .cell img { filter:blur(9px) brightness(.75); transform:scale(1.08); transition:filter .6s, transform .6s; }
+    .grid .cell.liked img { filter:none; transform:none; }
+    .grid .cell:not(.liked) .heart { animation:nudge 1.6s ease-in-out infinite; }
+    .grid .cell:not(.liked) button.ph { cursor:default; }
+    .grid .cell .tap { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; font-size:11px; color:#fff; letter-spacing:.08em; text-shadow:0 1px 6px rgba(0,0,0,.9); pointer-events:none; transition:opacity .4s; }
+    .grid .cell.liked .tap { opacity:0; }
+    .grid .cell.shake { animation:shake .35s; }
+    @keyframes shake { 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+    @keyframes nudge { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+    .keybar { flex-wrap:wrap; gap:8px 14px; }
+    .keybar .ep { font-family:'Cormorant Garamond',serif; letter-spacing:.12em; font-size:14px; color:var(--muted); opacity:.55; display:inline-flex; align-items:center; gap:5px; }
+    .keybar .ep.open { color:#f3d28b; opacity:1; }
+    .keybar .ep svg { width:13px; height:13px; }
+    .unlock { position:fixed; inset:0; z-index:400; background:rgba(5,8,15,.86); display:none; align-items:center; justify-content:center; padding:24px; }
+    .unlock.on { display:flex; }
+    .unlock .box { background:#121a2c; border:1px solid rgba(243,210,139,.45); border-radius:18px; padding:30px 26px 22px; text-align:center; max-width:340px; width:100%; box-shadow:0 0 40px rgba(243,210,139,.18); animation:rise .45s ease; }
+    @keyframes rise { from { transform:translateY(16px) scale(.96); opacity:0; } to { transform:none; opacity:1; } }
+    .unlock .ic { font-size:36px; }
+    .unlock .t1 { color:#f3d28b; letter-spacing:.14em; margin-top:8px; font-size:16px; }
+    .unlock .ep { font-family:'Cormorant Garamond',serif; letter-spacing:.25em; color:var(--sweets); font-size:13px; margin-top:16px; }
+    .unlock .ti { font-size:20px; letter-spacing:.1em; margin-top:4px; }
+    .unlock .go { display:block; margin-top:22px; background:var(--sweets); color:#0c1220; text-decoration:none; border-radius:999px; padding:12px; font-size:15px; letter-spacing:.1em; }
+    .unlock .where { margin-top:20px; font-size:14px; line-height:1.9; color:var(--text); }
+    .unlock .ok { margin-top:18px; background:var(--sweets); color:#0c1220; border:none; border-radius:999px; padding:10px 40px; font-family:inherit; font-size:14px; letter-spacing:.12em; cursor:pointer; }
+    .unlock .later { margin-top:12px; background:none; border:none; color:var(--muted); font-family:inherit; font-size:12px; cursor:pointer; line-height:1.7; }
+    .acc-item.new .acc-head { background:rgba(243,210,139,.08); box-shadow:inset 3px 0 0 #f3d28b; }
+    .poster { margin:0 auto 26px; max-width:420px; text-align:center; }
+    .poster img { width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--border); }
+    .poster figcaption { margin-top:8px; font-size:12px; color:var(--muted); letter-spacing:.04em; }
+    .grid .cell { position:relative; }
+    .grid .cell > button.ph { width:100%; }
+    .grid .cell .heart { position:absolute; aspect-ratio:auto; border:none; overflow:visible; right:6px; bottom:6px; width:34px; height:34px; border-radius:50%; border:none; background:rgba(12,18,32,.62); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; z-index:2; transition:transform .15s; }
+    .heart svg { width:18px; height:18px; }
+    .heart.on { color:var(--sweets); }
+    .heart.on svg path { fill:currentColor; }
+    .heart.pop { animation:pop .35s ease; }
+    @keyframes pop { 0%{transform:scale(1)} 40%{transform:scale(1.35)} 100%{transform:scale(1)} }
+    .kp { width:46px; height:20px; vertical-align:middle; }
+    .kp .pc { fill:none; stroke:rgba(255,255,255,.22); stroke-width:5; stroke-linecap:round; transition:stroke .4s; }
+    .kp .pc.got { stroke:#f3d28b; }
+    .spot h3 .kp { margin-left:auto; width:40px; }
+    .spot h3 .hint { font-size:11px; color:var(--muted); letter-spacing:.04em; margin-left:auto; }
+    .spot h3 .hint + .kp { margin-left:6px; }
+    .keybar .kp { width:72px; height:30px; }
+    .assemble { position:fixed; inset:0; z-index:400; background:rgba(5,8,15,.92); display:none; flex-direction:column; align-items:center; justify-content:center; gap:22px; color:#fff; letter-spacing:.1em; }
+    .assemble.on { display:flex; }
+    .assemble svg { width:260px; height:104px; overflow:visible; }
+    .assemble .pc { fill:none; stroke:#f3d28b; stroke-width:5; stroke-linecap:round; transition:transform 1s cubic-bezier(.2,.8,.2,1), opacity .6s; }
+    .assemble.start .p0 { transform:translate(-70px,-40px) rotate(-25deg); opacity:.2; }
+    .assemble.start .p1 { transform:translate(10px,60px) rotate(15deg); opacity:.2; }
+    .assemble.start .p2 { transform:translate(80px,-50px) rotate(30deg); opacity:.2; }
+    .assemble.done svg { filter:drop-shadow(0 0 14px rgba(243,210,139,.8)); transition:filter .6s; }
+    .assemble p { font-size:16px; opacity:0; transition:opacity .6s; text-align:center; line-height:2; }
+    .assemble.done p { opacity:1; }
+    .assemble a { opacity:0; transition:opacity .6s; color:#0c1220; background:var(--sweets); border-radius:999px; padding:11px 24px; text-decoration:none; font-size:14px; letter-spacing:.06em; }
+    .assemble.done a { opacity:1; }
+    .grid button.seen::after { content:'✓'; position:absolute; right:6px; top:6px; width:22px; height:22px; border-radius:50%; background:var(--sweets); color:#0c1220; font-size:13px; line-height:22px; text-align:center; }
+    .lb { position:fixed; inset:0; z-index:200; background:rgba(5,8,15,.94); display:none; align-items:center; justify-content:center; }
+    .lb.on { display:flex; }
+    .lb img { max-width:92vw; max-height:84vh; border-radius:8px; }
+    .lb button { position:absolute; background:none; border:none; color:#fff; font-size:30px; cursor:pointer; padding:14px; }
+    .lb .x { top:10px; right:12px; } .lb .pv { left:6px; top:50%; transform:translateY(-50%); } .lb .nx { right:6px; top:50%; transform:translateY(-50%); }
+    .lb .cap { position:absolute; bottom:52px; left:16px; right:16px; text-align:center; color:#fff; font-size:16px; letter-spacing:.06em; text-shadow:0 2px 8px rgba(0,0,0,.8); }
+    .lb .cap b { color:var(--sweets); font-weight:400; margin-right:.3em; }
+    .lb .cnt { position:absolute; bottom:18px; left:0; right:0; text-align:center; color:var(--muted); font-size:13px; }
+    .toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%); background:var(--sweets); color:#0c1220; padding:12px 20px; border-radius:999px; font-size:14px; z-index:300; display:none; }
+    .spot { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px 16px 16px; margin-bottom:18px; }
+    .spot h3 { font-weight:400; font-size:16px; letter-spacing:.12em; margin:0 0 12px; display:flex; align-items:baseline; gap:10px; }
+    .spot h3 small { font-family:'Cormorant Garamond',serif; color:var(--sweets); letter-spacing:.25em; font-size:12px; }
+    .spot .wip { color:var(--muted); font-size:13px; text-align:center; padding:18px 0; }
+    @media (max-width:600px) { .grid { gap:6px; } .grid .cell .heart { width:28px; height:28px; right:4px; bottom:4px; } .heart svg { width:15px; height:15px; } }   /* スマホも 3 枚で 1 列（2026-12-05） */
+    .gallery-wip { text-align:center; background:var(--card); border:1px dashed var(--border); border-radius:16px; padding:40px 20px; color:var(--muted); font-size:14px; line-height:2; }
+    .acc { border-top:1px solid var(--border); }
+    .acc-item { border-bottom:1px solid var(--border); }
+    .acc-head { width:100%; display:flex; align-items:baseline; gap:14px; background:none; border:none; color:var(--text); font-family:inherit; text-align:left; padding:16px 6px; cursor:pointer; font-size:16px; letter-spacing:.08em; }
+    .acc-head .no { font-family:'Cormorant Garamond',serif; color:var(--sweets); letter-spacing:.2em; font-size:13px; min-width:5.5em; }
+    .acc-head .t { flex:1; }
+    .acc-head .ic { color:var(--muted); font-size:13px; transition:transform .2s; }
+    .acc-item.open .acc-head .ic { transform:rotate(90deg); }
+    .acc-body { display:none; padding:6px 6px 30px; }
+    .acc-item.open .acc-body { display:block; }
+    .acc-body p { line-height:2.1; font-size:15.5px; margin:0 0 1.05em; text-align:justify; white-space:pre-wrap; }
+    .acc-body p.sep { text-align:center; color:var(--muted); letter-spacing:.4em; margin:1.6em 0; }
+    .locked { color:var(--muted); font-size:14px; line-height:2; text-align:center; padding:14px 0 6px; }
+    @media (max-width:600px) { nav { padding:14px 16px; } main { padding:96px 16px 64px; } h1 { font-size:24px; } .acc-body p { font-size:15px; } }
+  </style>
+<script>
+  // 公開前のロック：2026年12月12日 12:00（幕間の入口と同じ）までは「公開前」の画面だけ出す（確認用：?preview=1）
+  window.__SE_LOCK = Date.now() < Date.parse('2026-12-12T12:00:00+09:00') && !/[?&]preview=1/.test(location.search);
+  if (window.__SE_LOCK) document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('main, .lb, .toast, .unlock').forEach(e => e.remove());
+    const m = document.createElement('main'); m.style.cssText = 'position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;font-family:"Noto Serif JP",serif;';
+    m.innerHTML = '<p style="font-family:Cormorant Garamond,serif;letter-spacing:.35em;color:#f9a8d4;font-size:13px">SWEET ENCORE — HAKODATE</p><p style="font-size:22px;letter-spacing:.12em">オフィシャルサイト SWEETs 限定</p><p style="font-size:15px;opacity:.8;line-height:2">2026年12月12日 12:00 公開</p><a href="../../stories/sweet-encore/" style="margin-top:10px;color:inherit;border:1px solid #f9a8d4;border-radius:999px;padding:10px 22px;text-decoration:none;font-size:13px">Sweet Encore へ戻る</a>';
+    document.body.appendChild(m);
+  });
+</script>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<nav>
+  <a href="../../stories/sweet-encore/">← Sweet Encore</a>
+  <span class="nav-label">SWEETs</span>
+</nav>
+<main>
+  <p class="eyebrow">SWEET ENCORE — HAKODATE</p>
+  <h1>函館ツアー</h1>
+  <p class="lead">オフィシャルサイト SWEETs 限定<br>写真の ♡ を押すと、写真が見られるようになります。<br>1 か所の写真 3 枚に ♡ を押すごとに、SIDE STORY が 1 話ずつ開きます。</p>
+  <div class="keybar" id="keybar"></div>
+
+  <section class="sec" id="gallery">
+    <span class="sec-label">PHOTO GALLERY</span>
+    <h2>フォトギャラリー</h2>
+    <figure class="poster"><a href="img/tour_poster.webp" target="_blank" rel="noopener"><img src="img/tour_poster.webp" alt="Snow flakes WINTER TOUR 2026［Sweet Encore］のポスター" loading="lazy"></a><figcaption>※ツアーは物語上の架空のものです。</figcaption></figure>
+    <p class="gprog" id="gprog"></p>
+    <div id="groups"></div>
+  </section>
+
+  <section class="sec" id="side">
+    <span class="sec-label">SIDE STORY</span>
+    <h2>函館 SIDE STORY</h2>
+    <div class="acc" id="acc"></div>
+  </section>
+</main>
+<div class="lb" id="lb"><button class="x" aria-label="閉じる">✕</button><button class="pv" aria-label="前へ">‹</button><img alt=""><button class="nx" aria-label="次へ">›</button><div class="cap"></div><div class="cnt"></div></div>
+<div class="toast" id="toast"></div>
+<div class="unlock" id="unlock"><div class="box"><div class="ic">🔓</div><p class="t1">鍵が開きました！</p><p class="ep"></p><p class="ti"></p><p class="where">ページのいちばん下の<br>「函館 SIDE STORY」から読めます</p><button class="ok">OK</button></div></div>
+<script src="side_stories.js"></script>
+<script>
+if (!window.__SE_LOCK) {
+  // 2026-12-05 作り直し：写真を開いて見る → 閉じると ♡ が出る → 1 か所 3 枚に ♡ で SIDE STORY が 1 話ずつ開く（そろった順に Episode 1 → 2 → 3）
+  // 保存：se-hakodate-seen（見た写真の番号）・se-hakodate-likes（♡ した写真の番号）・se-hakodate-open（開いた話の数 0〜3）・3 話そろうと se-hakodate-key = 1（今までのページと合わせる）
+  const qs = new URLSearchParams(location.search), PREVIEW = qs.has('preview');
+  // 確認用：?reset=1 で、見た・♡・開いた話・鍵をすべて消して最初からにする（前の作りで試したときの記録が残っていると、開いた知らせが出ないため）
+  if (qs.has('reset')) { try { ['se-hakodate-seen', 'se-hakodate-seen2', 'se-hakodate-likes', 'se-hakodate-open', 'se-hakodate-key'].forEach(k => localStorage.removeItem(k)); } catch {} history.replaceState(null, '', location.pathname); }
+  const eps = window.SE_SIDE_STORIES || [];
+  const esc = (s) => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const load = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const GROUPS = [
+    { name: 'ラッキーピエロ', en: 'LUCKY PIERROT', photos: [12, 8, 18] },   // 並び：ハヤテのピース → ヒナタの椅子 → コウタ。残りの 3 枚（10・11・12）はカット（2026-12-05 ユーザー）
+    { name: 'あじさい', en: 'AJISAI', photos: [15, 16, 17] },   // p17＝ラーメンをすするハヤテ（2026-12-05 追加・塩ラーメンの版 76f8f0d1 に差し替え）   // のれんの前の 3 人（p15）・ラーメンのヒナタとコウタ（p16・スープを飲む版 9bee6a10 に差し替え）（2026-12-05）
+    { name: 'ハセガワストア', en: 'HASEGAWA STORE', photos: [1, 4, 14] },   // ヒナタは新しく作った おみやげコーナーの写真（p14）に（2026-12-05）   // ヒナタは看板アップで牛が写っていない p06（壁の牛の絵がちがうので p05 はやめた・新しく作る予定。2026-12-05 ユーザー）
+  ];
+  // 写真ごとの一言（大きく見たときに写真の下に出す）。キーは写真の番号（img/pNN.webp）
+  const CAPTIONS = {
+    12: ['ハヤテ', '函館といえばここだよな！'],   // 1 枚目は形がちがったので、同じ場面の縦長（p12）に入れ替え（2026-12-05 ユーザー「じゃいれかえ」）
+    8: ['ヒナタ', 'なんかこの椅子、座ったことある気がする'],
+    9: ['コウタ', '流石に外は寒いな'],   // p09 は外した（2026-12-05 p18 に差し替え）。一言は残しておく
+    1: ['ハヤテ', '俺、大盛り。野菜串は肉に変更で'],   // コウタの一言は写真にかぶるのでやめた（2026-12-05 ユーザー）。2 人並べる形 [[名前, 一言], …] も使える
+    4: ['コウタ', '見て、ホットシェフがある'],
+    14: ['ヒナタ', 'いいな'],
+    16: ['ヒナタ', '塩なのに、結構しっかり味するな'],
+    17: ['ハヤテ', '……うま'],
+    18: ['コウタ', '……うま'],
+  };
+  const PHOTO_NO = GROUPS.flatMap(g => g.photos);
+  const PHOTOS = PHOTO_NO.map(n => 'img/p' + String(n).padStart(2, '0') + '.webp');
+  let seen = load('se-hakodate-seen2', []), likes = load('se-hakodate-likes', []);
+  let opened = load('se-hakodate-open', 0); if (load('se-hakodate-key', 0) == 1) opened = eps.length;
+  if (PREVIEW) opened = eps.length;
+  const LOCK = (open) => '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3.2" y="7.2" width="9.6" height="6.6" rx="1.6" fill="currentColor" fill-opacity=".18"/><path d="M5.6 7.2V5.4a2.4 2.4 0 0 1 4.8 0' + (open ? '' : 'v1.8') + '"/></svg>';
+  const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8.1 3.6 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.8 1.4-1.7 2.8-2.8 4.8-2.8 3.6 0 5.8 3.6 4.5 6.9-1.8 4.5-9.3 9.1-9.3 9.1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+  const doneGroups = () => GROUPS.filter(g => g.photos.every(n => likes.includes(n))).length;
+
+  // 上の帯：Episode 1〜3 の開き具合
+  function renderBar() {
+    document.getElementById('keybar').innerHTML = eps.map((e, i) => '<span class="ep' + (i < opened ? ' open' : '') + '">' + LOCK(i < opened) + 'Episode ' + e.no + '</span>').join('');
+  }
+  // SIDE STORY の一覧（開いた話はそのページへ）
+  function renderAcc() {
+    const acc = document.getElementById('acc');
+    acc.innerHTML = eps.map((e, i) => '<div class="acc-item" data-i="' + i + '"><button class="acc-head"><span class="no">EPISODE ' + e.no + '</span><span class="t">' + esc(e.title) + '</span><span class="ic">' + (i < opened ? '▶' : '🔒') + '</span></button>'
+      + '<div class="acc-body"><p class="locked">🔒 まだ開いていません。<br>フォトギャラリーで、1 か所の写真 3 枚に ♡ を押すと開きます。</p></div></div>').join('');
+    acc.querySelectorAll('.acc-item').forEach(it => {
+      const i = +it.dataset.i, h = it.querySelector('.acc-head');
+      h.onclick = i < opened
+        ? () => { location.href = 'side.html?ep=' + (i + 1) + (PREVIEW ? '&preview=1' : ''); }
+        : () => it.classList.toggle('open');
+    });
+  }
+  // ギャラリー
+  const grid = document.getElementById('groups'), lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  let k = 0;
+  grid.innerHTML = GROUPS.map(g => '<div class="spot"><h3>' + g.name + '<small>' + g.en + '</small></h3><div class="grid">' + g.photos.map(n => { const i = k++;
+    return '<div class="cell' + (seen.includes(n) ? ' seen' : '') + (likes.includes(n) ? ' liked' : '') + '" data-n="' + n + '"><button class="ph" data-i="' + i + '"><img src="' + PHOTOS[i] + '" alt="' + g.name + 'の写真" loading="lazy"></button><span class="tap">♡ を押して見る</span><button class="heart' + (likes.includes(n) ? ' on' : '') + '" aria-label="いいね">' + HEART + '</button></div>'; }).join('') + '</div></div>').join('');
+  const prog = () => { document.getElementById('gprog').textContent = '♡ ' + likes.length + ' ／ ' + PHOTOS.length + ' 枚'; };
+  const toast = (msg) => { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { t.style.display = 'none'; }, 3200); };
+
+  let pendingUnlock = null, unlockTimer = 0;
+  function toggleLike(cell) {
+    const n = +cell.dataset.n;
+    likes = likes.includes(n) ? likes.filter(x => x !== n) : likes.concat(n); save('se-hakodate-likes', likes);
+    const on = likes.includes(n); cell.classList.toggle('liked', on);
+    const h = cell.querySelector('.heart'); h.classList.toggle('on', on); h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop');
+    prog();
+    const d = doneGroups();
+    if (d > opened && opened < eps.length) {   // 1 か所そろうごとに次の話が開く（♡ を外しても、開いた話は閉じない）
+      opened = Math.min(d, eps.length); save('se-hakodate-open', opened); if (opened >= eps.length) save('se-hakodate-key', 1);
+      const e = eps[opened - 1]; const u = document.getElementById('unlock'); u.querySelector('.ep').textContent = 'EPISODE ' + e.no; u.querySelector('.ti').textContent = e.title;
+      pendingUnlock = () => u.classList.add('on'); clearTimeout(unlockTimer); unlockTimer = setTimeout(() => { if (!lb.classList.contains('on') && pendingUnlock) { pendingUnlock(); pendingUnlock = null; } }, 2800);
+      u.querySelector('.ok').onclick = () => u.classList.remove('on');
+      renderBar(); renderAcc(); const ni = document.querySelector('.acc-item[data-i="' + (opened - 1) + '"]'); if (ni) ni.classList.add('new');
+    }
+  }
+  grid.querySelectorAll('.cell').forEach(c => { c.querySelector('.heart').onclick = (e) => { e.stopPropagation(); toggleLike(c); }; });
+
+  // 大きく見たときは、その場所の 3 枚の中だけで送る（2026-12-05「そのまま流れて画像見れちゃうのはやめたい」）
+  const GSTART = []; { let o = 0; GROUPS.forEach(g => { g.photos.forEach(() => GSTART.push([o, g.photos.length])); o += g.photos.length; }); }
+  // 大きく見たときの送り方（2026-12-05「全部開いてからつづけてみれるのはいいけど、解放前はストップしたい」）
+  //   ・9 枚すべてに ♡ → 全部の写真を続けて送れる（ぐるっと回る）
+  //   ・まだのとき → その場所の ♡ 済みの写真だけ。端まで来たら止まる（矢印を消す）
+  let cur = 0;
+  const allLiked = () => PHOTO_NO.every(n => likes.includes(n));
+  const navList = () => allLiked() ? PHOTO_NO.map((_, i) => i) : PHOTO_NO.map((n, i) => i).filter(i => GSTART[i][0] === GSTART[cur][0] && likes.includes(PHOTO_NO[i]));
+  function show(i) {
+    cur = i; lbImg.src = PHOTOS[cur]; lb.classList.add('on');
+    const list = navList(), pos = list.indexOf(cur), all = allLiked();
+    lb.querySelector('.pv').style.visibility = all || pos > 0 ? 'visible' : 'hidden';
+    lb.querySelector('.nx').style.visibility = all || pos < list.length - 1 ? 'visible' : 'hidden';
+    lb.querySelector('.cnt').textContent = all ? (cur + 1) + ' / ' + PHOTOS.length : (cur - GSTART[cur][0] + 1) + ' / ' + GSTART[cur][1];
+    const c = CAPTIONS[PHOTO_NO[cur]]; const lines = !c ? [] : Array.isArray(c[0]) ? c : [c]; lb.querySelector('.cap').innerHTML = lines.map(l => '<b style="color:' + ({ ハヤテ: 'var(--hayate)', ヒナタ: 'var(--hinata)', コウタ: 'var(--kouta)' }[l[0]] || 'var(--sweets)') + '">' + l[0] + '</b>「' + l[1] + '」').join('<br>');   // 名前の色：ハヤテ＝黄・ヒナタ＝青・コウタ＝赤（2026-12-05 ユーザー）
+  }
+  const step = (d) => { const list = navList(), pos = list.indexOf(cur), all = allLiked(); let np = pos + d; if (all) np = (np + list.length) % list.length; if (np < 0 || np >= list.length) return; show(list[np]); };
+  const close = () => { lb.classList.remove('on'); if (pendingUnlock) { const f = pendingUnlock; pendingUnlock = null; setTimeout(f, 500); } };
+  // ♡ を押していない写真は開けない（軽くゆれて ♡ を知らせる）
+  grid.querySelectorAll('button.ph').forEach(b => b.onclick = () => { const c = b.closest('.cell'); if (!c.classList.contains('liked')) { c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); return; } show(+b.dataset.i); });
+  lb.querySelector('.x').onclick = close;
+  lb.querySelector('.pv').onclick = (e) => { e.stopPropagation(); step(-1); };
+  lb.querySelector('.nx').onclick = (e) => { e.stopPropagation(); step(1); };
+  lb.onclick = (e) => { if (e.target === lb) close(); };
+  addEventListener('keydown', (e) => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  renderBar(); renderAcc(); prog();
+}
+</script>
+</body>
+</html>
