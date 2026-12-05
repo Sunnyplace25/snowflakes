@@ -81,6 +81,9 @@
     .eps .side-eps li > * { border-bottom: 0; padding: 8px 6px; }
     .eps .side-eps .ep-no { color: #f9a8d4; font-size: 12px; letter-spacing: .04em; min-width: 6.8em; }   /* 2026-12-05「エピソード１（英語）でととのえて」 */
     .eps .side-eps .lk { color: #f3d28b; margin-right: 6px; vertical-align: -1px; }
+    .eps li.side .one { white-space: nowrap; }   /* 題は 1 行（2026-12-05） */
+    .eps li.side .m-date { display: none; }
+    @media (max-width: 600px) { .eps li.side .ep-title { min-width: 0; flex: 1; } .eps li.side .one { font-size: clamp(13px, 3.9vw, 16px); } .eps li.side summary > .ep-date { display: none; } .eps li.side .m-date { display: block; color: var(--gold); margin-bottom: 2px; } }
     .eps li.side .sp-br::before { content: '　'; }   /* PC は 1 行・スマホは 2 段（2026-12-05） */
     @media (max-width: 600px) { .eps li.side .sp-br { display: block; } .eps li.side .sp-br::before { content: none; } }
     .eps li.side .ep-title small { display: block; font-size: 11px; color: var(--muted); letter-spacing: .06em; margin-top: 2px; }
@@ -268,7 +271,7 @@
     var LOCK = function (open) { return '<svg class="lk" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3.2" y="7.2" width="9.6" height="6.6" rx="1.6" fill="currentColor" fill-opacity=".18"/><path d="M5.6 7.2V5.4a2.4 2.4 0 0 1 4.8 0' + (open ? '' : 'v1.8') + '"/></svg>'; };
     var hasKey = false, opened = 0; try { hasKey = localStorage.getItem('se-hakodate-key') === '1'; opened = +(localStorage.getItem('se-hakodate-open') || 0); } catch (e) {}   // 1 話ずつ開く（2026-12-05）
     var SIDE = ['それぞれの夜', '開演前の街', 'この街に響く音'], open = now >= at || /[?&]preview=1/.test(location.search);   // 確認用：?preview=1 で公開後の形を見る
-    var side = '<li class="side"><details><summary><span class="ep-no">幕間</span><span class="ep-title">オフィシャルサイト SWEETs 限定<small>函館 SIDE STORY・全 3 話<span class="sp-br"></span>ギャラリーを見て鍵を手に入れよう！</small></span><span class="ep-date">' + (open ? '' : '12月12日 12:00 公開') + '</span><span class="ep-go acc" aria-hidden="true">▾</span></summary><ol class="side-eps">'
+    var side = '<li class="side"><details><summary><span class="ep-no">幕間</span><span class="ep-title"><span class="one">オフィシャルサイト SWEETs 限定</span><small>' + (open ? '' : '<span class="m-date">12月12日 12:00 公開</span>') + '函館 SIDE STORY・全 3 話<span class="sp-br"></span>ギャラリーを見て鍵を手に入れよう！</small></span><span class="ep-date">' + (open ? '' : '12月12日 12:00 公開') + '</span><span class="ep-go acc" aria-hidden="true">▾</span></summary><ol class="side-eps">'
       + SIDE.map(function (t, k) { return open
         ? '<li><a href="../../sweets/hakodate/side.html?ep=' + (k + 1) + '"><span class="ep-no">' + LOCK(hasKey || k < opened) + 'Episode ' + (k + 1) + '</span><span class="ep-title">' + ((hasKey || k < opened) ? t : '') + '</span><span class="ep-go" aria-hidden="true">→</span></a></li>'
         : '<li><div class="soon"><span class="ep-no">' + LOCK(hasKey || k < opened) + 'Episode ' + (k + 1) + '</span><span class="ep-title"></span></div></li>'; }).join('')   /* 公開前は題を出さない（2026-12-05） */
