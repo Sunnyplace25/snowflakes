@@ -564,6 +564,80 @@
 <!-- 今日のワンオラクル（1日1回・最初に表示。カードは Under tone と同じ。2026-11-20 追加） -->
 <script src="site/daily-oracle.js" defer></script>
 
+<style>
+  #sweet-encore-popup {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(420px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    padding: 0;
+    border: 1px solid #697b95;
+    border-radius: 20px;
+    background: #101927;
+    color: #f8fafc;
+    text-align: center;
+  }
+  #sweet-encore-popup::backdrop { background: rgba(8, 13, 24, .84); }
+  #sweet-encore-popup img { display: block; width: 100%; height: auto; }
+  #sweet-encore-popup button {
+    position: absolute; top: 8px; right: 8px; width: 44px; height: 44px;
+    border: 1px solid #95a3b8; border-radius: 50%;
+    background: #101927; color: #fff; font-size: 24px; cursor: pointer;
+  }
+  #sweet-encore-popup h2 {
+    margin: 20px 12px 12px; color: #fff;
+    font: 600 34px/1.1 'Cormorant Garamond', Georgia, serif;
+  }
+  #sweet-encore-popup a {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; margin: 0 16px 22px; padding: 0 20px;
+    border: 1px solid #95bce7; border-radius: 24px; color: #c5e0ff;
+  }
+  #sweet-encore-popup :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+</style>
+<dialog id="sweet-encore-popup" aria-labelledby="sweet-encore-popup-title">
+  <form method="dialog">
+    <button type="submit" aria-label="閉じる" autofocus>×</button>
+  </form>
+  <img data-src="stories/sweet-encore/img/main.webp" width="1600" height="900" alt="">
+  <h2 id="sweet-encore-popup-title">Sweet Encore</h2>
+  <a href="stories/sweet-encore/">作品ページを見る</a>
+</dialog>
+<script>
+(function () {
+  const expiresAt = Date.parse('2027-01-01T00:00:00+09:00');
+  if (Date.now() >= expiresAt) return;
+
+  const popup = document.getElementById('sweet-encore-popup');
+  if (typeof popup.showModal !== 'function') return;
+  const storageKey = 'sf_sweet_encore_popup_202612_closed';
+
+  function rememberDismissal() {
+    try { sessionStorage.setItem(storageKey, '1'); } catch {}
+  }
+
+  try {
+    if (sessionStorage.getItem(storageKey) === '1') return;
+  } catch {}
+
+  popup.addEventListener('close', rememberDismissal);
+  popup.querySelector('a').addEventListener('click', function () {
+    rememberDismissal();
+    popup.close();
+  });
+  popup.addEventListener('click', function (event) {
+    if (event.target !== popup) return;
+    const bounds = popup.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) popup.close();
+  });
+  const image = popup.querySelector('img');
+  image.src = image.dataset.src;
+  popup.showModal();
+})();
+</script>
+
 <!-- New Story Popup — 一本だけのドラムスティック（先に表示） -->
 <div id="newstory-popup" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(8,13,24,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);align-items:center;justify-content:center;padding:24px;">
   <div style="max-width:340px;width:100%;background:#0f1729;border:1px solid rgba(255,255,255,0.08);border-radius:24px;overflow:hidden;position:relative;">
