@@ -97,7 +97,7 @@ window.SF_ARCS = [
   { id: 'after-the-snow', group: 'ch2', no: 1, color: 'mikoto', title: 'After the Snow', en: 'After the Snow',
     parts: [{ name: '前編', no: 11, from: 310, to: 355 }, { name: '後編', no: 12, from: 356, to: null }],   // no：編ごとのピル（After the Snow 前編＝11・後編＝12。2026-11-14 ユーザー）
       // ep.356 から後編（2026-11-14 ユーザー）。to: null … 連載中（episodes.js の最後まで）
-    kindle: null, lead: "バンドも、家族も、それぞれの毎日も。\n\n三人の音は、まだ続いている。\n\nそして、その音を聴いて育った子どもたちの物語。", ongoing: true, shorts: [], songs: [], gallery: [],
+    kindle: null, lead: "音楽が、特別なものではない家で、\n三人の子どもたちは育った。\n\n誰かが教えたわけでもなく、\n誰かに求められたわけでもない。\nただ、日常の中に、音があった。\n\n遊びの延長のように触れた音は、\n成長とともに、少しずつ重さを持ちはじめる。\n\n好きなままで、いられるのか。\n距離を置きたくなる日は、来るのか。\n\n三人は、同じ場所にいながら、\nそれぞれ違う角度で、音と向き合っていく。\n\n比べるためではなく、\n同じである必要もなく。\n\n一度置いた音は、消えない。\n続けた時間も、\n迷った時間も、\n確かに、そこに残る。\n\nこれは、三人がそれぞれの速度で、\n音と、生き方を探していく物語。", ongoing: true, shorts: [], songs: [], gallery: [],
     // 登場人物（2026-11-14 ユーザー）。img はこのフォルダからのパス、c は枠の色（hinata / kouta / hayate）
     //   imgs：前編・後編で絵を分ける人（{ 前編: 画像, 後編: 画像 }）。切り替えボタンで出し分ける。img だけの人は、どちらでも同じ絵
     chars: [
