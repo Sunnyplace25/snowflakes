@@ -263,10 +263,13 @@
   var BASE = 'https://ncode.syosetu.com/n5644mp/';
   var EPS = ["44GC44Go5LiA44GL5pyI","5LiJ5Lq644Gn6KaL44KL6Zuq","5a2r44Gu5omL","5LuK5pel44Gv44CB44GT44GT44G+44Gn","5omL44KS6LK444GZ44Gy44Go","44KC44GG5LiA5ZGo44Gg44GR","6Kqw44GL44KJ44GL44Gr44KI44KL","5aSJ44GI44Gf44GP44Gq44GE","44Gf44G244KT44CB44GT44KM","5L+644KC6KaL44Gm44KL44GL44KJ","6Zu755CD44Gy44Go44Gk","5pyd44G+44Gn","44OS44Oz44OI44Gq44GX","44KC44GG5rG644G+44Gj44Gf","44KC44GG5bCR44GX44Gg44GR"];
   var KAN = ['一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四'];
-  var now = Date.now(), open = 0;
+  var now, open, lastHtml = '';
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function dec(b) { return decodeURIComponent(escape(atob(b))); }
-  document.getElementById('eps').innerHTML = EPS.map(function (t, i) {
+  // 2026-12-07 公開時刻をまたいで開いたままの人にも出るよう、30 秒ごととタブに戻ったときに作り直す（中身が変わったときだけ・幕間の開閉はそのまま）
+  function render() {
+  now = Date.now(); open = 0;
+  var html = EPS.map(function (t, i) {
     var day = 11 + i, at = Date.parse('2026-12-' + day + 'T20:00:00+09:00');
     var no = i === 14 ? '最終話' : '第' + KAN[i] + '話';
     if (now >= at) {
@@ -290,9 +293,18 @@
       + '</ol></details></li>';
     return row + side;
   }).join('');
+  if (html === lastHtml) return;
+  lastHtml = html;
+  var list = document.getElementById('eps'), d = list.querySelector('.side details'), wasOpen = !!(d && d.open);
+  list.innerHTML = html;
+  if (wasOpen && (d = list.querySelector('.side details'))) d.open = true;
   var st = document.getElementById('status');
   if (open === EPS.length) st.textContent = '全十五話 完結';
   else if (open > 0) st.textContent = '連載中（' + open + '／15話）';
+  }
+  render();
+  setInterval(render, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); });
 })();
 </script>
 <script>
