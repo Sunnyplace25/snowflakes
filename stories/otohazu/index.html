@@ -64,12 +64,12 @@
 <script src="../../site/site.js"></script>
 <script src="../../site/phrase.js"></script>
 <script src="../../site/site-footer.js" data-root="../../"></script>
-<script src="chapter/arcs.js"></script>
-<script src="chapter/episodes.js"></script>
+<script src="chapter/arcs.js?v=20261207"></script>
+<script src="chapter/episodes.js?v=20261207"></script>
 <script>
   SfSite.renderWork(document.getElementById('work'), 'otohazu', { root: '../../' });
 
-  // 章から読む（chapter/arcs.js）。連載中の章の話数は、なろう API の話数が増えていたらそれに合わせる
+  // 章から読む（chapter/arcs.js）。公開済みの話は公開日時から判定する
   (function () {
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
     var ARCS = window.SF_ARCS || [], lastNo = window.SF_EPISODE_LAST ? SF_EPISODE_LAST() : 0;
@@ -77,7 +77,7 @@
       document.getElementById('sf-arcs').innerHTML = '<div class="sf-arc-grid">' + ARCS.filter(function (a) { return a.parts[0].from <= lastNo; }).map(function (a) {
         var from = a.parts[0].from, lp = a.parts[a.parts.length - 1], to = Math.min(lp.to == null ? lastNo : lp.to, lastNo);
         return '<a class="sf-arc-card" href="chapter/' + a.id + '/"><span class="sf-arc-label">' + esc(a.label) + '</span>' +
-          '<span class="sf-arc-title">' + esc(a.title) + '</span><span class="sf-arc-range">ep.' + from + '〜' + to + (a.ongoing ? '・連載中' : '') + '</span></a>';
+          '<span class="sf-arc-title">' + esc(a.title) + '</span><span class="sf-arc-range">ep.' + from + '〜' + to + (a.ongoing ? '・連載中' : a.endsAt ? '（全' + (to - from + 1) + '話）' : '') + '</span></a>';
       }).join('') + '</div>';
     }
     render();
@@ -93,7 +93,11 @@
           '<span class="sf-song-body"><span class="sf-song-title">' + esc(m.title) + '</span><span class="sf-song-note">' + esc(m.note || '') + '</span></span></a>';
       }).join('');
     }
-    SfSite.narou(function (map) { var n = map && map.n1351mq && +map.n1351mq.episodes; if (n > 0 && n !== lastNo) { lastNo = n; render(); } });
+    var finale = ARCS.find(function (a) { return a.endsAt; });
+    var untilEnd = finale && finale.endsAt - Date.now();
+    if (untilEnd > 0 && untilEnd <= 2147483647) {
+      setTimeout(function () { lastNo = SF_EPISODE_LAST(); render(); }, untilEnd);
+    }
   })();
 </script>
 </body>

@@ -20,5 +20,8 @@ window.SF_ARCS = [
   { id: 'ch7', group: 'main', no: 7, label: '第七章', title: '声のない谷', parts: [{ name: '第七章', from: 82, to: 91 }], lead: '', shorts: [], songs: [], gallery: [] },
   { id: 'ch8', group: 'main', no: 8, label: '第八章', title: '残された六つの音', parts: [{ name: '第八章', from: 92, to: 109 }], lead: '', shorts: [], songs: [], gallery: [] },
   // 第九章（最終章）は 2026-12-07 ユーザーのなろうの目次から。ep.115「まだ知らない音」（12/11 21:30）で完結
-  { id: 'ch9', group: 'main', no: 9, label: '第九章', title: 'すべての音が還る場所', parts: [{ name: '第九章', from: 110, to: 115 }], lead: '', shorts: [], songs: [], gallery: [] }
+  { id: 'ch9', group: 'main', no: 9, label: '第九章', title: 'すべての音が還る場所', parts: [{ name: '第九章', from: 110, to: 115 }],
+    get endsAt() { return Date.parse((window.SF_EPISODE_SCHEDULE || {})[this.parts[0].to]); },
+    get ongoing() { return !(Date.now() >= this.endsAt); },
+    lead: '', shorts: [], songs: [], gallery: [] }
 ];

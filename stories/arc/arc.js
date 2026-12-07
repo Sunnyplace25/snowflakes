@@ -69,8 +69,8 @@
       return;
     }
     var last = partTo(arc.parts[arc.parts.length - 1]);
-    var total = 0; arc.parts.forEach(function (p) { total += partTo(p) - p.from + 1; });
-    $('#arc-meta').textContent = 'ep.' + first + '〜' + last + '（全' + total + '話）' + (arc.ongoing ? '・連載中' : '');
+    var total = arc.parts.reduce(function (sum, p) { return sum + Math.max(0, partTo(p) - p.from + 1); }, 0);
+    $('#arc-meta').textContent = 'ep.' + first + '〜' + last + (arc.ongoing ? '・連載中' : '（全' + total + '話）');
     var acts = '<a class="btn main" href="' + NAROU + first + '/" target="_blank" rel="noopener">ep.' + first + ' から読む</a>';
     if (arc.ongoing) acts += '<a class="btn" href="' + NAROU + last + '/" target="_blank" rel="noopener">最新話を読む</a>';
     $('#arc-acts').innerHTML = acts + '<a class="btn" href="#episodes">各話一覧 ↓</a>';
@@ -81,7 +81,7 @@
         var t = EPS[n] || '', m = /^幕間[｜|](.*)$/.exec(t);
         rows.push('<li' + (m ? ' class="is-interlude"' : '') + '><a href="' + NAROU + n + '/" target="_blank" rel="noopener"><span class="ep-no">' + (m ? '幕間' : 'ep.' + n) + '</span><span>' + (t ? esc(m ? m[1] : t) : '') + '</span></a></li>');
       }
-      return (arc.parts.length > 1 ? '<h3 class="arc-part"' + (p.no != null ? ' id="part-' + p.no + '"' : '') + '>' + esc(p.name) + '<small>ep.' + p.from + '〜' + partTo(p) + '</small></h3>' : '') + '<ol class="eps">' + rows.join('') + '</ol>';
+      return (arc.parts.length > 1 ? '<h3 class="arc-part"' + (p.no != null ? ' id="part-' + p.no + '"' : '') + '>' + esc(p.name) + '<small>ep.' + p.from + '〜' + partTo(p) + (arc.ongoing && p.to == null ? '・連載中' : '') + '</small></h3>' : '') + '<ol class="eps">' + rows.join('') + '</ol>';
     }).join('');
     // 話数が多い編は、スマホでは決まった高さの枠に入れて枠の中だけスクロール（arc.css の .is-scroll：2026-11-07 ユーザー）
     $('#arc-eps').classList.toggle('is-scroll', $('#arc-eps').querySelectorAll('li').length > 20);
@@ -97,7 +97,11 @@
     window.addEventListener('hashchange', goPart);
   }
   renderEpisodes();
-  if (arc.ongoing) {
+  var untilEnd = arc.endsAt - Date.now();
+  if (untilEnd > 0 && untilEnd <= 2147483647) {
+    setTimeout(function () { lastNo = SF_EPISODE_LAST(); renderEpisodes(); }, untilEnd);
+  }
+  if (arc.ongoing && !arc.endsAt) {
     window.__sfArcNarou = function (res) {
       var n = res && res[1] && +res[1].general_all_no;
       if (n > 0 && n !== lastNo) { lastNo = n; renderEpisodes(); }
