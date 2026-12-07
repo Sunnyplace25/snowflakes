@@ -18,6 +18,7 @@ window.SF_ARCS = [
   { id: 'ch6', group: 'main', no: 6, label: '第六章', title: 'それぞれの場所', parts: [{ name: '第六章', from: 76, to: 81 }], lead: '', shorts: [], songs: [], gallery: [] },
   // 第七章・第八章は 2026-11-07 ユーザーのスクショから（予約投稿。最初の話が公開されるまで一覧・切り替えに出ない）
   { id: 'ch7', group: 'main', no: 7, label: '第七章', title: '声のない谷', parts: [{ name: '第七章', from: 82, to: 91 }], lead: '', shorts: [], songs: [], gallery: [] },
-  { id: 'ch8', group: 'main', no: 8, label: '第八章', title: '残された六つの音', parts: [{ name: '第八章', from: 92, to: null }],   // to: null … 連載中
-    lead: '', ongoing: true, shorts: [], songs: [], gallery: [] }
+  { id: 'ch8', group: 'main', no: 8, label: '第八章', title: '残された六つの音', parts: [{ name: '第八章', from: 92, to: 109 }], lead: '', shorts: [], songs: [], gallery: [] },
+  // 第九章（最終章）は 2026-12-07 ユーザーのなろうの目次から。ep.115「まだ知らない音」（12/11 21:30）で完結
+  { id: 'ch9', group: 'main', no: 9, label: '第九章', title: 'すべての音が還る場所', parts: [{ name: '第九章', from: 110, to: 115 }], lead: '', shorts: [], songs: [], gallery: [] }
 ];
