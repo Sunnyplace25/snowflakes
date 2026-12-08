@@ -94,7 +94,7 @@
       // 状態は 12/11〜12/25 毎日20:00（日本時間）の公開に合わせて自動で変わる
       { title: 'Sweet Encore', kind: '短篇連作', date: '2026.12.11',
         eps: '全15話 · ' + (function () { var n = 0; for (var i = 0; i < 15; i++) if (Date.now() >= Date.parse('2026-12-' + (11 + i) + 'T20:00:00+09:00')) n++; return n === 15 ? '完結' : n ? '連載中（' + n + '／15話）' : '12月11日 連載開始'; })(),
-        image: 'stories/sweet-encore/img/poster.webp', imageFit: 'contain',   // 2026-11-29 ユーザー「短編カードも画像変えちゃって」→ 告知の画像（文字入り）。文字が切れないよう全体を見せる
+        image: 'stories/sweet-encore/img/main.webp',   // 2026-12-08 ユーザー「なんでこの画像」→ 縦長ポスターだと横に暗い帯が出るため、文字なしの横長版に（11/29 は告知ポスターだった）
         text: '道内ツアーを終えたSnow flakesは、年明けに発売するアルバムの仕上げに追われていた。クリスマスまで埋まった予定。ツアー帰りの慌ただしいスタジオ。そして、仕事の合間に少しずつ見え始める、それぞれの気持ち。',
         related: [SF, { label: '♪ Sweet Encore', href: SONG + 'sweet-encore' }],
         links: [{ label: '作品ページへ', href: '../sweet-encore/' }] },
