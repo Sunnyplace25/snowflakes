@@ -220,7 +220,7 @@
       </div>
     </a>
   </section>
-  <!-- 6. ギャラリー（函館の特設サイト）。2026-12-05 ユーザー「ギャラリーはテーマ曲と関連作品の下に作って」。12/12 12:00 からリンク（幕間と同じ） -->
+  <!-- 6. ギャラリー（函館の特設サイト）。12/12 22:00 からリンク（幕間と同じ） -->
   <section class="sec" id="gallery">
     <span class="sec-label">GALLERY</span>
     <h2 class="sec-title">ギャラリー</h2>
@@ -230,17 +230,17 @@
         <p class="card-kind">オフィシャルサイト SWEETs 限定</p>
         <p class="card-title">函館フォトギャラリー</p>
         <p class="card-kind">写真を見て ♡ を押すと、幕間が 1 話ずつ開きます</p>
-        <p class="card-go" id="gal-go">12月13日 12:00 公開</p>
+        <p class="card-go" id="gal-go">12月12日 22:00 公開</p>
       </div>
     </div>
   </section>
   <script>
     (function () {
-      // 2026-12-05 ユーザー「フォトギャラリーは OPEN でいい」→ 枠は今からリンク。12/12 12:00 までは「ポスター公開中」
-      var open = Date.now() >= Date.parse('2026-12-13T12:00:00+09:00') || /[?&]preview=1/.test(location.search);
+      // 公開までは枠を表示し、12/12 22:00 からギャラリーへリンクする
+      var open = Date.now() >= Date.parse('2026-12-12T22:00:00+09:00') || /[?&]preview=1/.test(location.search);
       var c = document.getElementById('gal-card'), a = document.createElement('a');
       a.className = 'card'; a.href = '../../sweets/hakodate/'; a.innerHTML = c.innerHTML; c.replaceWith(a);
-      a.querySelector('#gal-go').textContent = open ? 'ギャラリーへ →' : 'ポスター公開中・写真は 12月13日 12:00 から →';
+      a.querySelector('#gal-go').textContent = open ? 'ギャラリーへ →' : 'ポスター公開中・写真は 12月12日 22:00 から →';
     })();
   </script>
 </main>
@@ -280,13 +280,13 @@
   }).map(function (row, i) {
     // 2026-12-05 ユーザー「第一話と第二話の間に・オフィシャルサイト SWEETs 限定 幕間みたいなかんじ」→ 函館 SIDE STORY（全 3 話）の入口を 1 行。第一話と同じ 12/11 20:00 から押せる
     if (i !== 1) return row;   // 2026-12-05 ことりさん「幕間は第二話の後ろ」（第二話と第三話のあいだ）
-    var at = Date.parse('2026-12-13T12:00:00+09:00');   // 2026-12-05 第二話（12/12 20:00）のあと → 12月13日 12:00 に変更（ことりさん「A」）
+    var at = Date.parse('2026-12-12T22:00:00+09:00');   // 第二話（12/12 21:00）のあと、12/12 22:00 に公開
     // 2026-12-05 ユーザー「幕間 オフィシャルサイト SWEETs 限定 アコーディオンで話数出して」→ 押すと 3 話が開く。公開前は題と日付だけ（リンクにしない）
     // 鍵マーク：特設サイトで鍵を手に入れていたら 🔓（同じサイトの localStorage se-hakodate-key）・まだなら 🔒（2026-12-05 ユーザー「鍵マークもつけて」）
     var LOCK = function (open) { return '<svg class="lk" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3.2" y="7.2" width="9.6" height="6.6" rx="1.6" fill="currentColor" fill-opacity=".18"/><path d="M5.6 7.2V5.4a2.4 2.4 0 0 1 4.8 0' + (open ? '' : 'v1.8') + '"/></svg>'; };
     var hasKey = false, opened = 0; try { hasKey = localStorage.getItem('se-hakodate-key') === '1'; opened = +(localStorage.getItem('se-hakodate-open') || 0); } catch (e) {}   // 1 話ずつ開く（2026-12-05）
     var SIDE = ['それぞれの夜', '開演前の街', 'この街に響く音'], open = now >= at || /[?&]preview=1/.test(location.search);   // 確認用：?preview=1 で公開後の形を見る
-    var side = '<li class="side"><details><summary><span class="ep-no">幕間</span><span class="ep-title"><span class="one"><span class="nw">オフィシャルサイト</span><span class="tbr"> </span><span class="nw">SWEETs 限定</span></span></span><span class="ep-date">' + (open ? '' : '12月13日 12:00 公開') + '</span><span class="ep-go acc" aria-hidden="true">▾</span><span class="side-sub">函館 SIDE STORY・全 3 話<span class="sp-br"></span>ギャラリーを見て鍵を手に入れよう！</span></summary><ol class="side-eps">'
+    var side = '<li class="side"><details><summary><span class="ep-no">幕間</span><span class="ep-title"><span class="one"><span class="nw">オフィシャルサイト</span><span class="tbr"> </span><span class="nw">SWEETs 限定</span></span></span><span class="ep-date">' + (open ? '' : '12月12日 22:00 公開') + '</span><span class="ep-go acc" aria-hidden="true">▾</span><span class="side-sub">函館 SIDE STORY・全 3 話<span class="sp-br"></span>ギャラリーを見て鍵を手に入れよう！</span></summary><ol class="side-eps">'
       + SIDE.map(function (t, k) { return open
         ? '<li><a href="../../sweets/hakodate/side.html?ep=' + (k + 1) + '"><span class="ep-no">' + LOCK(hasKey || k < opened) + 'Episode ' + (k + 1) + '</span><span class="ep-title">' + ((hasKey || k < opened) ? t : '') + '</span><span class="ep-go" aria-hidden="true">→</span></a></li>'
         : '<li><div class="soon"><span class="ep-no">' + LOCK(hasKey || k < opened) + 'Episode ' + (k + 1) + '</span><span class="ep-title"></span></div></li>'; }).join('')   /* 公開前は題を出さない（2026-12-05） */
