@@ -189,9 +189,10 @@ if (!window.__SE_LOCK) {
     { name: 'あじさい', en: 'AJISAI', photos: [15, 16, 17] },   // p17＝ラーメンをすするハヤテ（2026-12-05 追加・塩ラーメンの版 76f8f0d1 に差し替え）   // のれんの前の 3 人（p15）・ラーメンのヒナタとコウタ（p16・スープを飲む版 9bee6a10 に差し替え）（2026-12-05）
     { name: 'ハセガワストア', en: 'HASEGAWA STORE', photos: [1, 4, 14] },   // ヒナタは新しく作った おみやげコーナーの写真（p14）に（2026-12-05）   // ヒナタは看板アップで牛が写っていない p06（壁の牛の絵がちがうので p05 はやめた・新しく作る予定。2026-12-05 ユーザー）
     // 2026-12-12 ことりさん「ギャラリーの枠1列追加して」「13日0時以降に公開(枠もこの時間から)」「別々の場所で3枚にする」：函館山（p19）・熱帯植物園（p20）・3 枚目はまだ
-    { name: 'Another', en: '', photos: [19, 20], soon: 1, from: '2026-12-13T00:00:00+09:00' },
+    { name: 'Another', en: '', photos: [19, 20], size: 3, photoFrom: { 19: '2026-12-14T00:00:00+09:00', 20: '2026-12-16T00:00:00+09:00' } },   // 2026-12-12 ことりさん「函館山が12がつ14、つぎのが16公開にして」：写真ごとに公開。列は 1 枚目が出る 14 日から。まだの枠は「もうすぐ」
   ];
-  const GROUPS = ALL_GROUPS.filter(g => !g.from || PREVIEW || Date.now() >= Date.parse(g.from));   // 公開時刻（from）より前は列ごと出さない
+  const isOut = (t) => !t || PREVIEW || Date.now() >= Date.parse(t);
+  const GROUPS = ALL_GROUPS.map(g => { if (!g.photoFrom) return g; const ph = g.photos.filter(n => isOut(g.photoFrom[n])); return { ...g, photos: ph, soon: (g.size || 3) - ph.length }; }).filter(g => g.photos.length);   // 公開時刻より前の写真は出さず、1 枚も出ていない列は列ごと出さない
   // 写真ごとの一言（大きく見たときに写真の下に出す）。キーは写真の番号（img/pNN.webp）
   const CAPTIONS = {
     12: ['ハヤテ', '函館といえばここだよな！'],   // 1 枚目は形がちがったので、同じ場面の縦長（p12）に入れ替え（2026-12-05 ユーザー「じゃいれかえ」）
