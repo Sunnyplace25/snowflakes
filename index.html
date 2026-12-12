@@ -2063,6 +2063,15 @@ function sfShare(anchor) {
         var status = document.getElementById('otohazu-status');
         var sub    = document.getElementById('otohazu-sub');
         if (!banner) return;
+        // 2026-12-12 完結（ep.115・12/11 21:30）→ 完結・1話から読む（ことりさん）
+        if (now >= new Date('2026-12-11T21:30:00+09:00')) {
+          banner.classList.remove('active');
+          banner.href = 'https://ncode.syosetu.com/n1351mq/1/';
+          if (epEl)   epEl.textContent   = '完結';
+          if (sub)    sub.textContent    = '全115話　応援ありがとうございました！';
+          if (status) status.textContent = '1話から読む';
+          return;
+        }
 
         var current = null;
         var next    = null;

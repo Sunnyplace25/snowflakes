@@ -208,6 +208,15 @@
     narou(function (map) {
       box.innerHTML = (w.serials || []).filter(function (s) { return s.ncode; }).map(function (s) {
         var n = !map.error && map[s.ncode], ok = !!(n && n.lastup);
+        if (w.completed) {   // 完結した作品：1話へ・全話数とお礼（2026-12-12）
+          var cp = w.completed;
+          return '<a class="sf-upd" style="--c:' + color + '" href="' + esc(s.url + '1/') + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="sf-upd-shine"></span><span class="sf-upd-dot"></span>' +
+            '<span class="sf-upd-body"><span class="sf-upd-label">COMPLETED</span>' +
+            '<span class="sf-upd-title">' + esc(w.short || w.title) + '<span class="sf-upd-ep">完結</span></span>' +
+            '<span class="sf-upd-sub">' + esc(s.label) + '　全' + cp.episodes + '話' + (cp.thanks ? '　' + esc(cp.thanks) : '') + '</span></span>' +
+            '<span class="sf-upd-side"><span class="sf-upd-status">1話から読む</span><span class="sf-upd-arrow">→</span></span></a>';
+        }
         var today = ok && n.lastup.slice(0, 10) === todayJst();
         var href = ok ? s.url + n.episodes + '/' : s.url;
         var sub = !ok ? '最新話は連載ページでご確認ください' : today ? '今日更新しました ✦' : '最終更新 ' + n.lastup.slice(0, 16).replace(/-/g, '/');
