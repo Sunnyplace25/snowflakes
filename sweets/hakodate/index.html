@@ -46,6 +46,8 @@
     .grid .cell:not(.liked) button.ph { cursor:default; }
     .grid .cell .tap { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; font-size:11px; color:#fff; letter-spacing:.08em; text-shadow:0 1px 6px rgba(0,0,0,.9); pointer-events:none; transition:opacity .4s; }
     .grid .cell.liked .tap { opacity:0; }
+    .grid .cell.soon { aspect-ratio:3/4; border:1px dashed var(--border); border-radius:10px; display:flex; align-items:center; justify-content:center; }
+    .grid .cell.soon::after { content:'もうすぐ'; font-size:11px; letter-spacing:.12em; color:var(--muted); }
     .grid .cell.shake { animation:shake .35s; }
     @keyframes shake { 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
     @keyframes nudge { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
@@ -179,11 +181,14 @@ if (!window.__SE_LOCK) {
   const esc = (s) => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const load = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-  const GROUPS = [
+  const ALL_GROUPS = [
     { name: 'ラッキーピエロ', en: 'LUCKY PIERROT', photos: [12, 8, 18] },   // 並び：ハヤテのピース → ヒナタの椅子 → コウタ。残りの 3 枚（10・11・12）はカット（2026-12-05 ユーザー）
     { name: 'あじさい', en: 'AJISAI', photos: [15, 16, 17] },   // p17＝ラーメンをすするハヤテ（2026-12-05 追加・塩ラーメンの版 76f8f0d1 に差し替え）   // のれんの前の 3 人（p15）・ラーメンのヒナタとコウタ（p16・スープを飲む版 9bee6a10 に差し替え）（2026-12-05）
     { name: 'ハセガワストア', en: 'HASEGAWA STORE', photos: [1, 4, 14] },   // ヒナタは新しく作った おみやげコーナーの写真（p14）に（2026-12-05）   // ヒナタは看板アップで牛が写っていない p06（壁の牛の絵がちがうので p05 はやめた・新しく作る予定。2026-12-05 ユーザー）
+    // 2026-12-12 ことりさん「ギャラリーの枠1列追加して」「13日0時以降に公開(枠もこの時間から)」「別々の場所で3枚にする」：函館山（p19）・熱帯植物園（p20）・3 枚目はまだ
+    { name: 'Another', en: '', photos: [19, 20], soon: 1, from: '2026-12-13T00:00:00+09:00' },
   ];
+  const GROUPS = ALL_GROUPS.filter(g => !g.from || PREVIEW || Date.now() >= Date.parse(g.from));   // 公開時刻（from）より前は列ごと出さない
   // 写真ごとの一言（大きく見たときに写真の下に出す）。キーは写真の番号（img/pNN.webp）
   const CAPTIONS = {
     12: ['ハヤテ', '函館といえばここだよな！'],   // 1 枚目は形がちがったので、同じ場面の縦長（p12）に入れ替え（2026-12-05 ユーザー「じゃいれかえ」）
@@ -225,7 +230,7 @@ if (!window.__SE_LOCK) {
   const grid = document.getElementById('groups'), lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
   let k = 0;
   grid.innerHTML = GROUPS.map(g => '<div class="spot"><h3>' + g.name + '<small>' + g.en + '</small></h3><div class="grid">' + g.photos.map(n => { const i = k++;
-    return '<div class="cell' + (seen.includes(n) ? ' seen' : '') + (likes.includes(n) ? ' liked' : '') + '" data-n="' + n + '"><button class="ph" data-i="' + i + '"><img src="' + PHOTOS[i] + '" alt="' + g.name + 'の写真" loading="lazy"></button><span class="tap">♡ を押して見る</span><button class="heart' + (likes.includes(n) ? ' on' : '') + '" aria-label="いいね">' + HEART + '</button></div>'; }).join('') + '</div></div>').join('');
+    return '<div class="cell' + (seen.includes(n) ? ' seen' : '') + (likes.includes(n) ? ' liked' : '') + '" data-n="' + n + '"><button class="ph" data-i="' + i + '"><img src="' + PHOTOS[i] + '" alt="' + g.name + 'の写真" loading="lazy"></button><span class="tap">♡ を押して見る</span><button class="heart' + (likes.includes(n) ? ' on' : '') + '" aria-label="いいね">' + HEART + '</button></div>'; }).join('') + '<div class="cell soon"></div>'.repeat(g.soon || 0) + '</div></div>').join('');
   const prog = () => { document.getElementById('gprog').textContent = '♡ ' + likes.length + ' ／ ' + PHOTOS.length + ' 枚'; };
   const toast = (msg) => { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { t.style.display = 'none'; }, 3200); };
 
@@ -245,7 +250,7 @@ if (!window.__SE_LOCK) {
       renderBar(); renderAcc(); const ni = document.querySelector('.acc-item[data-i="' + (opened - 1) + '"]'); if (ni) ni.classList.add('new');
     }
   }
-  grid.querySelectorAll('.cell').forEach(c => { c.querySelector('.heart').onclick = (e) => { e.stopPropagation(); toggleLike(c); }; });
+  grid.querySelectorAll('.cell[data-n]').forEach(c => { c.querySelector('.heart').onclick = (e) => { e.stopPropagation(); toggleLike(c); }; });
 
   // 大きく見たときは、その場所の 3 枚の中だけで送る（2026-12-05「そのまま流れて画像見れちゃうのはやめたい」）
   const GSTART = []; { let o = 0; GROUPS.forEach(g => { g.photos.forEach(() => GSTART.push([o, g.photos.length])); o += g.photos.length; }); }
