@@ -45,6 +45,7 @@
     '代表作品': ['Featured Works', '대표 작품', '代表作品'],
     'すべての作品を見る →': ['See all works →', '모든 작품 보기 →', '查看全部作品 →'],
     '連載小説・シリーズ': ['Serial novel / series', '연재 소설・시리즈', '连载小说・系列'],
+    '連載小説・完結': ['Serial novel / completed', '연재 소설・완결', '连载小说・完结'],
     '連載小説': ['Serial novel', '연재 소설', '连载小说'],
     '約束なんてしていない。それでも、三人の音は続いていく。': ['No promises were ever made. Still, the sound of the three goes on.', '약속 같은 건 하지 않았다. 그래도 세 사람의 소리는 이어진다.', '从未许下约定。即便如此，三人的声音仍在继续。'],
     '作品ページへ →': ['Go to the work page →', '작품 페이지로 →', '前往作品页面 →'],

@@ -53,7 +53,7 @@
       // 章ごとのページ（2026-11-06 第一章を公開。第二章 chapter2/ は試作中でまだ載せない）。あらすじのすぐ下にカードで出す（2026-11-07）
       chapters: [{ title: '第一章', note: '全25話', href: 'chapter1/', bg: 'artists/amaoto-club/img/bg_myon.webp', bgPos: '72% 25%', bgSize: '210% auto' }] },   // ミョンの目元をうすく
     { id: 'otohazu', status: 'public', featured: true, order: 3,
-      title: '音を覚えるだけの外れスキルで追放された俺、失われた古代魔法を全部再生できるらしい', short: '音ハズ', kind: '連載小説', page: 'stories/otohazu/',
+      title: '音を覚えるだけの外れスキルで追放された俺、失われた古代魔法を全部再生できるらしい', short: '音ハズ', kind: '連載小説・完結', page:   /* 2026-12-12 ことりさん「音ハズ完結したので」ep.115 で完結 */ 'stories/otohazu/',
       lead: '山吹ことりが描く、「音」が運命を変える異世界ファンタジー。',
       // 2026-10-29 ユーザー指定のイラストに差し替え（元画像は制作用の保管場所。対応は引き継ぎ資料）。旧：広告画像 otohazu_ad.webp（ファイルは残している）
       image: 'img/works/otohazu.webp', imageSpec: '1600×900（16:9）',
