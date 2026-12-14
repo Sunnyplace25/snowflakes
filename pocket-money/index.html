@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f0f8ff">
+<title>スノフレのおこづかい帳</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="おこづかい帳">
+<!-- Google tag (gtag.js) -->
+<script>try{var q=location.search;if(/[?&]noga=1/.test(q))localStorage.setItem('sf_noga','1');if(/[?&]noga=0/.test(q))localStorage.removeItem('sf_noga');if(localStorage.getItem('sf_noga')==='1')window['ga-disable-G-DZDSHRWLQF']=true;}catch(e){}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DZDSHRWLQF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DZDSHRWLQF');</script>
+<style>
+:root{color-scheme:light;--ink:#17354c;--blue:#185780;--muted:#526a7b;--red:#a13e55;--line:#d7e6ee;--paper:#fff;--snow:#f0f8ff}
+*{box-sizing:border-box}body{margin:0;background:#e2eff8;color:var(--ink);font:500 16px/1.5 "Hiragino Maru Gothic ProN","Yu Gothic",Meiryo,sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:12px;background:white;padding:7px 12px;font-weight:700}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #407fa4;outline-offset:2px}button[aria-pressed=true],nav button[aria-current=page]{background:#d9edf9;border-color:#86b6d1;color:#124a6c}.app{max-width:520px;margin:auto;min-height:100dvh;background:var(--snow);padding:16px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:0 0 50px #4167851a}header{display:flex;align-items:center;gap:10px;margin-bottom:12px}.snow{background:#dceefb;color:#1d6594;display:grid;place-items:center;width:38px;height:38px;border-radius:13px;font-size:24px}h1{font-size:clamp(18px,5vw,24px);margin:0}h2{font-size:17px;margin:0 0 8px}.hero{position:relative;isolation:isolate;overflow:hidden;background:#d9edfc;border:1px solid #bddcf1;border-radius:24px;padding:14px 16px;min-height:164px}.hero:before{content:"❄";position:absolute;right:7px;top:-30px;color:#fff9;font-size:116px;z-index:-1}.balance{display:block;font-weight:900;font-size:clamp(23px,8vw,38px);line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.wallet-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin-bottom:10px}
+.snow{width:44px;height:44px;flex:none;text-decoration:none}.snow:focus-visible{outline:3px solid #407fa4;outline-offset:2px}
+.goal{margin:-2px 0 10px}.goal progress{display:block;width:100%;height:13px;accent-color:#19648b}
+.goal p{font-size:13px;margin:4px 0 0;overflow-wrap:anywhere}
+.settings-form .earn{margin-top:4px}
+.favorite-label select{padding-inline:6px}
+.portrait{position:relative;overflow:hidden;width:116px;height:116px;border:3px solid #fff;border-radius:50%;background:#eef8ff;box-shadow:0 2px 0 #b8d9ed}
+.portrait img{width:100%;height:100%;padding:4px;object-fit:contain}
+.portrait[data-character=kouta]{background:#fff0f3}
+
+.portrait[data-character=hayate]{background:#fff7dc}
+.speech{display:flex;align-items:center;gap:7px;margin:0;padding:7px 10px;border-radius:12px;background:white;font-size:13px}.speech img{width:27px;height:32px;object-fit:contain}.speech strong{color:var(--blue);white-space:nowrap}.actions,nav,.month,.totals{display:flex;gap:8px}.actions{margin:10px 0}.actions button{flex:1;min-height:51px}.earn{background:#19648b;color:white;border-color:#19648b}.spend{background:#ffe9ee;color:#862c46;border-color:#efc7d1}nav{margin-bottom:10px}nav button{flex:1;font-size:13px;padding-inline:0;white-space:nowrap}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:11px;margin-bottom:10px}.month{align-items:center;justify-content:space-between;margin-bottom:6px}.month button{width:44px;font-size:22px;padding:0}.totals{margin-bottom:10px}.totals div{flex:1;min-width:0;border-radius:10px;background:#edf7fc;padding:7px 9px;font-size:12px}.totals div+div{background:#fff1f3}.totals strong{display:block;font-size:16px;overflow-wrap:anywhere}.positive{color:var(--blue)}.negative{color:var(--red)}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}.weekday{font-size:12px;color:var(--muted);padding:3px 0}.day{padding:3px 0;min-width:0;min-height:52px;background:#f6fafc;border-radius:8px;font-size:13px;display:flex;align-items:center;flex-direction:column;justify-content:start;line-height:1.14}.day small{display:block;font-size:clamp(8px,2.4vw,11px);max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.day.today span{border-bottom:2px solid #4088ac}.row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:left;margin-top:6px;background:#f8fbfd}.row span{min-width:0;overflow-wrap:anywhere}.row small{display:block;color:var(--muted);font-weight:500}.empty{color:var(--muted);font-size:14px;margin:5px 0}.line{display:flex;justify-content:space-between;gap:7px;font-size:14px;margin:8px 0 2px}.bar{height:8px;border-radius:8px;background:#eef3f6;overflow:hidden}.bar span{height:100%;display:block;background:#4a90b7}.bar.negative span{background:#d5738a}canvas{display:block;width:100%;height:145px;margin-top:8px}.category-form{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.category-form input{flex:1;min-width:110px}.category-form select{max-width:100%}.category{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:4px 0}.category span{overflow-wrap:anywhere}.category button{font-size:13px}.danger{color:#a13e55}.form-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}.form-actions button:last-child{margin-left:auto}dialog{border:1px solid var(--line);border-radius:22px;background:white;color:var(--ink);width:min(410px,calc(100% - 22px));max-height:90dvh;padding:17px}dialog::backdrop{background:#15334f70}label{display:grid;gap:4px;margin:9px 0;font-weight:700;font-size:14px}input,select{min-height:44px;border:1px solid #9ab7ca;border-radius:9px;padding:5px 8px;background:white;color:var(--ink);min-width:0;width:100%;font-size:16px}.category-form select{width:auto}.error{color:#9c2642;font-size:14px}[hidden]{display:none!important}
+:root{--theme-back:#e2eff8;--theme-paper:#f0f8ff;--theme-hero:#d9edfc;--theme-edge:#bddcf1;--theme-accent:#19648b;--theme-selected:#d9edf9;--theme-selected-edge:#86b6d1;--theme-focus:#407fa4}
+:root[data-theme=kouta]{--theme-back:#f6e2e7;--theme-paper:#fff4f6;--theme-hero:#f9dbe3;--theme-edge:#eab9c8;--theme-accent:#9b2e49;--theme-selected:#f8dce5;--theme-selected-edge:#ce829b;--theme-focus:#a74360}
+:root[data-theme=hayate]{--theme-back:#faefce;--theme-paper:#fffae9;--theme-hero:#ffebae;--theme-edge:#e8d087;--theme-accent:#805600;--theme-selected:#fff0bf;--theme-selected-edge:#c2a04d;--theme-focus:#936700}
+body{background:var(--theme-back)}
+.app{background:var(--theme-paper)}
+.hero{background:var(--theme-hero);border-color:var(--theme-edge)}
+.snow{background:var(--theme-selected);color:var(--theme-accent)}
+.earn{background:var(--theme-accent);border-color:var(--theme-accent)}
+.speech strong{color:var(--theme-accent)}
+.goal progress{accent-color:var(--theme-accent)}
+.day.today span{border-color:var(--theme-accent)}
+button[aria-pressed=true],nav button[aria-current=page]{background:var(--theme-selected);border-color:var(--theme-selected-edge);color:var(--theme-accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,.snow:focus-visible{outline-color:var(--theme-focus)}
+nav .settings-button{font-size:23px;line-height:1}
+.music{padding:0 11px}
+.music summary{cursor:pointer;display:list-item;min-height:44px;padding:9px 0;font-weight:700;color:var(--theme-accent)}
+.music audio{display:block;width:100%;height:44px}
+.music p{font-size:13px;margin:6px 0 10px}.music .lock-hint{margin:-2px 0 8px;padding:6px 9px;border-radius:9px;background:#f3f7fa;color:var(--muted)}
+.music summary:focus-visible,.music audio:focus-visible{outline:3px solid var(--theme-focus);outline-offset:2px}
+</style>
+<body>
+<div class="app">
+<header><a class="snow" href="https://sunnyplace25.github.io/snowflakes/" target="_blank" rel="noopener" aria-label="Snow flakes 公式HP（別のタブで開く）">❄</a><h1>スノフレのおこづかい帳</h1></header>
+<section class="hero" aria-label="おさいふ">
+  <div class="wallet-top">
+    <div>
+      <span>いまのおさいふ</span><strong class="balance" id="balance">0円</strong>
+    </div>
+    <div class="portrait" id="portrait" data-character="hinata"><img id="favorite-image" src="face_hinata.webp" alt="ヒナタ"></div>
+  </div>
+  <div id="goal" class="goal" hidden>
+    <strong id="goal-status"></strong>
+    <progress id="goal-progress" aria-label="ちょきんの進みぐあい"></progress>
+    <p id="goal-plan"></p>
+  </div>
+  <p class="speech" role="status" aria-live="polite"><img id="speaker-image" src="chibi_hinata.webp" alt=""><strong id="speaker">ヒナタ</strong><span id="speech">おこづかい、いっしょに記録しよう。</span></p>
+</section>
+<div class="actions"><button class="earn" data-add="in">＋ もらった</button><button class="spend" data-add="out">− つかった</button></div>
+<details class="music panel">
+  <summary>♫ 音楽</summary>
+  <label>曲をえらぶ
+    <select id="music-track">
+      <option value="music/okozukai-kakumei.mp3">お小遣い革命（雨音クラブ）</option>
+      <option value="music/sono-toki-no-tameni.mp3" data-lock="goal" data-title="その時のために（Snow flakes）">その時のために（Snow flakes）</option>
+    </select>
+  </label>
+  <p id="music-lock" class="lock-hint" hidden></p>
+  <audio id="music-player" aria-label="曲の再生" controls preload="none"></audio>
+  <p>Words &amp; Music by Kotori Yamabuki</p>
+  <p id="music-error" class="error" role="alert" hidden>曲を読み込めませんでした。もう一度曲をえらんでください。</p>
+</details>
+<nav aria-label="ページ"><button data-page="calendar" aria-current="page">カレンダー</button><button data-page="report">まとめ</button><button data-page="categories">カテゴリ</button><button class="settings-button" data-page="settings" aria-label="設定" title="設定">⚙</button></nav>
+<div id="month-controls" class="panel">
+  <div class="month"><button id="prev" aria-label="前の月">‹</button><strong id="month-label"></strong><button id="next" aria-label="次の月">›</button></div>
+  <div class="totals"><div>もらった<strong class="positive" id="income"></strong></div><div>つかった<strong class="negative" id="expense"></strong></div></div>
+  <section id="calendar"><div class="calendar" id="days" aria-label="月カレンダー"></div></section>
+  <section id="report" hidden>
+    <h2>この月のおさいふの変化</h2><canvas id="trend" role="img" aria-label="月内の残高の変化"></canvas><p class="empty" id="trend-summary"></p>
+    <h2>カテゴリごとの合計</h2>
+    <div class="actions"><button data-report="out" aria-pressed="true">つかった</button><button data-report="in" aria-pressed="false">もらった</button></div>
+    <div id="breakdown"></div>
+  </section>
+</div>
+<section id="records" class="panel"><h2 id="record-title"></h2><div id="record-list"></div></section>
+<section id="categories" class="panel" hidden>
+  <h2>カテゴリをつくる</h2>
+  <form id="category-form" class="category-form">
+    <select name="kind" aria-label="カテゴリの種類"><option value="out">つかった</option><option value="in">もらった</option></select>
+    <input name="label" aria-label="カテゴリ名" placeholder="カテゴリ名" required maxlength="16"><button>追加</button>
+  </form>
+  <p class="error" id="category-error" role="alert"></p><div id="category-list"></div>
+</section>
+<section id="settings" class="panel" hidden>
+  <h2>おこづかい帳の設定</h2>
+  <form id="settings-form" class="settings-form">
+    <label>呼んでほしい名前<input id="nickname" maxlength="20" placeholder="ニックネームでもOK"></label>
+    <label>推しキャラ
+      <select id="favorite">
+        <option value="hinata">ヒナタ</option>
+        <option value="kouta">コウタ</option>
+        <option value="hayate">ハヤテ</option>
+      </select>
+    </label>
+    <label>ちょきんの目標（円）<input id="goal-amount" type="number" inputmode="numeric" min="1" max="99999999" step="1" placeholder="たとえば 3000"></label>
+    <label>そのためにどうする？<input id="saving-plan" maxlength="80" placeholder="たとえば 毎月500円ずつためる"></label>
+    <button class="earn">設定を保存する</button>
+  </form>
+  <p id="settings-error" class="error" role="alert"></p>
+</section>
+<p id="storage-error" class="error" role="alert" hidden></p>
+</div>
+<dialog id="editor" aria-labelledby="editor-title">
+<form id="entry-form">
+  <h2 id="editor-title"></h2>
+  <label>金額（円）<input name="amount" type="number" inputmode="numeric" min="1" max="99999999" step="1" required></label>
+  <label>日にち<input name="date" type="date" min="1900-01-01" max="9999-12-31" required></label>
+  <label>カテゴリ<select name="category" required></select></label>
+  <label>メモ（かかなくてもOK）<input name="memo" maxlength="80"></label>
+  <div class="form-actions"><button type="button" id="cancel">やめる</button><button type="button" class="danger" id="delete">けす</button><button class="earn">保存する</button></div>
+  <p class="error" id="entry-error" role="alert"></p>
+</form>
+</dialog>
+<script src="notebook.js" defer></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body>
+</html>

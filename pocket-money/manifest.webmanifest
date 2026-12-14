@@ -1,0 +1,30 @@
+{
+  "name": "スノフレのおこづかい帳",
+  "short_name": "おこづかい帳",
+  "description": "Snow flakes のちびキャラと使える、おこづかい帳",
+  "id": "/snowflakes/pocket-money/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f0f8ff",
+  "theme_color": "#f0f8ff",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
