@@ -74,7 +74,7 @@ nav .settings-button{font-size:23px;line-height:1}
     </select>
   </label>
   <p id="music-lock" class="lock-hint" hidden></p>
-  <audio id="music-player" aria-label="曲の再生" controls preload="none"></audio>
+  <audio id="music-player" aria-label="曲の再生" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture oncontextmenu="return false" preload="none"></audio>
   <p>Words &amp; Music by Kotori Yamabuki</p>
   <p id="music-error" class="error" role="alert" hidden>曲を読み込めませんでした。もう一度曲をえらんでください。</p>
 </details>
