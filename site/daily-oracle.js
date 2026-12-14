@@ -137,8 +137,15 @@
     if (typeof gtag === 'function') { try { gtag('event', name, params || {}); } catch (e) {} }
   }
 
+  function notifyFinished() {
+    document.dispatchEvent(new Event('sf:daily-oracle-finished'));
+  }
+
   var state = load();
-  if (state && state.date === today()) return;            // 今日はもう表示済み
+  if (state && state.date === today()) {
+    if (state.flipped) notifyFinished();
+    return;
+  }
   var idx = Math.floor(Math.random() * CARDS.length);
   var up  = Math.random() < 0.5;
   state = { date: today(), idx: idx, up: up, flipped: false };
@@ -251,10 +258,16 @@
         requestAnimationFrame(function() { res.classList.add('show'); });
       }, 900);
     }
-    function close() {
+    var closing = false;
+    function close(showAnnouncement = true) {
+      if (closing) return;
+      closing = true;
       el.classList.remove('show');
       document.removeEventListener('keydown', onKey);
-      setTimeout(function() { el.style.display = 'none'; }, 400);
+      setTimeout(function() {
+        el.style.display = 'none';
+        if (showAnnouncement && state.flipped) notifyFinished();
+      }, 400);
       track('daily_oracle_close', { flipped: !!state.flipped });
     }
     function onKey(e) { if (e.key === 'Escape') close(); }
@@ -270,7 +283,7 @@
         track('daily_oracle_go', { destination: go, card: card.arch });
         if (go !== 'novel') return;                       // Under tone・今日の音・音診断は通常のリンク
         e.preventDefault();
-        close();
+        close(false);
         var target = document.getElementById('update-banner') || document.getElementById('sf-banner-wrap');
         if (!target) return;
         setTimeout(function() {
