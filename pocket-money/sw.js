@@ -1,6 +1,6 @@
 // スノフレのおこづかい帳：オフラインでも開けるように、ページ・画像・曲をためておく（2026-12-14）
 // 中身を変えたら VERSION を上げる（古いものは消えて入れ直される）
-const VERSION = 'pocket-money-1.02'
+const VERSION = 'pocket-money-1.02-2'
 const FILES = ["./","index.html","notebook.js","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","chibi_hayate.webp","chibi_hinata.webp","chibi_kouta.webp","face_hayate.webp","face_hinata.webp","face_kouta.webp","music/okozukai-kakumei.mp3","music/sono-toki-no-tameni.mp3"]
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())))
 self.addEventListener('activate', e => e.waitUntil(

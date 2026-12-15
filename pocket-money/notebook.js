@@ -236,38 +236,50 @@ async function drawReport({ label, nickname, totals, categories, goal, plan, bal
     ctx.fillText(value, x, y, width)
   }
   box(0, 0, 1080, 1350, theme.paper, 0)
-  box(48, 48, 984, 228, theme.hero)
-  text('スノフレのおこづかい帳', 88, 117, 38, { color: theme.accent })
-  text(label, 88, 188, 61, { weight: 800 })
-  if (nickname) text(nickname, 88, 247, 34)
+  // 2026-12-15 記録が少ない月でも空きが目立たないよう、欄の高さを中身に合わせ、全体を上下の中央に置く
+  const planLines = []
+  if (goal && plan) {
+    const chars = Array.from('ためる作戦　' + plan)
+    for (let start = 0; start < chars.length; start += 31) planLines.push(chars.slice(start, start + 31).join(''))
+  }
+  const rows = Math.max(categories.length, 1)
+  const heights = [162, 110 + (rows - 1) * 47 + 45]
+  if (goal) heights.push(planLines.length ? 134 + (planLines.length - 1) * 35 + 40 : 110)
+  heights.push(150)
+  const used = 228 + heights.reduce((total, value) => total + value, 0)
+  const gap = Math.max(24, Math.min(48, (1242 - used) / heights.length))
+  let top = 48 + Math.max(0, (1242 - used - gap * heights.length) / 2)
+  box(48, top, 984, 228, theme.hero)
+  text('スノフレのおこづかい帳', 88, top + 69, 38, { color: theme.accent })
+  text(label, 88, top + 140, 61, { weight: 800 })
+  if (nickname) text(nickname, 88, top + 199, 34)
+  top += 228 + gap
   totals.forEach(([title, value], index) => {
     const left = 48 + index * 334
-    box(left, 300, 316, 162, index === 2 ? theme.hero : '#ffffff')
-    text(title, left + 22, 354, 30, { width: 272 })
-    text(money(value), left + 22, 423, 52, { color: theme.accent, width: 272, weight: 800 })
+    box(left, top, 316, 162, index === 2 ? theme.hero : '#ffffff')
+    text(title, left + 22, top + 54, 30, { width: 272 })
+    text(money(value), left + 22, top + 123, 52, { color: theme.accent, width: 272, weight: 800 })
   })
-  box(48, 486, 984, 347, '#ffffff')
-  text('つかったお金', 88, 545, 36)
-  if (!categories.length) text('この月は つかった記録がありません。', 88, 615, 29)
+  top += 162 + gap
+  box(48, top, 984, heights[1], '#ffffff')
+  text('つかったお金', 88, top + 59, 36)
+  if (!categories.length) text('この月は つかった記録がありません。', 88, top + 115, 29)
   categories.forEach(([name, amount], index) => {
-    const y = 596 + index * 47
+    const y = top + 110 + index * 47
     text(name, 88, y, 29, { width: 570 })
     text(money(amount), 984, y, 32, { color: theme.accent, width: 288, align: 'right' })
   })
+  top += heights[1] + gap
   if (goal) {
-    box(48, 856, 984, 232, '#ffffff')
-    text('目標 ' + money(goal) + 'まで あと' + money(Math.max(0, goal - balance)), 88, 910, 37)
-    box(88, 932, 904, 20, theme.hero, 10)
+    box(48, top, 984, heights[2], '#ffffff')
+    text('目標 ' + money(goal) + 'まで あと' + money(Math.max(0, goal - balance)), 88, top + 54, 37)
+    box(88, top + 76, 904, 20, theme.hero, 10)
     const fill = 904 * Math.max(0, Math.min(1, balance / goal))
-    if (fill > 0) box(88, 932, fill, 20, theme.accent, 10)
-    if (plan) {
-      const chars = Array.from('ためる作戦　' + plan)
-      const lines = []
-      for (let start = 0; start < chars.length; start += 31) lines.push(chars.slice(start, start + 31).join(''))
-      lines.forEach((line, index) => text(line, 88, 990 + index * 35, 28))
-    }
+    if (fill > 0) box(88, top + 76, fill, 20, theme.accent, 10)
+    planLines.forEach((line, index) => text(line, 88, top + 134 + index * 35, 28))
+    top += heights[2] + gap
   }
-  const bottom = goal ? 1112 : 916
+  const bottom = top
   box(48, bottom, 984, 150, theme.hero)
   const chibi = new Image()
   chibi.src = assetUrl('chibi_' + favorite + '.webp')
@@ -308,18 +320,21 @@ async function prepareReportShare(entries, balance) {
     categories: categoryTotals(entries, 'out').slice(0, 5),
   }
   const report = {
-    text: number + '月のおこづかい：もらった ' + money(income) + '／つかった ' + money(spending) + '／のこり ' + money(balance) + '。'
+    text: number + '月のおこづかい：もらった ' + money(income) + '／つかった ' + money(spending) + '／いまのおさいふ ' + money(balance) + '。'
       + (goal ? '目標 ' + money(goal) + 'まで あと' + money(Math.max(0, goal - balance)) : ''),
   }
   preparedReport = report
   shareButton.disabled = true
+  shareButton.textContent = 'じゅんびしています…'
   reportMessage('')
   try {
     const blob = await drawReport(summary)
     if (preparedReport !== report) return
     report.file = new File([blob], 'おこづかい帳-' + selectedMonth + '.png', { type: 'image/png' })
     shareButton.disabled = false
+    shareButton.textContent = 'おうちの人に見せる'
   } catch {
+    if (preparedReport === report) shareButton.textContent = 'おうちの人に見せる'
     if (preparedReport === report) reportMessage('画像を作れませんでした。まとめを開きなおしてください。')
   }
 }
