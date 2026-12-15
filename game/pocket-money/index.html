@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script>try{var q=location.search;if(/[?&]noga=1/.test(q))localStorage.setItem('sf_noga','1');if(/[?&]noga=0/.test(q))localStorage.removeItem('sf_noga');if(localStorage.getItem('sf_noga')==='1')window['ga-disable-G-DZDSHRWLQF']=true;}catch(e){}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZDSHRWLQF"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GT-MRQ2NK5K');gtag('config','G-DZDSHRWLQF');</script>
+  <title>スノフレのおこづかい帳｜GAME｜Snow flakes 公式</title>
+  <meta name="description" content="Snow flakes の3人といっしょにつける、おこづかい帳アプリ。もらった・つかったを記録して、推しといっしょにちょきん。目標を達成すると新しい曲がひらきます。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="スノフレのおこづかい帳｜Snow flakes">
+  <meta property="og:description" content="Snow flakes の3人といっしょにつける、おこづかい帳アプリ。目標を達成すると新しい曲がひらきます。">
+  <meta property="og:url" content="https://sunnyplace25.github.io/snowflakes/game/pocket-money/">
+  <meta property="og:image" content="https://sunnyplace25.github.io/snowflakes/img/games/pocket-money.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <meta name="theme-color" content="#0c1220">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../artists/artist.css">
+  <link rel="stylesheet" href="../../site/site.css">
+  <style>
+    /* おこづかい帳の紹介（2026-12-14） */
+    .pm-hero-img { max-width: 880px; margin: 32px auto 0; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,.35); }
+    .pm-hero-img img { display: block; width: 100%; height: auto; }
+    .pm-video { max-width: 880px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; }
+    .pm-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .pm-steps { list-style: none; padding: 0; margin: 0; counter-reset: pm; display: grid; gap: 14px; }
+    .pm-steps li { counter-increment: pm; position: relative; padding: 18px 20px 18px 64px; border-radius: 14px; background: rgba(147,197,253,.06); border: 1px solid rgba(147,197,253,.16); color: #cbd5e1; line-height: 1.9; }
+    .pm-steps li::before { content: counter(pm); position: absolute; left: 18px; top: 18px; width: 32px; height: 32px; border-radius: 50%; background: #5aa9d6; color: #0c1220; font-weight: 600; display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; font-size: 18px; }
+    .pm-steps b { color: #e2e8f0; font-weight: 500; }
+    .pm-install { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .pm-install li { padding: 14px 18px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); color: #cbd5e1; line-height: 1.8; }
+    .pm-install b { display: inline-block; min-width: 8.5em; color: #93c5fd; font-weight: 500; }
+    .pm-note { margin-top: 18px; padding: 14px 18px; border-radius: 12px; border: 1px solid rgba(253,230,138,.25); background: rgba(253,230,138,.05); color: #e5d9a8; font-size: 14px; line-height: 1.9; }
+  </style>
+</head>
+<body data-artist="game-pocket-money">
+<canvas id="snow"></canvas>
+
+<nav>
+  <a class="nav-back" href="../">← Game</a>
+  <a class="nav-label" href="../../">Snow flakes</a>
+  <div class="nav-right">
+    <a class="nav-pill" href="../../">HOME</a>
+    <a class="nav-pill" href="../../music.html">MUSIC</a>
+  </div>
+</nav>
+
+<main>
+  <header class="sf-work-hero" style="--c:#93c5fd">
+    <p class="sf-work-kind">WEB APP</p>
+    <h1 class="sf-work-title">スノフレのおこづかい帳</h1>
+    <p class="sf-work-lead">Snow flakes の3人といっしょにつける、おこづかい帳。<br>推しといっしょに、ちょきん。</p>
+    <div class="hero-actions">
+      <button class="share-btn" onclick="sfArtistShare()" type="button">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        share
+      </button>
+    </div>
+    <div class="pm-hero-img"><img src="../../img/games/pocket-money.webp" alt="スノフレのおこづかい帳" width="1200" height="750"></div>
+    <div class="sf-actions" style="margin-top:28px"><a class="pill" href="../../pocket-money/">おこづかい帳をひらく →</a></div>
+  </header>
+  <div id="share-toast">リンクをコピーしました</div>
+
+  <!-- 紹介動画：YouTube の ID を下の PM_YOUTUBE に入れると表示（2026-12-14 ことりさん「YouTube にあげるから、あとでアドレス」） -->
+  <section class="sf-sec" id="movie" hidden>
+    <div class="sf-wrap">
+      <span class="sf-sec-label">MOVIE</span>
+      <h2 class="sf-sec-title sf-head-gap">紹介動画</h2>
+      <div class="pm-video" id="pm-video"></div>
+    </div>
+  </section>
+
+  <section class="sf-sec" id="about">
+    <div class="sf-wrap">
+      <span class="sf-sec-label">ABOUT</span>
+      <h2 class="sf-sec-title sf-head-gap">どんなアプリ？</h2>
+      <div class="sf-prose">
+        <p>もらったおこづかいと、つかったお金を記録するアプリです。<br>記録すると、推しのキャラクターがひとこと声をかけてくれます。</p>
+        <p>カレンダーで「いつ・いくら」がひと目でわかり、<br>まとめのグラフで、何にどれだけ使ったかもわかります。</p>
+        <p>ちょきんの目標を達成すると、<br>Snow flakes の新しい曲「その時のために」がきけるようになります。</p>
+        <p>無料で使えます。スマホにもパソコンにも入れられます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sf-sec" id="install">
+    <div class="sf-wrap">
+      <span class="sf-sec-label">INSTALL</span>
+      <h2 class="sf-sec-title sf-head-gap">アプリとして入れる</h2>
+      <div class="sf-prose"><p>ページを開いたあと、次の方法でホーム画面やデスクトップに入れると、アプリのように使えます。<br>一度開けば、インターネットにつながっていなくても使えます。</p></div>
+      <ul class="pm-install">
+        <li><b>iPhone・iPad</b>Safari で開き、共有ボタン（□に↑）→「ホーム画面に追加」</li>
+        <li><b>Android</b>Chrome で開き、右上の「︙」→「ホーム画面に追加」または「アプリをインストール」</li>
+        <li><b>パソコン</b>Edge や Chrome で開き、アドレス欄の右に出る「アプリをインストール」</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sf-sec" id="howto">
+    <div class="sf-wrap">
+      <span class="sf-sec-label">HOW TO</span>
+      <h2 class="sf-sec-title sf-head-gap">使い方</h2>
+      <ol class="pm-steps">
+        <li><b>最初に設定する</b><br>右上の ⚙ で、呼んでほしい名前・推しキャラ（ヒナタ／コウタ／ハヤテ）・ちょきんの目標・「そのためにどうする？」を決めます。推しを選ぶと、画面の色と顔が変わります。</li>
+        <li><b>もらったら記録する</b><br>「＋ もらった」を押して、金額・日にち・カテゴリを入れて「保存する」。メモは書かなくても大丈夫です。</li>
+        <li><b>つかったら記録する</b><br>「− つかった」から、同じように記録します。カテゴリは自分でつくることもできます。</li>
+        <li><b>カレンダーで見る</b><br>日ごとに、もらった（＋）・つかった（−）が並びます。‹ › で月を移れます。日にちを押すとその日の記録が出て、記録を押すと直したり消したりできます。</li>
+        <li><b>まとめで見る</b><br>月の中のおさいふの変わり方と、カテゴリごとの合計がグラフでわかります。</li>
+        <li><b>目標を達成して、曲をひらく</b><br>おさいふが目標の金額に届くと、「その時のために」がきけるようになります。一度ひらいた曲は、そのあともずっときけます。曲は「♫ 音楽」からえらんで再生します。</li>
+      </ol>
+      <div class="pm-note">記録は、使っているスマホやパソコンのブラウザの中にだけ保存されます。ほかの端末とは共有されません。ブラウザのデータを消したり、機種を変えたりすると、記録は戻せません。</div>
+      <div class="sf-actions" style="margin-top:28px"><a class="pill" href="../../pocket-money/">おこづかい帳をひらく →</a></div>
+    </div>
+  </section>
+
+  <section class="sf-sec" id="related">
+    <div class="sf-wrap">
+      <span class="sf-sec-label">RELATED</span>
+      <h2 class="sf-sec-title sf-head-gap">関連するコンテンツ</h2>
+      <div class="sf-links">
+        <a class="sf-link-row" href="../../stories/snowflakes/"><span class="sf-link-name">Snow flakes</span><span class="sf-link-note">作品ページ</span><span>→</span></a>
+        <a class="sf-link-row" href="../../music.html"><span class="sf-link-name">MUSIC</span><span class="sf-link-note">楽曲</span><span>→</span></a>
+        <a class="sf-link-row" href="../oto/"><span class="sf-link-name">あなたの音診断</span><span class="sf-link-note">診断</span><span>→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="a-footer" style="padding-top:88px;">
+  <div class="sf-footer-links"></div>
+  <p class="footer-note">© 2026- 山吹ことり / Snow flakes Story &amp; Music Project<br>All rights reserved. Unauthorized reproduction or AI training is prohibited.</p>
+</footer>
+
+<script src="../../artists/artists.js"></script>
+<script src="../../artists/artist.js"></script>
+<script src="../../site/site-data.js"></script>
+<script src="../../site/site.js"></script>
+<script src="../../site/site-footer.js" data-root="../../"></script>
+<script>
+  // 紹介動画の YouTube ID（例：https://youtu.be/XXXXXXXXXXX の XXXXXXXXXXX）。空のあいだは動画の欄を出さない
+  var PM_YOUTUBE = 'j-1_5ZqVWrQ';
+  if (PM_YOUTUBE) {
+    document.getElementById('pm-video').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + PM_YOUTUBE + '?rel=0" title="スノフレのおこづかい帳 紹介動画" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+    document.getElementById('movie').hidden = false;
+  }
+</script>
+</body>
+</html>

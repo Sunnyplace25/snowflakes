@@ -85,6 +85,10 @@
     { id: 'undertone', status: 'public', title: 'Under tone', kind: 'ノベルゲーム＆占い', href: 'game/undertone/',   // 作品紹介 → ゲーム本体（room/undertone/）
       text: '短編「ひとつ多い音」の続編となるノベルゲーム＆占い。プロローグはすぐに遊べます。',   // 旧 note「続きの章はアイテムを集めると開きます」は 2026-10-28 アイテム必須の解除に合わせて削除
       note: '', work: 'snowflakes', image: 'img/games/undertone.webp', markOnImage: 'Under tone', markPos: 'top', imageSpec: '1200×750（16:10）' },   // 路地裏（入口 GAME と同じ画像の別ファイル）：2026-10-29 ユーザー指定
+    // スノフレのおこづかい帳（2026-12-14 ことりさん。アプリ本体は pocket-money/・紹介は game/pocket-money/）
+    { id: 'pocket-money', status: 'public', title: 'スノフレのおこづかい帳', kind: 'おこづかい帳アプリ', href: 'game/pocket-money/',
+      text: 'Snow flakes の3人といっしょにつける、おこづかい帳。推しといっしょにちょきんして、目標を達成すると新しい曲がひらきます。',
+      note: '無料・スマホにもパソコンにも入れられます', credit: 'Created by Kotori Yamabuki', work: 'snowflakes', image: 'img/games/pocket-money.webp', imageSpec: '1200×750（16:10）' },
     { id: 'gacha', status: 'public', title: '今日の音', kind: 'ガチャ・占い', href: 'gacha/',
       text: '積もった ❄ Snow でガチャを引いてアイテムを集めよう。', note: '', work: 'snowflakes', image: 'img/games/gacha.webp', imageSpec: '1200×750（16:10）' },   // ちびキャラのスタジオ：2026-10-29 ユーザー指定
     // 2026-11-09 ユーザー指示で、いったん非表示（status を 'public' に戻せば出る）
@@ -113,7 +117,11 @@
     // 説明文：2026-10-29 ユーザー指定の文のまま（\n は改行。行の間は空けない・2026-10-29 指示。旧文「限定エピソードやLIVEアーカイブ、ノベルゲームなどが集まる場所です。」）
     { id: 'sweets', label: 'SWEETs', title: 'SWEETs ROOM', href: 'sweets/',
       text: 'Snow flakesの世界をもっと深く楽しめる、コアコンテンツエリア。\nアイテムを集めて、限定エピソードを解放しよう！\n本編では描かれなかった、彼らの意外な一面をのぞけるかも？\nLIVEアーカイブやノベルゲームなど、さまざまなコンテンツも楽しめます。（まもなくアップデート予定！）',
-      image: 'img/entrances/sweets.webp', markOnImage: 'SWEETs', imageSpec: '1200×675（16:9）' }   // 3人とスイーツ：2026-10-29 ユーザー指定
+      image: 'img/entrances/sweets.webp', markOnImage: 'SWEETs', imageSpec: '1200×675（16:9）' },   // 3人とスイーツ：2026-10-29 ユーザー指定
+    // 2026-12-15 ことりさん「探しづらいと思うんだよな わかる導線はほしい」：おこづかい帳アプリの入口
+    { id: 'pocket-money', label: 'APP', title: 'スノフレのおこづかい帳', href: 'game/pocket-money/',
+      text: 'Snow flakes の3人といっしょにつける、おこづかい帳アプリ。\n推しといっしょにちょきんして、目標を達成すると新しい曲がひらきます。',
+      image: 'img/games/pocket-money.webp', markOnImage: 'APP', imageSpec: '1200×750（16:10）' }
   ];
 
   // ── 最新情報（LATEST NEWS）─────
@@ -122,7 +130,9 @@
   // { date: 'YYYY-MM-DD', category: 'story'|'music'|'video'|'book'|'game'|'event'|'info', title, url（任意）, release（任意） }
   //   ・date が今日より先のものは、その日まで表示しない
   //   ・release: '作品ID' を書くと、同じ作品の自動の「リリース」行を出さない（同じ内容を二重に出さない）
-  var news = [];
+  var news = [
+    { date: '2026-12-15', category: 'game', title: '「スノフレのおこづかい帳」を公開しました', url: 'game/pocket-money/' }
+  ];
 
   // ── SHOP（構造だけ。visible を true にし、items を登録するまで表示しない） ──
   var shop = {

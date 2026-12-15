@@ -120,6 +120,7 @@
       transition: background 0.2s; white-space: nowrap;
     }
     .nav-app:hover { background: rgba(147,197,253,0.2); }
+    @media (max-width: 420px) { .nav-app { padding: 8px 12px; font-size: 13px; } }   /* 2026-12-15 「おこづかい帳」がスマホで切れないように */
     .nav-right { display: flex; align-items: center; gap: 12px; }
     @keyframes sweetsNeon {
       0%,60%,100% { box-shadow: none; border-color: rgba(249,168,212,0.35); }
@@ -565,8 +566,16 @@
 <!-- 今日のワンオラクル（1日1回・最初に表示。カードは Under tone と同じ。2026-11-20 追加） -->
 <script src="site/daily-oracle.js?v=20261214-popup-order" defer></script>
 
+<script>
+/* 2026-12-15 ことりさん「Aにするかぁ」：占いのあとのお知らせは、Sweet Encore と おこづかい帳 を開くたびに交互に 1 つだけ */
+(function () {
+  var seOn = Date.now() < Date.parse('2027-01-01T00:00:00+09:00'), pmOn = Date.now() < Date.parse('2027-02-01T00:00:00+09:00');
+  var turn = 0; try { turn = +(localStorage.getItem('sf_home_popup_turn') || 0); localStorage.setItem('sf_home_popup_turn', String((turn + 1) % 2)); } catch (e) {}
+  window.SF_HOME_POPUP = seOn && pmOn ? (turn ? 'pm' : 'se') : seOn ? 'se' : pmOn ? 'pm' : '';
+})();
+</script>
 <style>
-  #sweet-encore-popup {
+  #sweet-encore-popup, #pocket-money-popup {
     position: fixed;
     inset: 0;
     margin: auto;
@@ -579,9 +588,9 @@
     color: #f8fafc;
     text-align: center;
   }
-  #sweet-encore-popup::backdrop { background: rgba(8, 13, 24, .84); }
-  #sweet-encore-popup img { display: block; width: 100%; height: auto; }
-  #sweet-encore-popup button {
+  #sweet-encore-popup::backdrop, #pocket-money-popup::backdrop { background: rgba(8, 13, 24, .84); }
+  #sweet-encore-popup img, #pocket-money-popup img { display: block; width: 100%; height: auto; }
+  #sweet-encore-popup button, #pocket-money-popup button {
     position: absolute; top: 8px; right: 8px; width: 44px; height: 44px;
     border: 1px solid #95a3b8; border-radius: 50%;
     background: #101927; color: #fff; font-size: 24px; cursor: pointer;
@@ -590,13 +599,15 @@
     margin: 20px 12px 12px; color: #fff;
     font: 600 34px/1.1 'Cormorant Garamond', Georgia, serif;
   }
-  #sweet-encore-popup a {
+  #pocket-money-popup h2 { margin: 18px 12px 8px; color: #fff; font-size: 22px; font-weight: 700; letter-spacing: .04em; }
+  #sweet-encore-popup a, #pocket-money-popup a {
     display: inline-flex; align-items: center; justify-content: center;
     min-height: 44px; margin: 0 16px 22px; padding: 0 20px;
     border: 1px solid #95bce7; border-radius: 24px; color: #c5e0ff;
   }
   #sweet-encore-popup .se-pop-lead { margin: -2px 16px 18px; color: #dbe7f5; font-size: 14px; line-height: 1.8; letter-spacing: .03em; }
-  #sweet-encore-popup :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  #pocket-money-popup .se-pop-lead { margin: 0 16px 18px; color: #dbe7f5; font-size: 14px; line-height: 1.8; letter-spacing: .03em; }
+  #sweet-encore-popup :focus-visible, #pocket-money-popup :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 </style>
 <dialog id="sweet-encore-popup" aria-labelledby="sweet-encore-popup-title">
   <form method="dialog">
@@ -637,9 +648,42 @@
   });
   document.addEventListener('sf:daily-oracle-finished', function () {
     if (Date.now() >= expiresAt) return;
+    if (window.SF_HOME_POPUP && window.SF_HOME_POPUP !== 'se') return;   // 2026-12-15 交互（今回はおこづかい帳の番）
     const image = popup.querySelector('img');
     image.src = image.dataset.src;
     popup.showModal();
+  }, { once: true });
+})();
+</script>
+
+<dialog id="pocket-money-popup" aria-labelledby="pocket-money-popup-title">
+  <form method="dialog">
+    <button type="submit" aria-label="閉じる">×</button>
+  </form>
+  <img data-src="img/games/pocket-money.webp" width="1200" height="750" alt="">
+  <h2 id="pocket-money-popup-title">スノフレのおこづかい帳</h2>
+  <p class="se-pop-lead">推しといっしょに、ちょきん。<br>目標を達成すると、新しい曲がひらきます</p>
+  <a href="game/pocket-money/">使い方を見る</a>
+</dialog>
+<script>
+(function () {
+  if (window.SF_HOME_POPUP !== 'pm') return;
+  const popup = document.getElementById('pocket-money-popup');
+  if (typeof popup.showModal !== 'function') return;
+  const storageKey = 'sf_pocket_money_popup_closed';
+  try { if (sessionStorage.getItem(storageKey) === '1') return; } catch {}
+  const remember = function () { try { sessionStorage.setItem(storageKey, '1'); } catch {} };
+  const track = function (name) { if (typeof gtag === 'function') gtag('event', name, { campaign: 'pocket_money', source: 'homepage_popup' }); };
+  popup.addEventListener('close', remember);
+  popup.querySelector('a').addEventListener('click', function () { track('popup_click'); remember(); });
+  popup.addEventListener('click', function (event) {
+    if (event.target !== popup) return;
+    const b = popup.getBoundingClientRect();
+    if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) popup.close();
+  });
+  document.addEventListener('sf:daily-oracle-finished', function () {
+    const image = popup.querySelector('img'); image.src = image.dataset.src;
+    popup.showModal(); track('popup_view');
   }, { once: true });
 })();
 </script>
@@ -1016,7 +1060,7 @@ function closeTowaSpotifyPopup() {
     <a class="nav-portfolio sf-pc-only" href="portfolio_ja.html">Portfolio</a>
     <a class="nav-gacha" href="gacha/">ガチャ</a>
     <a class="nav-sweets" href="sweets/">SWEETs</a>
-    <a class="nav-app" data-sf-action="taskapp" href="https://sunnyplace25.github.io/taskpwa/" target="_blank">アプリ</a>
+    <a class="nav-app" data-sf-action="pocketapp" href="game/pocket-money/" title="スノフレのおこづかい帳">おこづかい帳</a>   <!-- 2026-12-15 ことりさん：タスク管理アプリ（taskpwa・ファクトリーに残す）から差しかえ -->
   </div>
 </nav>
 
