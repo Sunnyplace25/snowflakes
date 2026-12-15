@@ -42,12 +42,16 @@ function showProfile() {
   $('goal-amount').value = profile.goal || ''
   $('saving-plan').value = profile.plan
 }
+// 2026-12-15 ことりさん「コウタはじゃんっていわない」：3人の口調で（本編の名言から）
+const lines = {
+  hinata: { hello: '今日のぶんも、書いとこうか。', plan: '目標まで、どうやって近づこうか。', goal: '目標、届いたな。', unlock: '目標、届いたな。「その時のために」、聴いてみて。' },
+  kouta: { hello: '書いとくか。ゆっくりでいいよ。', plan: '目標までのやり方、考えてみるか。', goal: '……達成か。悪くない。', unlock: '達成か。「その時のために」、聴けるようになった。' },
+  hayate: { hello: 'よし、今日もつけとこうぜ。', plan: '目標までどうする？ 作戦、決めとこうぜ。', goal: '目標達成！ やるな！', unlock: '目標達成！ 「その時のために」、聴けるようになったぞ！' },
+}
+function favoriteOf() { return Object.hasOwn(people, profile.favorite) ? profile.favorite : 'hinata' }
 function greet() {
-  const favorite = Object.hasOwn(people, profile.favorite) ? profile.favorite : 'hinata'
-  const message = profile.goal && !profile.plan
-    ? '目標まで、どんなことができそう？'
-    : 'おこづかい、いっしょに記録しよう。'
-  speak(favorite, message)
+  const favorite = favoriteOf()
+  speak(favorite, profile.goal && !profile.plan ? lines[favorite].plan : lines[favorite].hello)
 }
 let state = initial
 try {
@@ -103,17 +107,17 @@ function react(entry, previousBalance) {
   const spending = -sum(entries.filter(item => item.kind === 'out'))
   const balance = sum(state.entries)
   if (entry.kind === 'in' && profile.goal && previousBalance < profile.goal && balance >= profile.goal) {
-    speak($('portrait').dataset.character, 'ちょきんの目標、達成だね！')
+    speak(favoriteOf(), lines[favoriteOf()].goal)
   } else if (entry.kind === 'in' && balance >= 1000 && Math.floor(balance / 1000) > Math.floor(previousBalance / 1000)) {
-    speak('hayate', 'ちょきん、だいぶたまったな！ ' + money(balance) + 'だ！')
+    speak('hayate', 'ちょきん、' + money(balance) + 'か。やるな！')
   } else if (entry.kind === 'out' && income > 0 && spending > income) {
-    speak('kouta', '今月、使いすぎてない？ まとめを見てみよう。')
+    speak('kouta', '今月、使いすぎてるかもな。まとめ、見てみるか。')
   } else if (entry.kind === 'out' && balance < 0) {
-    speak('kouta', 'おさいふがマイナスだ。いっしょに確認しよう。')
+    speak('kouta', 'おさいふ、マイナスになってる。いっしょに見てみるか。')
   } else if (entry.kind === 'in') {
-    speak('hinata', 'おこづかいが増えたね。何に使おうか？')
+    speak('hinata', 'おこづかい、増えたな。何に使う？')
   } else {
-    speak('hayate', 'つかったお金、ちゃんと書けたな！')
+    speak('hayate', 'つかったぶん、ちゃんと書けてるな！')
   }
 }
 function renderCalendar(entries) {
@@ -212,9 +216,9 @@ function renderReport(entries) {
 const shareButton = $('share-report')
 const shareStatus = $('share-report-status')
 const encouragement = {
-  hinata: '今月もよくがんばったね。',
-  kouta: '今月もちゃんと書けたじゃん。',
-  hayate: '今月もしっかり記録できたな！',
+  hinata: '今月も、ちゃんと続いたな。',
+  kouta: '今月も書けてる。悪くない。',
+  hayate: '今月もしっかり書けたな！',
 }
 let preparedReport
 
@@ -492,7 +496,7 @@ $('delete').onclick = () => {
   if (!persist({ ...state, entries }, $('entry-error'))) return
   $('editor').close()
   render()
-  speak('hinata', '記録をけしたよ。')
+  speak('hinata', '記録、けしといた。')
 }
 catForm.onsubmit = event => {
   event.preventDefault()
@@ -552,7 +556,7 @@ function checkUnlock(balance) {
 function announceUnlock() {
   if (!justUnlocked) return
   justUnlocked = false
-  speak($('portrait').dataset.character, 'ちょきんの目標、達成だね！「その時のために」がきけるようになったよ♪')
+  speak(favoriteOf(), lines[favoriteOf()].unlock)
 }
 function updateMusicLock() {
   const track = $('music-track')
