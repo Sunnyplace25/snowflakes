@@ -184,15 +184,19 @@ function renderTrend(entries) {
   ctx.fillText('月おわり', width - 5, height - 4)
   $('trend-summary').textContent = '月はじめ ' + money(values[0]) + ' → 月おわり ' + money(balance)
 }
-function renderReport(entries) {
-  renderTrend(entries)
+function categoryTotals(entries, type) {
   const byCategory = new Map()
-  for (const entry of entries.filter(item => item.kind === reportKind)) {
+  for (const entry of entries.filter(item => item.kind === type)) {
     const name = categoryName(entry)
     byCategory.set(name, (byCategory.get(name) || 0) + entry.amount)
   }
-  const total = [...byCategory.values()].reduce((sum, value) => sum + value, 0)
-  const rows = [...byCategory].sort((a, b) => b[1] - a[1]).flatMap(([name, value]) => {
+  return [...byCategory].sort((a, b) => b[1] - a[1])
+}
+function renderReport(entries) {
+  renderTrend(entries)
+  const categories = categoryTotals(entries, reportKind)
+  const total = categories.reduce((sum, [, value]) => sum + value, 0)
+  const rows = categories.flatMap(([name, value]) => {
     const line = element('div', '', 'line')
     line.append(element('span', name), element('strong', money(value)))
     const bar = element('div', '', reportKind === 'out' ? 'bar negative' : 'bar')
@@ -205,6 +209,170 @@ function renderReport(entries) {
   $('breakdown').replaceChildren(...rows)
   if (!rows.length) $('breakdown').append(element('p', 'この月の記録はまだありません。', 'empty'))
 }
+const shareButton = $('share-report')
+const shareStatus = $('share-report-status')
+const encouragement = {
+  hinata: '今月もよくがんばったね。',
+  kouta: '今月もちゃんと書けたじゃん。',
+  hayate: '今月もしっかり記録できたな！',
+}
+let preparedReport
+
+async function drawReport({ label, nickname, totals, categories, goal, plan, balance, favorite, theme }) {
+  const canvas = document.createElement('canvas')
+  canvas.width = 1080
+  canvas.height = 1350
+  const ctx = canvas.getContext('2d')
+  function box(x, y, width, height, color, radius = 26) {
+    ctx.fillStyle = color
+    ctx.beginPath()
+    ctx.roundRect(x, y, width, height, radius)
+    ctx.fill()
+  }
+  function text(value, x, y, size, { color = theme.ink, weight = 600, width = 940, align = 'left' } = {}) {
+    ctx.font = weight + ' ' + size + 'px "Hiragino Maru Gothic ProN", "Yu Gothic", Meiryo, sans-serif'
+    ctx.fillStyle = color
+    ctx.textAlign = align
+    ctx.fillText(value, x, y, width)
+  }
+  box(0, 0, 1080, 1350, theme.paper, 0)
+  box(48, 48, 984, 228, theme.hero)
+  text('スノフレのおこづかい帳', 88, 117, 38, { color: theme.accent })
+  text(label, 88, 188, 61, { weight: 800 })
+  if (nickname) text(nickname, 88, 247, 34)
+  totals.forEach(([title, value], index) => {
+    const left = 48 + index * 334
+    box(left, 300, 316, 162, index === 2 ? theme.hero : '#ffffff')
+    text(title, left + 22, 354, 30, { width: 272 })
+    text(money(value), left + 22, 423, 52, { color: theme.accent, width: 272, weight: 800 })
+  })
+  box(48, 486, 984, 347, '#ffffff')
+  text('つかったお金', 88, 545, 36)
+  if (!categories.length) text('この月は つかった記録がありません。', 88, 615, 29)
+  categories.forEach(([name, amount], index) => {
+    const y = 596 + index * 47
+    text(name, 88, y, 29, { width: 570 })
+    text(money(amount), 984, y, 32, { color: theme.accent, width: 288, align: 'right' })
+  })
+  if (goal) {
+    box(48, 856, 984, 232, '#ffffff')
+    text('目標 ' + money(goal) + 'まで あと' + money(Math.max(0, goal - balance)), 88, 910, 37)
+    box(88, 932, 904, 20, theme.hero, 10)
+    const fill = 904 * Math.max(0, Math.min(1, balance / goal))
+    if (fill > 0) box(88, 932, fill, 20, theme.accent, 10)
+    if (plan) {
+      const chars = Array.from('ためる作戦　' + plan)
+      const lines = []
+      for (let start = 0; start < chars.length; start += 31) lines.push(chars.slice(start, start + 31).join(''))
+      lines.forEach((line, index) => text(line, 88, 990 + index * 35, 28))
+    }
+  }
+  const bottom = goal ? 1112 : 916
+  box(48, bottom, 984, 150, theme.hero)
+  const chibi = new Image()
+  chibi.src = assetUrl('chibi_' + favorite + '.webp')
+  await chibi.decode()
+  const scale = Math.min(138 / chibi.naturalWidth, 134 / chibi.naturalHeight)
+  const w = chibi.naturalWidth * scale, h = chibi.naturalHeight * scale
+  ctx.drawImage(chibi, 148 - w / 2, bottom + 75 - h / 2, w, h)
+  text(people[favorite], 238, bottom + 61, 28, { color: theme.accent })
+  text(encouragement[favorite], 238, bottom + 108, 38, { width: 744 })
+  text('スノフレのおこづかい帳', 540, 1321, 24, { align: 'center' })
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'))
+  if (!blob) throw new Error('PNGを作れませんでした')
+  return blob
+}
+
+function reportMessage(value) {
+  shareStatus.textContent = value
+  shareStatus.hidden = !value
+}
+
+async function prepareReportShare(entries, balance) {
+  const [year, number] = monthParts()
+  const selectedMonth = month
+  const favorite = Object.hasOwn(people, profile.favorite) ? profile.favorite : 'hinata'
+  const vars = getComputedStyle(document.documentElement)
+  const theme = {
+    paper: vars.getPropertyValue('--theme-paper').trim(),
+    hero: vars.getPropertyValue('--theme-hero').trim(),
+    accent: vars.getPropertyValue('--theme-accent').trim(),
+    ink: vars.getPropertyValue('--ink').trim(),
+  }
+  const income = sum(entries.filter(entry => entry.kind === 'in'))
+  const spending = -sum(entries.filter(entry => entry.kind === 'out'))
+  const { nickname, goal, plan } = profile
+  const summary = {
+    label: year + '年' + number + '月のまとめ', nickname, favorite, goal, plan, balance, theme,
+    totals: [['もらった', income], ['つかった', spending], ['いまのおさいふ', balance]],
+    categories: categoryTotals(entries, 'out').slice(0, 5),
+  }
+  const report = {
+    text: number + '月のおこづかい：もらった ' + money(income) + '／つかった ' + money(spending) + '／のこり ' + money(balance) + '。'
+      + (goal ? '目標 ' + money(goal) + 'まで あと' + money(Math.max(0, goal - balance)) : ''),
+  }
+  preparedReport = report
+  shareButton.disabled = true
+  reportMessage('')
+  try {
+    const blob = await drawReport(summary)
+    if (preparedReport !== report) return
+    report.file = new File([blob], 'おこづかい帳-' + selectedMonth + '.png', { type: 'image/png' })
+    shareButton.disabled = false
+  } catch {
+    if (preparedReport === report) reportMessage('画像を作れませんでした。まとめを開きなおしてください。')
+  }
+}
+
+async function copyReportText(value) {
+  try {
+    await navigator.clipboard.writeText(value)
+    return true
+  } catch {
+    const field = element('textarea')
+    field.value = value
+    field.style.cssText = 'position:fixed;left:-9999px;top:0'
+    document.body.append(field)
+    try {
+      field.select()
+      return document.execCommand('copy')
+    } catch {
+      return false
+    } finally {
+      field.remove()
+      shareButton.focus()
+    }
+  }
+}
+
+shareButton.onclick = async () => {
+  const report = preparedReport
+  if (!report?.file) return
+  reportMessage('')
+  const files = [report.file]
+  if (navigator.share && navigator.canShare?.({ files })) {
+    try {
+      await navigator.share({ files, text: report.text })
+      return
+    } catch (error) {
+      if (error.name === 'AbortError') return
+      reportMessage('共有を開けませんでした。もう一度ためしてください。')
+      return
+    }
+  }
+  const copying = copyReportText(report.text)
+  const url = URL.createObjectURL(report.file)
+  const link = element('a')
+  link.href = url
+  link.download = report.file.name
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 30000)
+  const copied = await copying
+  if (preparedReport === report) reportMessage(copied ? '画像を保存しました。文章もコピーしました' : '画像を保存しました。' + report.text)
+}
+
 function renderCategories() {
   const rows = ['out', 'in'].flatMap(type => [
     element('h2', type === 'out' ? 'つかった' : 'もらった'),
@@ -252,7 +420,10 @@ function render() {
   $('income').textContent = money(sum(entries.filter(entry => entry.kind === 'in')))
   $('expense').textContent = money(-sum(entries.filter(entry => entry.kind === 'out')))
   if (page === 'calendar') renderCalendar(entries)
-  if (page === 'report') renderReport(entries)
+  if (page === 'report') {
+    renderReport(entries)
+    prepareReportShare(entries, balance)
+  }
   if (page === 'categories') renderCategories()
 }
 function openEditor(type, entry = null) {
