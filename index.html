@@ -5077,6 +5077,17 @@ document.addEventListener('visibilitychange', function() {
   #panel-kamisama .lnk-narou {
     background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); color:#94a3b8;
   }
+  /* Snow flakes（2026-12-16 ことりさん「スノフレの広告も出したい」） */
+  #panel-snowflakes { border:1px solid rgba(147,197,253,0.22); box-shadow:0 10px 34px rgba(0,0,0,0.45),0 0 24px rgba(96,165,250,0.10); }
+  #panel-snowflakes a.sf-ad-main { display:block; text-decoration:none; }
+  #panel-snowflakes .copy { padding:12px 12px 4px; }
+  #panel-snowflakes .ad-label { font-family:'Cormorant Garamond',serif; font-size:8px; letter-spacing:4px; color:#93c5fd; margin:0 0 7px; }
+  #panel-snowflakes .ad-tagline { font-family:'Noto Serif JP',serif; font-size:10px; line-height:1.9; letter-spacing:0.4px; color:#cbd5e1; margin:0 0 10px; }
+  #panel-snowflakes .ad-links { display:flex; flex-direction:column; gap:5px; padding:0 12px 12px; }
+  #panel-snowflakes .ad-links a { display:block; font-family:'Cormorant Garamond',serif; font-size:8px; letter-spacing:1.5px; text-align:center; padding:5px 4px; border-radius:6px; text-decoration:none; transition:opacity 0.2s; }
+  #panel-snowflakes .ad-links a:hover { opacity:0.75; }
+  #panel-snowflakes .lnk-narou { background:rgba(96,165,250,0.18); border:1px solid rgba(96,165,250,0.40); color:#bfdbfe; }
+  #panel-snowflakes .lnk-page { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); color:#94a3b8; }
   /* インジケータドット */
   #novel-ad-dots {
     display:flex; justify-content:center; gap:6px; margin-top:8px;
@@ -5103,6 +5114,17 @@ document.addEventListener('visibilitychange', function() {
       </a>
     </div>
     <!-- 神様はバンド名がダサいと言った -->
+    <div class="novel-ad-panel" id="panel-snowflakes">
+      <a class="sf-ad-main" href="stories/snowflakes/"><img src="snowflakes_ad.webp" alt="Snow flakes 山吹ことり"></a>
+      <div class="copy">
+        <p class="ad-label">DAILY UPDATE</p>
+        <p class="ad-tagline">約束なんてしていない。<br>それでも、三人の音は<br>続いていく。</p>
+      </div>
+      <div class="ad-links">
+        <a href="https://ncode.syosetu.com/n9009lo/" target="_blank" rel="noopener" class="lnk-narou">なろうで読む（毎日21時）→</a>
+        <a href="stories/snowflakes/" class="lnk-page">作品ページへ →</a>
+      </div>
+    </div>
     <div class="novel-ad-panel" id="panel-kamisama">
       <img src="kamisama_ad.webp" alt="神様はバンド名がダサいと言った">
       <div class="copy">
@@ -5117,7 +5139,8 @@ document.addEventListener('visibilitychange', function() {
   </div>
   <div id="novel-ad-dots">
     <button class="novel-ad-dot dot-active" data-idx="0" aria-label="音ハズ"></button>
-    <button class="novel-ad-dot" data-idx="1" aria-label="神様はバンド名がダサいと言った"></button>
+    <button class="novel-ad-dot" data-idx="1" aria-label="Snow flakes"></button>
+    <button class="novel-ad-dot" data-idx="2" aria-label="神様はバンド名がダサいと言った"></button>
   </div>
 </aside>
 
