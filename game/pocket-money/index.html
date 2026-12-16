@@ -28,6 +28,12 @@
     .pm-hero-img img { display: block; width: 100%; height: auto; }
     .pm-video { max-width: 880px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; }
     .pm-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+    /* 2026-12-16 おこづかい帳まんが（縦のショート） */
+    .pm-manga { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
+    .pm-manga figure { margin: 0; width: min(300px, 100%); }
+    .pm-manga .pm-short { aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #000; }
+    .pm-manga iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .pm-manga figcaption { text-align: center; font-weight: 700; margin-top: 8px; }
     .pm-steps { list-style: none; padding: 0; margin: 0; counter-reset: pm; display: grid; gap: 14px; }
     .pm-steps li { counter-increment: pm; position: relative; padding: 18px 20px 18px 64px; border-radius: 14px; background: rgba(147,197,253,.06); border: 1px solid rgba(147,197,253,.16); color: #cbd5e1; line-height: 1.9; }
     .pm-steps li::before { content: counter(pm); position: absolute; left: 18px; top: 18px; width: 32px; height: 32px; border-radius: 50%; background: #5aa9d6; color: #0c1220; font-weight: 600; display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; font-size: 18px; }
@@ -72,6 +78,15 @@
       <span class="sf-sec-label">MOVIE</span>
       <h2 class="sf-sec-title sf-head-gap">紹介動画</h2>
       <div class="pm-video" id="pm-video"></div>
+    </div>
+  </section>
+
+  <!-- おこづかい帳まんが：下の PM_MANGA に足すと、公開日時（from）を過ぎたものから出る（2026-12-16 ことりさん「HPにうめこむようの第一話」） -->
+  <section class="sf-sec" id="manga" hidden>
+    <div class="sf-wrap">
+      <span class="sf-sec-label">MANGA</span>
+      <h2 class="sf-sec-title sf-head-gap">おこづかい帳まんが</h2>
+      <div class="pm-manga" id="pm-manga"></div>
     </div>
   </section>
 
@@ -149,6 +164,15 @@
   if (PM_YOUTUBE) {
     document.getElementById('pm-video').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + PM_YOUTUBE + '?rel=0" title="スノフレのおこづかい帳 紹介動画" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
     document.getElementById('movie').hidden = false;
+  }
+  // おこづかい帳まんが（YouTube ショート）。from の日時を過ぎたら出す
+  var PM_MANGA = [
+    { ep: 1, title: '推しは誰？', id: 'lo90AjwQSfk', from: '2026-12-19T18:00:00+09:00' }
+  ];
+  var pmShow = PM_MANGA.filter(function (m) { return m.id && Date.now() >= Date.parse(m.from); });
+  if (pmShow.length) {
+    document.getElementById('pm-manga').innerHTML = pmShow.map(function (m) { return '<figure><div class="pm-short"><iframe src="https://www.youtube-nocookie.com/embed/' + m.id + '?rel=0" title="おこづかい帳まんが 第' + m.ep + '話" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><figcaption>第' + m.ep + '話「' + m.title + '」</figcaption></figure>'; }).join('');
+    document.getElementById('manga').hidden = false;
   }
 </script>
 </body>
