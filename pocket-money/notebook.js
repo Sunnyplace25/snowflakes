@@ -5,6 +5,20 @@ const pad = value => String(value).padStart(2, '0')
 const dateKey = value => value.getFullYear() + '-' + pad(value.getMonth() + 1) + '-' + pad(value.getDate())
 const today = dateKey(new Date())
 const storageKey = 'snowflakes-pocket-money-v1'
+// 2026-12-17 ことりさん「DLした人いるか知りたい」：回数だけをアナリティクスへ（金額やメモは送らない）
+function track(name) {
+  try { window.gtag?.('event', name) } catch {}
+}
+function trackOnce(name) {
+  try {
+    const key = 'snowflakes-pocket-money-sent-' + name
+    if (localStorage.getItem(key)) return
+    localStorage.setItem(key, '1')
+  } catch { return }
+  track(name)
+}
+window.addEventListener('appinstalled', () => trackOnce('pm_installed'))
+if (window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone) trackOnce('pm_home_screen')
 const initial = {
   entries: [],
   categories: [
@@ -372,6 +386,7 @@ shareButton.onclick = async () => {
   if (navigator.share && navigator.canShare?.({ files })) {
     try {
       await navigator.share({ files, text: report.text })
+      track('pm_share_report')
       return
     } catch (error) {
       if (error.name === 'AbortError') return
@@ -387,6 +402,7 @@ shareButton.onclick = async () => {
   document.body.append(link)
   link.click()
   link.remove()
+  track('pm_share_report')
   setTimeout(() => URL.revokeObjectURL(url), 30000)
   const copied = await copying
   if (preparedReport === report) reportMessage(copied ? '画像を保存しました。文章もコピーしました' : '画像を保存しました。' + report.text)
@@ -479,8 +495,10 @@ form.onsubmit = event => {
     memo: form.memo.value.trim(),
   }
   const previousBalance = sum(state.entries)
+  const firstEntry = !editing && state.entries.length === 0
   const entries = [...state.entries.filter(item => item.id !== entry.id), entry]
   if (!persist({ ...state, entries }, $('entry-error'))) return
+  if (firstEntry) trackOnce('pm_first_entry')
   selected = entry.date
   month = selected.slice(0, 7)
   if (page === 'settings') showProfile()
