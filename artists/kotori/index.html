@@ -87,11 +87,11 @@
     <h2 class="sec-title">セルフカバー・MV</h2>
     <div class="video-list">
       <figure class="video-item">
-        <div class="mv-frame">
-          <iframe src="https://www.youtube.com/embed/L7U9_VHtRGw" title="Round Bounce｜山吹ことり セルフカバー" loading="lazy"
+        <div class="mv-frame" id="round-bounce-video" hidden>
+          <iframe data-src="https://www.youtube.com/embed/L7U9_VHtRGw" title="Round Bounce｜山吹ことり セルフカバー" loading="lazy"
                   allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
-        <figcaption class="mv-caption">「Round Bounce」セルフカバー<br><a href="https://youtu.be/L7U9_VHtRGw" target="_blank" rel="noopener noreferrer">YouTubeで見る</a></figcaption>
+        <figcaption class="mv-caption">「Round Bounce」セルフカバー<br><span id="round-bounce-schedule">2026年12月20日 19:00 公開予定</span><a id="round-bounce-link" hidden href="https://youtu.be/L7U9_VHtRGw" target="_blank" rel="noopener noreferrer">YouTubeで見る</a></figcaption>
       </figure>
       <figure class="video-item">
         <div class="mv-frame">
@@ -109,6 +109,26 @@
       </figure>
     </div>
   </section>
+
+  <script>
+    (() => {
+      const releaseAt = Date.parse('2026-12-20T19:00:00+09:00');
+      function showVideo() {
+        const remaining = releaseAt - Date.now();
+        if (remaining > 0) {
+          setTimeout(showVideo, Math.min(remaining, 2147483647));
+          return;
+        }
+        const frame = document.getElementById('round-bounce-video');
+        const player = frame.querySelector('iframe');
+        player.src = player.dataset.src;
+        frame.hidden = false;
+        document.getElementById('round-bounce-link').hidden = false;
+        document.getElementById('round-bounce-schedule').hidden = true;
+      }
+      showVideo();
+    })();
+  </script>
 
   <!-- ことりファクトリー（2026-10-29 旧「山吹ことりの部屋」kotori.html から移植。文言は元のまま、サイト内リンクは相対パスに） -->
   <section class="a-section" id="factory">
