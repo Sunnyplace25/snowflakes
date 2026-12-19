@@ -1674,7 +1674,7 @@ In One Sky
 
     // まだ鳴ってる（2026-10-27。曲名・収録曲は Amazon Music、リリース日は Apple の公開情報で確認。Spotify は配信後に追加）
     'mada-natteru': { title: 'まだ鳴ってる', artists: ['snowflakes'],
-      apple: 'https://music.apple.com/jp/song/%3F%3F%3F%3F%3F%3F/6827608736',
+      apple: 'https://music.apple.com/jp/song/%E3%81%BE%E3%81%A0%E9%B3%B4%E3%81%A3%E3%81%A6%E3%82%8B/6827608736',
       lineMusic: 'https://music.line.me/webapp/track/mt0000000027fe9cbf',
       spotify: 'https://open.spotify.com/track/26pluyLm4JML0YvKHgxCCY',
       amazon: 'https://music.amazon.co.jp/albums/B0HPGMNF4M?trackAsin=B0HPGKPLX3',
@@ -1746,7 +1746,7 @@ In One Sky
 暗い画面に音が灯る
 止まった時間がまた動き出す` },
     'nigai-purin': { title: '苦いプリン', artists: ['snowflakes'],
-      apple: 'https://music.apple.com/jp/song/%3F%3F%3F%3F%3F/6827608737',
+      apple: 'https://music.apple.com/jp/song/%E8%8B%A6%E3%81%84%E3%83%97%E3%83%AA%E3%83%B3/6827608737',
       lineMusic: 'https://lin.ee/5MwdDVx',
       spotify: 'https://open.spotify.com/track/1ehCSxXy4yfVF0EUF50TAZ',
       amazon: 'https://music.amazon.co.jp/albums/B0HPGMNF4M?trackAsin=B0HPGRQVPC',
@@ -1958,7 +1958,7 @@ In One Sky
       releaseDate: '2026-10-27', jacket: 'Discography/mada_natteru.webp',
       spotify: 'https://open.spotify.com/intl-ja/album/38oT99du22hU22FaNHSZTc',
       amazon: 'https://music.amazon.co.jp/albums/B0HPGMNF4M',
-      apple: 'https://music.apple.com/jp/album/%3F%3F%3F%3F%3F%3F-single/6827608735',
+      apple: 'https://music.apple.com/jp/album/%E3%81%BE%E3%81%A0%E9%B3%B4%E3%81%A3%E3%81%A6%E3%82%8B-single/6827608735',
       lineMusic: 'https://lin.ee/7dbXTBh',
       tracks: ['mada-natteru', 'nigai-purin'] },
 
