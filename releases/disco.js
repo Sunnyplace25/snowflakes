@@ -93,6 +93,8 @@
   function serviceButtons(o) {
     var b = [];
     if (o.spotify) b.push('<a class="pill spotify" href="' + esc(o.spotify) + '" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-spotify"></i> Spotify</a>');
+    if (o.apple) b.push('<a class="pill apple" href="' + esc(o.apple) + '" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-apple"></i> Apple Music</a>');
+    if (o.lineMusic) b.push('<a class="pill line" href="' + esc(o.lineMusic) + '" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-line"></i> LINE MUSIC</a>');
     if (o.amazon)  b.push('<a class="pill amazon" href="' + esc(o.amazon) + '" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-amazon"></i> Amazon Music</a>');
     if (o.soundcloud) b.push('<a class="pill soundcloud" href="' + esc(o.soundcloud) + '" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-soundcloud"></i> SoundCloud</a>');
     return b.length ? '<div class="dd-links">' + b.join('') + '</div>' : '';
