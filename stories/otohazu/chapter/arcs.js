@@ -3,7 +3,9 @@
    章の区切り・章タイトルは なろうの目次のまま（2026-11-07 時点）。lead・shorts・songs・gallery は空なら「準備中」 */
 window.SF_ARC_SITE = { ncode: 'n1351mq', series: '音ハズ',
   // 作品全体の関連曲（作品ページと全章の「関連曲」に出る）。yt … YouTube Shorts の動画 ID
-  songs: [{ title: '残響の先', yt: '8vlAzUBo4e4', note: 'Snow flakes／Short ver.' }]   // 2026-11-07 ユーザー指定
+  songs: [{ title: '残響の先', yt: '8vlAzUBo4e4', note: 'Snow flakes／Short ver.' }],   // 2026-11-07 ユーザー指定
+  // 作品ページだけに出す配信の作品（ジャケットのカード）。2026-12-20 残響の先シングル。発売日が決まったら note を直す
+  releases: [{ title: '残響の先', jacket: 'Discography/zankyo_no_saki.webp', url: 'releases/release.html?id=zankyo-no-saki', note: 'Snow flakes／2027年1月下旬 配信予定' }]
 };
 window.SF_ARC_GROUPS = [
   { id: 'main', label: '本編', en: 'CHAPTERS', kind: 'CHAPTER', numbered: true }

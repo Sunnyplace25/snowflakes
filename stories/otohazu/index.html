@@ -65,7 +65,7 @@
 <script src="../../site/site.js"></script>
 <script src="../../site/phrase.js"></script>
 <script src="../../site/site-footer.js" data-root="../../"></script>
-<script src="chapter/arcs.js?v=20261212"></script>
+<script src="chapter/arcs.js?v=zankyo1220"></script>
 <script src="chapter/episodes.js?v=20261207"></script>
 <script>
   SfSite.renderWork(document.getElementById('work'), 'otohazu', { root: '../../' });
@@ -86,10 +86,14 @@
     var syn = document.getElementById('synopsis'), upd = document.getElementById('update'), chs = document.getElementById('chapters');
     var after = upd || syn;
     if (chs && after) after.parentNode.insertBefore(chs, after.nextSibling);
-    var songs = (window.SF_ARC_SITE || {}).songs || [];
-    if (songs.length) {
+    var songs = (window.SF_ARC_SITE || {}).songs || [], rels = (window.SF_ARC_SITE || {}).releases || [];
+    if (songs.length || rels.length) {
       document.getElementById('songs').hidden = false;
-      document.getElementById('sf-songs').innerHTML = songs.map(function (m) {
+      // 2026-12-20 配信の作品（ジャケットのカード）を先に出す
+      document.getElementById('sf-songs').innerHTML = rels.map(function (r) {
+        return '<a class="sf-song" href="../../' + encodeURI(r.url) + '"><img src="../../' + encodeURI(r.jacket) + '" alt="' + esc(r.title) + '" loading="lazy" style="aspect-ratio:1/1">' +
+          '<span class="sf-song-body"><span class="sf-song-title">' + esc(r.title) + '</span><span class="sf-song-note">' + esc(r.note || '') + '</span></span></a>';
+      }).join('') + songs.map(function (m) {
         return '<a class="sf-song" href="https://youtube.com/shorts/' + esc(m.yt) + '" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/' + esc(m.yt) + '/oardefault.jpg" onload="if(this.naturalWidth<=120&&!this.dataset.fb){this.dataset.fb=1;this.src=this.src.replace(/oardefault/,this.dataset.alt)}" data-alt="oar2" alt="' + esc(m.title) + '" loading="lazy">' +
           '<span class="sf-song-body"><span class="sf-song-title">' + esc(m.title) + '</span><span class="sf-song-note">' + esc(m.note || '') + '</span></span></a>';
       }).join('');

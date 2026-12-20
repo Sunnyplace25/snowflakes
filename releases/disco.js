@@ -48,10 +48,13 @@
     }).join(' / ');
   }
   /** 新しい順。リリース日未登録は常に最後、同じ日は order の小さい順 */
+  // 2026-12-20 発売日が未定の予告作品（soon）は sortDate で並べる
+  function sortKey(r) { return r.releaseDate || r.sortDate || ''; }
   function compareRelease(a, b, oldest) {
-    if (!a.releaseDate !== !b.releaseDate) return a.releaseDate ? -1 : 1;
-    if (a.releaseDate !== b.releaseDate) {
-      var c = a.releaseDate < b.releaseDate ? -1 : 1;
+    var ka = sortKey(a), kb = sortKey(b);
+    if (!ka !== !kb) return ka ? -1 : 1;
+    if (ka !== kb) {
+      var c = ka < kb ? -1 : 1;
       return oldest ? c : -c;
     }
     return (a.order || 0) - (b.order || 0);
@@ -178,8 +181,9 @@
   /** 作品情報の日付：「Release：2026.03.19」形式の1行 */
   function isUpcoming(d) { return !!d && d > todayJst(); }
   function jpDate(d) { var p = d.split('-'); return +p[0] + '年' + (+p[1]) + '月' + (+p[2]) + '日'; }
-  function infoLines(release, created) {
-    var h = (release ? (isUpcoming(release) ? '<p class="dd-line">' + jpDate(release) + ' 配信予定</p>' : '<p class="dd-line f-en">Release：' + fmtDate(release) + '</p>') : '') +
+  // soon … 発売日が未定のときの目安（例「2027年1月下旬」。2026-12-20 残響の先）
+  function infoLines(release, created, soon) {
+    var h = (release ? (isUpcoming(release) ? '<p class="dd-line">' + jpDate(release) + ' 配信予定</p>' : '<p class="dd-line f-en">Release：' + fmtDate(release) + '</p>') : (soon ? '<p class="dd-line">' + esc(soon) + ' 配信予定</p>' : '')) +
             (created ? '<p class="dd-line">制作：<span class="f-en">' + fmtDate(created) + '</span></p>' : '');
     return h ? '<div class="dd-lines">' + h + '</div>' : '';
   }
@@ -204,7 +208,7 @@
       '<span class="dc-meta"><span class="dc-type">' + esc(TYPE_LABEL[r.type] || r.type) + '</span>' + hiResBadge(r) + '</span>' +
       '<span class="dc-title">' + esc(r.title) + '</span>' +
       '<span class="dc-artist">' + artistNames(r.artists) + '</span>' +
-      (r.releaseDate ? '<span class="dc-date f-en">' + fmtDate(r.releaseDate) + (isUpcoming(r.releaseDate) ? ' 配信予定' : '') + '</span>' : '') + '</a>';
+      (r.releaseDate ? '<span class="dc-date f-en">' + fmtDate(r.releaseDate) + (isUpcoming(r.releaseDate) ? ' 配信予定' : '') + '</span>' : (r.soon ? '<span class="dc-date">' + esc(r.soon) + ' 配信予定</span>' : '')) + '</a>';
   }
   function cardsBlock(list) {
     return list.length ? '<div class="dc-grid is-small">' + list.map(releaseCard).join('') + '</div>' : '';
@@ -501,7 +505,7 @@
       '<h1 class="dd-title">' + esc(r.title) + '</h1>' +
       (r.sub ? '<p class="dd-sub">' + esc(r.sub) + '</p>' : '') +
       '<p class="dd-artist">' + artistLinks(r.artists) + '</p>' +
-      infoLines(r.releaseDate, r.createdDate) +
+      infoLines(r.releaseDate, r.createdDate, r.soon) +
       serviceButtons(r) + SfArtists.shareButton() + '</div></header>';
 
     // 4. Tracklist（EP・Album、および2曲以上のシングル）
@@ -565,7 +569,7 @@
       '<h1 class="dd-title">' + esc(s.title) + '</h1>' +
       '<p class="dd-artist">' + artistLinks(s.artists) + '</p>' +
       // 「収録：」の行は下の収録作品と重なるので出さない（2026-10-28 ユーザー指示）
-      infoLines(first.releaseDate, s.createdDate) +
+      infoLines(first.releaseDate, s.createdDate, first.soon) +
       serviceButtons(s) + SfArtists.shareButton() + '</div></header>';
 
     // 別バージョン（同じ元曲を持つ曲・元曲そのもの）
@@ -587,7 +591,7 @@
     root.innerHTML = assemble({
       head: head,
       lyrics: lyricsBlock(lyricsOf(s), { title: s.title, artist: artistPlain(s.artists), credits: s.credits,
-        teaser: isUpcoming(first.releaseDate) && s.teaser ? s.teaser : null, teaserNote: '歌詞の全文は ' + jpDate(first.releaseDate || '2000-01-01') + 'の配信開始とともに公開します。' }),
+        teaser: (isUpcoming(first.releaseDate) || (!first.releaseDate && first.soon)) && s.teaser ? s.teaser : null, teaserNote: '歌詞の全文は ' + (first.releaseDate ? jpDate(first.releaseDate) : first.soon || '') + 'の配信開始とともに公開します。' }),
       note: textBlock(s.kotoriNote, 'dd-note'), tracklist: '', mv: mvBlock(mvs),
       stories: s.stories || [], gallery: galleryBlock(s.gallery), versions: versionList,
       relatedTitle: '収録作品', related: cardsBlock(on.slice().reverse())
