@@ -1592,7 +1592,7 @@ In One Sky
 うまく言えない今日のことを
 このまま君に預けていく` },
 
-    // 残響の先 / 世界は今日も鳴っている（DistroKid・2027年1月下旬配信予定。2026-12-20 ことりさん「楽曲情報 リリース予定で出してほしい」）。発売日・配信の URL は決まったら入れる。歌詞は JARVIS の楽曲登録（sf_track_lyrics）から
+    // 残響の先 / 世界は今日も鳴っている（DistroKid・配信日 2027-01-29。2026-12-20 ことりさん「楽曲情報 リリース予定で出してほしい」）。発売日・配信の URL は決まったら入れる。歌詞は JARVIS の楽曲登録（sf_track_lyrics）から
     'zankyo-no-saki': { title: '残響の先', artists: ['snowflakes'],
       teaser: ['まだ　聞こえる', 'この音を離さない'],   // 配信日前はサビだけ見せる（Sweet Encore と同じ）
       stories: [{ type: 'related', label: '『音を覚えるだけの外れスキルで追放された俺、失われた古代魔法を全部再生できるらしい』テーマ曲', url: '../stories/otohazu/', internal: true }],
@@ -2116,9 +2116,9 @@ In One Sky
       lineMusic: 'https://lin.ee/7dbXTBh',
       tracks: ['mada-natteru', 'nigai-purin'] },
 
-    // 残響の先（2026-12-20 ことりさん。発売日が決まるまでは soon の目安で「配信予定」と出す。日付が決まったら releaseDate を入れて soon・sortDate を消す）
+    // 残響の先（2026-12-20 ことりさん「１がつ２９にちにしたよ」。announce で配信日前から「配信予定」として出す。配信の URL は決まったら入れる）
     { id: 'zankyo-no-saki', title: '残響の先', sub: '世界は今日も鳴っている', type: 'single', artists: ['snowflakes'], status: 'public', hiRes: true, announce: true,
-      soon: '2027年1月下旬', sortDate: '2027-01-31', jacket: 'Discography/zankyo_no_saki.webp',
+      releaseDate: '2027-01-29', jacket: 'Discography/zankyo_no_saki.webp',
       tracks: ['zankyo-no-saki', 'sekai-wa-kyou-mo-natteiru'] },
 
     // Sweet Encore（DistroKid 初・配信日 2026-12-25。announce で配信日前から「配信予定」として出す。Spotify・Amazon の URL は配信後に追加）
