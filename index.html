@@ -560,6 +560,23 @@
   </script>
   <link rel="stylesheet" href="typography.css">
   <link rel="stylesheet" href="site/site.css">
+
+<style>
+/* 2026-12-25 ことりさん「すまほのやつ、ぜんぶみなおして」「スペース使って」：スマホでは区切りの空きをそろえる（PC はそのまま） */
+@media (max-width: 680px) {
+  #topics { padding-top: 56px !important; padding-bottom: 8px !important; }
+  #creative-process { padding-bottom: 8px !important; }
+  #support { padding-bottom: 0 !important; }
+  #links { padding-top: 64px !important; padding-bottom: 32px !important; }
+  .app-cta { padding-top: 40px !important; padding-bottom: 40px !important; }
+  /* 今日の5分：ジャケットを上に小さく、ボタンは横いっぱいに */
+  .fm-card { padding: 22px 16px 16px; }
+  .fm-body { flex-direction: column; align-items: center; gap: 12px; }
+  .fm-jacket { flex: 0 0 auto; width: 112px; }
+  .fm-items { width: 100%; }
+}
+</style>
+<script src="site/linebreak.js" defer></script>
 </head>
 <body>
 

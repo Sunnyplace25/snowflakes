@@ -230,6 +230,13 @@
             color: #a8d8ea;
         }
     </style>
+<style>
+/* 2026-12-25 スマホ（幅 360〜400px・高さが 700px 未満）でも 400×700 のゲーム画面が切れないよう、画面に収まるよう縮める。タップ位置は getBoundingClientRect で換算しているのでずれない */
+body { height: 100dvh; }
+#game-container { transform: scale(var(--fit, 1)); transform-origin: center center; flex-shrink: 0; }
+</style>
+<script>(function () { function fit() { var s = Math.min(1, innerWidth / 400, (window.visualViewport ? visualViewport.height : innerHeight) / 700); document.documentElement.style.setProperty('--fit', s.toFixed(3)); } fit(); addEventListener('resize', fit); addEventListener('orientationchange', fit); })();</script>
+<script src="../../site/linebreak.js" defer></script>
 </head>
 <body>
 <div id="game-container">
