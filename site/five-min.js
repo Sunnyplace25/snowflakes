@@ -72,6 +72,12 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
   var ext = function (u) { return /^https?:/.test(u) ? ' target="_blank" rel="noopener noreferrer"' : ''; };
   var d = new Date(), i = (d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate()) % PAIRS.length;
+  // 2026-12-25 ことりさん「しばらくデータとろう」：需要を見るため、見られた（画面に出た・1 回）／押された（読む・聴く・ジャケット）／ほかの組み合わせ をアナリティクスに送る
+  function ga(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {} }
+  el.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (!a || !el.contains(a)) return; var p = PAIRS[i];
+    var kind = a.classList.contains('fm-jacket') ? 'jacket' : (a.querySelector('.fm-kind') && a.querySelector('.fm-kind').textContent === '読む') ? 'read' : 'listen';
+    ga('five_min_click', { kind: kind, story: p.story.title, song: p.song.title }); });
+  if ('IntersectionObserver' in window) { var seen = false; new IntersectionObserver(function (es, ob) { if (seen || !es.some(function (x) { return x.isIntersecting; })) return; seen = true; ob.disconnect(); ga('five_min_view', { pair: PAIRS[i].song.title }); }, { threshold: 0.5 }).observe(el); }
   function render() {
     var p = PAIRS[i];
     el.innerHTML =
@@ -86,7 +92,7 @@
         '</div>' +
       '</div>' +
       '<button class="fm-next" type="button">ほかの組み合わせ ↻</button>';
-    el.querySelector('.fm-next').onclick = function () { i = (i + 1) % PAIRS.length; render(); };
+    el.querySelector('.fm-next').onclick = function () { i = (i + 1) % PAIRS.length; render(); ga('five_min_next', { pair: PAIRS[i].song.title }); };
   }
   render();
 })();
