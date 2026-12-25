@@ -1181,45 +1181,7 @@ function sfShare(anchor) {
   </div>
 </section>
 
-<!-- 3. 楽しみ方を選ぶ（入口。旧「初めての方へ」・2026-10-29 改名。アンカーも #explore に。旧 #start-here へのリンクは直前の空要素で受ける） -->
-<span id="start-here" aria-hidden="true"></span>
-<section class="sf-sec" id="explore">
-  <div class="sf-wrap">
-    <span class="sf-sec-label">EXPLORE</span>
-    <h2 class="sf-sec-title">楽しみ方を選ぶ</h2>
-    <p class="sf-sec-lead">どこからでも楽しめます。気になる入口を選んでください。</p>
-    <div id="home-entrances"></div>
-    <!-- 今日の5分（短篇＋関連曲のセット。site/five-min.js） -->
-    <div class="fm-card" id="five-min"></div>
-  </div>
-</section>
-
-<!-- 4. 代表作品（具体的な作品への入口） -->
-<section class="sf-sec" id="works">
-  <div class="sf-wrap">
-    <span class="sf-sec-label">WORKS</span>
-    <h2 class="sf-sec-title sf-head-gap">代表作品</h2>
-    <div id="home-works"></div>
-    <div class="sf-more"><a href="stories/">すべての作品を見る →</a></div>
-  </div>
-</section>
-
-<!-- 旧トップの Snow flakes 専用部分（Opening）。stories/snowflakes/ へ移設済み。内容と機能を残すため非表示で保管 -->
-<div class="sf-legacy" hidden>
-<!-- Opening -->
-<section style="padding:80px 24px;position:relative;z-index:1;">
-  <div style="max-width:580px;margin:0 auto;text-align:center;">
-    <p style="font-size:clamp(14px,3.8vw,22px);color:#cbd5e1;line-height:2.2;" data-i18n="opening-p">
-      うまく言えなかったこと。<br>
-      伝えきれなかった距離。<br>
-      そのままにした感情が、少しだけ残っている。
-    </p>
-
-  </div>
-</section>
-
-</div><!-- /.sf-legacy（Opening） -->
-
+<!-- 2026-12-25 ことりさん「楽しみ方を選ぶセクションの上に最新情報のセクションをおいてほしい。探すのたいへんだから」→ 最新情報（TOPICS と一覧）をここへ移した -->
 <!-- 5. 最新情報（既存の TOPICS：今日の更新バナー・告知はそのまま。下に新曲・連載・お知らせの一覧） -->
 <!-- Topics -->
 <section id="topics" style="padding:80px 24px;position:relative;z-index:1;background:rgba(255,255,255,0.02);">
@@ -2305,6 +2267,44 @@ function sfShare(anchor) {
     <div id="home-news"></div>
   </div>
 </section>
+
+<!-- 3. 楽しみ方を選ぶ（入口。旧「初めての方へ」・2026-10-29 改名。アンカーも #explore に。旧 #start-here へのリンクは直前の空要素で受ける） -->
+<span id="start-here" aria-hidden="true"></span>
+<section class="sf-sec" id="explore">
+  <div class="sf-wrap">
+    <span class="sf-sec-label">EXPLORE</span>
+    <h2 class="sf-sec-title">楽しみ方を選ぶ</h2>
+    <p class="sf-sec-lead">どこからでも楽しめます。気になる入口を選んでください。</p>
+    <div id="home-entrances"></div>
+    <!-- 今日の5分は 2026-12-25 ことりさん「需要ないならカットしていい」で外した（site/five-min.js は残してある・この div を戻せば出る） -->
+  </div>
+</section>
+
+<!-- 4. 代表作品（具体的な作品への入口） -->
+<section class="sf-sec" id="works">
+  <div class="sf-wrap">
+    <span class="sf-sec-label">WORKS</span>
+    <h2 class="sf-sec-title sf-head-gap">代表作品</h2>
+    <div id="home-works"></div>
+    <div class="sf-more"><a href="stories/">すべての作品を見る →</a></div>
+  </div>
+</section>
+
+<!-- 旧トップの Snow flakes 専用部分（Opening）。stories/snowflakes/ へ移設済み。内容と機能を残すため非表示で保管 -->
+<div class="sf-legacy" hidden>
+<!-- Opening -->
+<section style="padding:80px 24px;position:relative;z-index:1;">
+  <div style="max-width:580px;margin:0 auto;text-align:center;">
+    <p style="font-size:clamp(14px,3.8vw,22px);color:#cbd5e1;line-height:2.2;" data-i18n="opening-p">
+      うまく言えなかったこと。<br>
+      伝えきれなかった距離。<br>
+      そのままにした感情が、少しだけ残っている。
+    </p>
+
+  </div>
+</section>
+
+</div><!-- /.sf-legacy（Opening） -->
 
 <!-- 6. その他のコンテンツ（2026-10-29 見出しを SPECIAL CONTENTS に・ユーザー指示） -->
 <section class="sf-sec" id="contents">
@@ -4949,9 +4949,9 @@ document.addEventListener('visibilitychange', function() {
 </style>
 <nav id="page-dot-nav">
   <a href="#project"><span class="pnd"></span>PROJECT</a>
+  <a href="#topics"><span class="pnd"></span>NEWS</a>
   <a href="#explore"><span class="pnd"></span>EXPLORE</a>
   <a href="#works"><span class="pnd"></span>WORKS</a>
-  <a href="#topics"><span class="pnd"></span>NEWS</a>
   <a href="#contents"><span class="pnd"></span>SPECIAL</a>
   <a href="#creator"><span class="pnd"></span>CREATOR</a>
   <a href="#links"><span class="pnd"></span>LINKS</a>
@@ -4964,7 +4964,7 @@ document.addEventListener('visibilitychange', function() {
 </nav>
 <script>
 (function() {
-  var ANCHORS = ['#project','#explore','#works','#topics','#contents','#creator','#links'];
+  var ANCHORS = ['#project','#topics','#explore','#works','#contents','#creator','#links'];
   var links = document.querySelectorAll('#page-dot-nav a');
   function updateActive() {
     var mid = window.scrollY + window.innerHeight * 0.15;
