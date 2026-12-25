@@ -1748,6 +1748,7 @@ In One Sky
 
     // Sweet Encore / Shining（DistroKid・UPC 700074128388・配信日 2026-12-25。2026-11-26 ユーザー「スイートアンコールのページ作っておいて」）。歌詞は JARVIS の楽曲登録（sf_track_lyrics）から
     'sweet-encore': { title: 'Sweet Encore', artists: ['snowflakes'], isrc: 'QTAFA2665111',
+      spotify: 'https://open.spotify.com/intl-ja/track/2lNJM4UAotJyUHrtIRbhHh', apple: 'https://music.apple.com/jp/song/sweet-encore/6838063364', amazon: 'https://music.amazon.co.jp/tracks/B0HSM1NXYP',   // 2026-12-25 配信開始（ことりさんが貼ったリンク）
       teaser: ['はじけたあとの甘さ', 'そばで鳴らして'],   // 配信日前はこの間（サビ）だけ見せて、ほかはぼかす（2026-11-26 ユーザー）
       // 関連する話：短篇連作「Sweet Encore」の作品ページ（2026-11-28 ユーザー「ここもすいーといれて」。表記はショーケースにそろえた）
       stories: [{ type: 'related', label: 'Snow flakes 短篇連作「Sweet Encore」', url: '../stories/sweet-encore/', internal: true }],
@@ -1791,6 +1792,7 @@ In One Sky
 誰にも聞こえない続き
 もう少し　そばで鳴らして` },
     'shining': { title: 'Shining', artists: ['snowflakes'], isrc: 'QTAFA2665112',
+      spotify: 'https://open.spotify.com/intl-ja/track/2uawZtc7JRE39MGGz9OMy2', apple: 'https://music.apple.com/jp/song/shining/6838063367', amazon: 'https://music.amazon.co.jp/tracks/B0HSM3DXWC',   // 2026-12-25 配信開始
       teaser: ['少しずつでいい', '君だけの音を　見つけよう'],   // 2026-11-26 ユーザー「すこしずつでいい から君だけの音を見つけようまで」
       stories: [{ type: 'related', work: MAIN, ep: 355, epTitle: '幕間｜Shining', url: NOVEL + '355' }],   // 2026-11-26 ユーザー「シャイニングは幕間の話にリンク」
       lyrics: `朝のひかりが　君を呼んでる
@@ -2124,6 +2126,7 @@ In One Sky
     // Sweet Encore（DistroKid 初・配信日 2026-12-25。announce で配信日前から「配信予定」として出す。Spotify・Amazon の URL は配信後に追加）
     { id: 'sweet-encore', title: 'Sweet Encore', sub: 'Shining', type: 'single', artists: ['snowflakes'], status: 'public', hiRes: true, announce: true,
       releaseDate: '2026-12-25', jacket: 'Discography/sweet_encore.webp',
+      spotify: 'https://open.spotify.com/intl-ja/album/0OVvpzwVNlbLvoA2wpzl5Z', apple: 'https://music.apple.com/jp/album/sweet-encore-single/6838063363', amazon: 'https://music.amazon.co.jp/tracks/B0HSM1NXYP', qobuz: 'https://open.qobuz.com/album/vpdbu6cbm78xc',   // Amazon は今、別の Snow flakes のページに付いている（付け替え待ち）・曲のリンクは使える   // 2026-12-25 配信開始（Spotify は曲のリンク）
       tracks: ['sweet-encore', 'shining'] },
 
     // 雨音クラブ：SoundCloud 限定（soundcloud があって spotify・amazon が無い作品は「SoundCloud限定」の印が付く）

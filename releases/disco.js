@@ -99,6 +99,7 @@
     if (o.apple) b.push('<a class="pill apple" href="' + esc(o.apple) + '" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-apple"></i> Apple Music</a>');
     if (o.lineMusic) b.push('<a class="pill line" href="' + esc(o.lineMusic) + '" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-line"></i> LINE MUSIC</a>');
     if (o.amazon)  b.push('<a class="pill amazon" href="' + esc(o.amazon) + '" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-amazon"></i> Amazon Music</a>');
+    if (o.qobuz) b.push('<a class="pill qobuz" href="' + esc(o.qobuz) + '" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-compact-disc"></i> Qobuz</a>');   // 2026-12-25 Sweet Encore からハイレゾの Qobuz も
     if (o.soundcloud) b.push('<a class="pill soundcloud" href="' + esc(o.soundcloud) + '" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-soundcloud"></i> SoundCloud</a>');
     return b.length ? '<div class="dd-links">' + b.join('') + '</div>' : '';
   }
