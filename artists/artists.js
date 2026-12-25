@@ -26,6 +26,23 @@
         { type: 'qobuz',   label: 'Qobuz',         url: 'https://play.qobuz.com/label/10071545' }
       ]
     },
+    // 2026-12-25 ことりさん「スノフレ、雨音、TOWA、ムーンベールにして」
+    {
+      id: 'amaoto-club',
+      name: '雨音クラブ',
+      kind: 'GARAGE ROCK BAND',
+      intro: '小説『神様はバンド名がダサいと言った』に登場するガレージロックバンド。',
+      members: 'シズク / アキ / ヒロキ',
+      page: 'artists/amaoto-club/',
+      image: 'artists/amaoto-club/img/main.webp',
+      imagePos: '50% 40%',
+      color: '#e5a07a',
+      glow: 'radial-gradient(ellipse at 50% 120%, rgba(156,163,175,0.2), transparent 70%)',
+      services: [
+        { type: 'youtube', label: 'YouTube Shorts', url: 'https://youtube.com/shorts/tRBHxBTfBUA' },
+        { type: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/yamabuki-kotori' }
+      ]
+    },
     {
       id: 'towa',
       name: 'TOWA',
@@ -42,22 +59,6 @@
         { type: 'apple',   label: 'Apple Music', url: 'https://music.apple.com/us/artist/towa/6826399799' },
         { type: 'amazon',  label: 'Amazon Music', url: 'https://music.amazon.co.jp/artists/B0HP262C3J' },
         { type: 'qobuz',   label: 'Qobuz', url: 'https://play.qobuz.com/label/4628473' }
-      ]
-    },
-    {
-      id: 'amaoto-club',
-      name: '雨音クラブ',
-      kind: 'GARAGE ROCK BAND',
-      intro: '小説『神様はバンド名がダサいと言った』に登場するガレージロックバンド。',
-      members: 'シズク / アキ / ヒロキ',
-      page: 'artists/amaoto-club/',
-      image: 'artists/amaoto-club/img/main.webp',
-      imagePos: '50% 40%',
-      color: '#e5a07a',
-      glow: 'radial-gradient(ellipse at 50% 120%, rgba(156,163,175,0.2), transparent 70%)',
-      services: [
-        { type: 'youtube', label: 'YouTube Shorts', url: 'https://youtube.com/shorts/tRBHxBTfBUA' },
-        { type: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/yamabuki-kotori' }
       ]
     },
     {
