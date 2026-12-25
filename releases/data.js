@@ -593,7 +593,7 @@
 
 名前のないまま
 まだ　残っている`,
-      stories: [{ type: 'related', work: MAIN, ep: 19, epTitle: '音楽室の鍵', url: NOVEL + '19' }] },
+      stories: [{ type: 'related', work: MAIN, ep: 19, epTitle: '音楽室の鍵', url: NOVEL + '19' }, { type: 'related', work: MAIN, ep: 29, epTitle: '幕間｜間', url: NOVEL + '29' }, { type: 'in-story', work: MAIN, ep: 30, epTitle: '声に乗る前の言葉', url: NOVEL + '30' }] },   // 2026-12-26 ことりさん「29と30かな」
     'little-snow-raw': { title: 'Little Snow（Raw）', artists: ['snowflakes'], isrc: 'QZPJ32548359', versionOf: 'little-snow', versionOrder: 1, lyricsFrom: 'little-snow',   // 別バージョン欄では Raw → Near の順（2026-10-28 ユーザー指示）   // 歌詞は通常版と同じ（曲調だけ違う・2026-10-28 ユーザー確認）
       spotify: 'https://open.spotify.com/intl-ja/track/2Fo3lO8znQ2OqswOhbupXa',
       amazon: 'https://music.amazon.co.jp/albums/B0GYG1KV9H?marketplaceId=A1VC38T7YXB528&musicTerritory=JP&trackAsin=B0GYFQHQF2',
