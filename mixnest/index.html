@@ -138,6 +138,7 @@
     .peak { background: #0f131c; border: 1px solid var(--line); border-radius: 14px; padding: 12px 8px; display: grid; align-items: center; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
     .peak svg { display: block; width: 100%; height: auto; max-height: 100%; }
     .cap2 { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 14px; }
+    .share { background: none; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; line-height: inherit; }
     /* ── 予告 ── */
     .soon { display: inline-block; color: var(--sky); border: 1px solid var(--sky); border-radius: 999px; padding: 3px 14px; font-size: 14px; margin-bottom: 18px; }
     .by { display: block; font-size: 15px; font-weight: 500; letter-spacing: .06em; color: var(--muted); margin-bottom: 10px; line-height: 1.6; }
@@ -160,7 +161,7 @@
           <p class="soon">2027年1月 公開予定</p>
           <h1><span class="by">MIXNEST（ミックスネスト）</span><span>ステムを、</span><span>配信できる1曲に。</span></h1>
           <p class="sub">山吹ことりが開発している、初心者のための日本語ミックスツールです。パートごとの音を読み込んで、配信に出せる WAV まで仕上げられます。</p>
-          <div class="btns"><a class="btn main" href="https://www.youtube.com/watch?v=pc2xsT0Pgrg" target="_blank" rel="noopener noreferrer">紹介動画を見る</a></div>
+          <div class="btns"><a class="btn main" href="https://www.youtube.com/watch?v=pc2xsT0Pgrg" target="_blank" rel="noopener noreferrer">紹介動画を見る</a><button class="btn sub2 share" id="share" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span aria-live="polite">シェアする</span></button></div>
           <p class="note-s">YouTube「MIXNEST 制作記録まとめ Vol.1〜3」が開きます。</p>
         </div>
 
@@ -223,6 +224,22 @@
   <script>
     // 針はページを開いたときに一度だけ振れる（動きを減らす設定のときは振れない）
     requestAnimationFrame(function () { document.querySelector('.vu').classList.add('swing'); });
+
+    // シェア：共有画面が使えればそれを開き、使えなければ文と URL をコピーする
+    (function () {
+      var b = document.getElementById('share'), t = b.querySelector('span'), url = 'https://sunnyplace25.github.io/snowflakes/mixnest/';
+      var text = 'MIXNEST（ミックスネスト）｜山吹ことりが開発するミックスツール';
+      function say(m) { t.textContent = m; setTimeout(function () { t.textContent = 'シェアする'; }, 2200); }
+      function copy() {
+        if (!navigator.clipboard) { window.prompt('この URL をコピーしてください', url); return; }
+        navigator.clipboard.writeText(text + '\n' + url).then(function () { say('コピーしました'); }, function () { window.prompt('この URL をコピーしてください', url); });
+      }
+      b.addEventListener('click', function () {
+        if (typeof gtag === 'function') gtag('event', 'share', { content_type: 'page', item_id: 'mixnest' });
+        if (navigator.share) navigator.share({ title: text, text: text, url: url }).catch(function (e) { if (e && e.name !== 'AbortError') copy(); });
+        else copy();
+      });
+    })();
   </script>
 </body>
 </html>
