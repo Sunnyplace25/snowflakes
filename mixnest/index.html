@@ -238,7 +238,7 @@
   <section id="ear">
     <div class="wrap">
       <h2>どこが変わったか、わかりますか？</h2>
-      <p class="lead">MIXNEST には、耳の練習があります。ここで 3 問どうぞ。A と B を聴き比べて、B で大きくなった音の高さを当ててください。</p>
+      <p class="lead">MIXNEST には、耳の練習があります。ここで3問どうぞ。A と B を聴き比べて、B で大きくなった音の高さを当ててください。</p>
       <div class="quiz">
         <div class="q-play">
           <button class="q-ab" id="qa" type="button" aria-pressed="false"><b>A</b>そのまま</button>
@@ -342,10 +342,10 @@
         if (done) return; done = true; var k = +x.dataset.k, c = order[n];
         ans.forEach(function (y) { y.disabled = true; if (+y.dataset.k === c) y.classList.add('ok'); }); if (k !== c) x.classList.add('ng');
         ev('mixnest_quiz_answer', { correct: k === c ? 1 : 0 });
-        say((k === c ? '正解です！' : '答えは「' + NAME[c] + '」でした。もう一度 A と B を聴くと、違いがわかると思います。') + (n < 2 ? '' : ' これで 3 問です。MIXNEST では、もっと細かい高さや、何 dB 変わったかの練習もできます。'));
-        N.hidden = n >= 2;
+        say((k === c ? '正解です！' : '答えは「' + NAME[c] + '」でした。もう一度 A と B を聴くと、違いがわかると思います。') + (n < 2 ? '' : ' これで3問です。MIXNEST では6種類・3段階で、何問でも練習できます。'));
+        N.textContent = n < 2 ? '次の問題' : 'もう一度あそぶ'; N.hidden = false;
       }; });
-      N.onclick = function () { n++; done = heard = false; N.hidden = true; stop(); ans.forEach(function (y) { y.className = ''; y.disabled = true; }); say('次の問題です。A を押してください。'); A.focus(); };
+      N.onclick = function () { var again = n >= 2; if (again) { n = 0; order.sort(function () { return Math.random() - .5; }); ev('mixnest_quiz_again'); } else n++; done = heard = false; N.hidden = true; stop(); ans.forEach(function (y) { y.className = ''; y.disabled = true; }); say(again ? 'もう一度、3問です。A を押してください。' : '次の問題です。A を押してください。'); A.focus(); };
       document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
     })();
 
