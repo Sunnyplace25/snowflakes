@@ -93,7 +93,7 @@
     .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding: 56px 0 72px; }
     .hero h1 { font-size: clamp(38px, 6vw, 68px); font-weight: 900; line-height: 1.22; letter-spacing: .01em; }
     .hero h1 span { display: block; }
-    .hero .sub { margin: 22px 0 32px; color: var(--muted); font-size: 18px; max-width: 30em; }
+    .hero .sub { margin: 14px 0 30px; color: var(--muted); font-size: 18px; max-width: 30em; }
     .btns { display: flex; gap: 14px; flex-wrap: wrap; }
     .btn { display: inline-block; padding: 14px 26px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 17px; border: 1.5px solid var(--amber); }
     .btn.main { background: var(--amber); color: #1a1406; }
@@ -138,6 +138,32 @@
     .peak { background: #0f131c; border: 1px solid var(--line); border-radius: 14px; padding: 12px 8px; display: grid; align-items: center; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
     .peak svg { display: block; width: 100%; height: auto; max-height: 100%; }
     .cap2 { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 14px; }
+    /* ── 耳の練習 ── */
+    .quiz { margin-top: 30px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: grid; gap: 20px; justify-items: start; }
+    .quiz button { font-family: inherit; cursor: pointer; }
+    .quiz button:disabled { cursor: default; }
+    .q-play { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; width: 100%; }
+    .q-ab, .q-stop, .q-ans button { background: var(--desk); color: var(--text); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.6; }
+    .q-ab b { display: block; font-size: 30px; font-weight: 900; line-height: 1.2; color: var(--sky); }
+    .q-ab[aria-pressed="true"] { border-color: var(--sky); background: #1d3040; }
+    .q-stop:disabled, .q-ans button:disabled:not(.ok):not(.ng) { opacity: .5; }
+    .q-ans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+    .q-ans button { color: var(--muted); font-size: 14px; }
+    .q-ans b { display: block; font-size: 19px; color: var(--text); }
+    .q-ans .ok { background: #1f4a33; border-color: #37c871; color: #d6f5e2; }
+    .q-ans .ng { background: #4a2424; border-color: #ff8a7d; color: #ffdcd7; }
+    .q-luca { display: flex; align-items: flex-end; gap: 14px; }
+    .q-luca img { width: 76px; height: auto; flex: none; }
+    .q-luca p { background: #fff4e0; color: #2a2238; border-radius: 12px; padding: 10px 16px; line-height: 1.7; font-size: 15px; }
+    .q-luca p b { color: #a85206; margin-right: 10px; }
+    .quiz [hidden] { display: none; }
+    .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
+    .chips li { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 16px; font-size: 15px; }
+    .shot.wide { margin: 28px 0 0; }
+    @media (max-width: 820px) {
+      .quiz { padding: 18px 14px; } .q-play { grid-template-columns: 1fr 1fr; } .q-stop { grid-column: 1 / -1; padding: 9px; } .q-ans { grid-template-columns: 1fr; }
+      .shot.wide > div { overflow-x: auto; margin-right: -4vw; } .shot.wide img { width: 860px; max-width: none; }
+    }
     .when { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 28px 56px; }
     .when img { width: 210px; height: auto; display: block; }
     .when h2 { margin-bottom: 10px; }
@@ -145,6 +171,12 @@
     .when .lead { margin-top: 18px; }
     @media (max-width: 820px) { .when .btns { justify-content: center; } }
     @media (max-width: 820px) { .when { grid-template-columns: 1fr; justify-items: center; text-align: center; } .when img { width: 170px; } }
+    .hero h1.logo { line-height: 1; }
+    .logo svg { display: block; height: 58px; width: auto; margin-bottom: 18px; }
+    .logo .name { color: var(--amber); font-size: clamp(54px, 8.2vw, 104px); font-weight: 900; letter-spacing: .06em; text-shadow: 0 0 34px rgba(255,171,61,.38); }
+    .hero h1 .kana { font-size: 15px; font-weight: 500; letter-spacing: .5em; color: var(--muted); margin-top: 14px; }
+    .catch { font-size: clamp(23px, 2.7vw, 33px); font-weight: 900; line-height: 1.5; margin-top: 26px; }
+    @media (max-width: 820px) { .logo svg { height: 46px; } }
     .share { background: none; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; line-height: inherit; }
     /* ── 予告 ── */
     .soon { display: inline-block; color: var(--sky); border: 1px solid var(--sky); border-radius: 999px; padding: 3px 14px; font-size: 14px; margin-bottom: 18px; }
@@ -166,7 +198,8 @@
       <div class="hero">
         <div>
           <p class="soon">2027年1月 公開予定</p>
-          <h1><span class="by">MIXNEST（ミックスネスト）</span><span>ステムを、</span><span>配信できる1曲に。</span></h1>
+          <h1 class="logo"><svg viewBox="0 0 202 64" aria-hidden="true"><defs><linearGradient id="la" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#60a5fa"/></linearGradient><linearGradient id="lb" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd79a"/><stop offset="1" stop-color="#ffab3d"/></linearGradient></defs><rect x="0" y="0" width="10" height="64" rx="2.5" fill="url(#la)"/><rect x="16" y="11" width="10" height="53" rx="2.5" fill="url(#la)"/><rect x="32" y="50" width="10" height="14" rx="2.5" fill="url(#lb)"/><rect x="48" y="54" width="10" height="10" rx="2.5" fill="url(#la)"/><rect x="64" y="22" width="10" height="42" rx="2.5" fill="url(#la)"/><rect x="80" y="56" width="10" height="8" rx="2.5" fill="url(#lb)"/><rect x="96" y="0" width="10" height="64" rx="2.5" fill="url(#la)"/><rect x="112" y="56" width="10" height="8" rx="2.5" fill="url(#la)"/><rect x="128" y="11" width="10" height="53" rx="2.5" fill="url(#lb)"/><rect x="144" y="48" width="10" height="16" rx="2.5" fill="url(#la)"/><rect x="160" y="32" width="10" height="32" rx="2.5" fill="url(#la)"/><rect x="176" y="45" width="10" height="19" rx="2.5" fill="url(#lb)"/><rect x="192" y="44" width="10" height="20" rx="2.5" fill="url(#la)"/></svg><span class="name">MIXNEST</span><span class="kana">ミックスネスト</span></h1>
+          <p class="catch">ステムを、配信できる1曲に。</p>
           <p class="sub">山吹ことりが開発している、初心者のための日本語ミックスツールです。パートごとの音を読み込んで、配信に出せる WAV まで仕上げられます。</p>
           <div class="btns"><a class="btn main" href="https://www.youtube.com/watch?v=pc2xsT0Pgrg" target="_blank" rel="noopener noreferrer">紹介動画を見る</a><button class="btn sub2 share" id="share" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span aria-live="polite">シェアする</span></button></div>
           <p class="note-s">YouTube「MIXNEST 制作記録まとめ Vol.1〜3」が開きます。</p>
@@ -204,11 +237,44 @@
     </main>
   </div>
 
-  <section>
+  <section id="ear">
     <div class="wrap">
-      <h2>できること</h2>
+      <h2>どこが変わったか、わかりますか？</h2>
+      <p class="lead">MIXNEST には、耳の練習があります。ここで 3 問どうぞ。A と B を聴き比べて、B で大きくなった音の高さを当ててください。</p>
+      <div class="quiz">
+        <div class="q-play">
+          <button class="q-ab" id="qa" type="button" aria-pressed="false"><b>A</b>そのまま</button>
+          <button class="q-ab" id="qb" type="button" aria-pressed="false"><b>B</b>どこかが変わった</button>
+          <button class="q-stop" id="qs" type="button" disabled>止める</button>
+        </div>
+        <div class="q-ans" id="qans">
+          <button type="button" data-k="0" disabled><b>低い音</b>ベースやキックのあたり</button>
+          <button type="button" data-k="1" disabled><b>まん中の音</b>声やギターのあたり</button>
+          <button type="button" data-k="2" disabled><b>高い音</b>シンバルや息のあたり</button>
+        </div>
+        <div class="q-luca"><img src="luca.webp" width="480" height="526" alt=""><p id="qmsg" aria-live="polite"><b>ルカ</b>A を押すと、10 秒の曲がくり返し流れます。イヤホンがおすすめです。</p></div>
+        <button class="btn sub2 share" id="qn" type="button" hidden>次の問題</button>
+        <p class="note-s">使用曲：Snow flakes「音が消えるまでは」</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="fix">
+    <div class="wrap">
+      <h2>「声が埋もれる」を押すと、直し方が出る</h2>
+      <p class="lead">困っていることを選ぶと、なぜそうなるのかを説明して、直し方の一例をルカがその場で当てます。直す前と後を聴き比べて、好きなほうを選べます。</p>
+      <ul class="chips" aria-label="選べる悩みの例"><li>声が埋もれる</li><li>声がこもる</li><li>サ行がうるさい</li><li>ごちゃごちゃする</li><li>低音がボワボワ</li><li>迫力がない</li><li>配信で音が小さい</li></ul>
+      <figure class="shot wide"><div><img src="mixnest_fix.webp" width="1360" height="374" alt="「声が埋もれる」を選んだ画面。理由の説明と、EQ で 3kHz を 2.5dB 上げる一例、直す前と直した後の聴き比べボタンが出ている" loading="lazy"></div></figure>
+    </div>
+  </section>
+
+  <section id="fx">
+    <div class="wrap">
+      <h2>エフェクトは 11 種類</h2>
+      <p class="lead">EQ・コンプ・リバーブから、サ行を抑えるディエッサー、本物の部屋の響きを使う IR リバーブまで。どれにも「？」の説明が付いているので、名前を知らなくても始められます。</p>
+      <figure class="shot wide"><div><img src="mixnest_fx.webp" width="1476" height="350" alt="エフェクトの一覧。コンプ、ディエッサー、リバーブ、IR リバーブ、ディレイ、ゲート、サイドチェイン、広さ、ディストーション、リミッター" loading="lazy"></div><figcaption>このほかに、6 つの点で音の高さを整える EQ があります。開発中の画面なので、公開するときに変わることがあります。</figcaption></figure>
       <div class="three">
-        <div><h3>悩みから直せる</h3><p>「声が埋もれる」「低音がボワボワ」など、気になることを選ぶと、どこをどう動かすかがわかります。</p></div>
+        <div><h3>配信に出せる WAV で書き出し</h3><p>配信向けの大きさにそろえて書き出せます。</p></div>
         <div><h3>ブラウザで動く</h3><p>インストールはいりません。パソコンの Chrome をおすすめします。</p></div>
         <div><h3>曲はどこにも送らない</h3><p>読み込んだ音は、使っている端末の中だけで扱います。</p></div>
       </div>
@@ -243,6 +309,47 @@
   <script>
     // 針はページを開いたときに一度だけ振れる（動きを減らす設定のときは振れない）
     requestAnimationFrame(function () { document.querySelector('.vu').classList.add('swing'); });
+
+    // 耳の練習：10 秒の曲をくり返し、B だけ 1 か所の高さを EQ で上げる（A と B は切り替えても曲の位置は同じ）
+    (function () {
+      var $ = function (i) { return document.getElementById(i); }, A = $('qa'), B = $('qb'), St = $('qs'), N = $('qn'), M = $('qmsg'), ans = [].slice.call(document.querySelectorAll('#qans button'));
+      var F = [[90, 'lowshelf', 10], [1300, 'peaking', 10], [6500, 'highshelf', 11]], NAME = ['低い音', 'まん中の音', '高い音'];
+      var order = [0, 1, 2].sort(function () { return Math.random() - .5; }), n = 0, done = false, heard = false, ac, src, eq, buf, busy = false;
+      function say(t) { M.textContent = ''; var b = document.createElement('b'); b.textContent = 'ルカ'; M.appendChild(b); M.appendChild(document.createTextNode(t)); }
+      function ev(name, p) { if (typeof gtag === 'function') gtag('event', name, p || {}); }
+      function ui(w) { A.setAttribute('aria-pressed', w === 'a'); B.setAttribute('aria-pressed', w === 'b'); St.disabled = !w; }
+      function stop() { if (src) { try { src.stop(); } catch (e) {} src = null; } ui(''); }
+      function load() {
+        if (buf) return Promise.resolve();
+        return fetch('ear_sample.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (d) { return new Promise(function (ok, ng) { ac.decodeAudioData(d, ok, ng); }); }).then(function (b) { buf = b; });
+      }
+      function play(w) {
+        if (busy) return;
+        if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); ev('mixnest_quiz_start'); }
+        if (ac.state !== 'running') ac.resume();
+        busy = true;
+        load().then(function () {
+          busy = false;
+          if (!src) {
+            src = ac.createBufferSource(); src.buffer = buf; src.loop = true; eq = ac.createBiquadFilter();
+            var g = ac.createGain(); g.gain.value = .32; src.connect(eq); eq.connect(g); g.connect(ac.destination); src.start();
+          }
+          var f = F[order[n]]; eq.type = f[1]; eq.frequency.value = f[0]; eq.Q.value = .9; eq.gain.setTargetAtTime(w === 'b' ? f[2] : 0, ac.currentTime, .02); ui(w);
+          if (w === 'b') { heard = true; if (!done) ans.forEach(function (x) { x.disabled = false; }); }
+          if (!done) say(heard ? 'A と B を何度か切り替えて、どこが大きくなったか選んでください。' : '今は元の音です。次に B を押してください。');
+        }).catch(function () { busy = false; say('音を読み込めませんでした。時間をおいて、もう一度押してください。'); });
+      }
+      A.onclick = function () { play('a'); }; B.onclick = function () { play('b'); }; St.onclick = stop;
+      ans.forEach(function (x) { x.onclick = function () {
+        if (done) return; done = true; var k = +x.dataset.k, c = order[n];
+        ans.forEach(function (y) { y.disabled = true; if (+y.dataset.k === c) y.classList.add('ok'); }); if (k !== c) x.classList.add('ng');
+        ev('mixnest_quiz_answer', { correct: k === c ? 1 : 0 });
+        say((k === c ? '正解です！' : '答えは「' + NAME[c] + '」でした。もう一度 A と B を聴くと、違いがわかると思います。') + (n < 2 ? '' : ' これで 3 問です。MIXNEST では、もっと細かい高さや、何 dB 変わったかの練習もできます。'));
+        N.hidden = n >= 2;
+      }; });
+      N.onclick = function () { n++; done = heard = false; N.hidden = true; stop(); ans.forEach(function (y) { y.className = ''; y.disabled = true; }); say('次の問題です。A を押してください。'); A.focus(); };
+      document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
+    })();
 
     // シェア：共有画面が使えればそれを開き、使えなければ文と URL をコピーする
     (function () {
