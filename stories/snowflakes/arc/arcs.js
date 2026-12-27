@@ -69,8 +69,7 @@ window.SF_ARCS = [
     parts: [{ name: 'スノーフレークス編', from: 162, to: 188 }],
     kindle: null, lead: "仕事も生活も変わり、三人はそれぞれの場所で新しい選択を重ねていく。\n\nバンドが大きくなるほど、これまで当たり前だった関係にも変化が生まれる。\n\n守りたいものは何か。変えずにいたいものは何か。\n\nSnow flakesという名前のもとで、三人はもう一度、自分たちの音と向き合う。",
     shorts: [{ title: '出禁', chara: 'kouta', note: '短篇', url: 'https://ncode.syosetu.com/n1609mm/' },
-      { title: 'もっとこわいこと', note: 'まだ、鳴っている 第8話', url: 'https://ncode.syosetu.com/n8678mk/8/' },   // 2026-11-07 ユーザー：出禁のあと
-      { title: '白い花', chara: 'hinata', note: '短篇｜文学賞版' }],   // url なし … 未公開（カードだけ・2026-11-07 ユーザー）
+      { title: 'もっとこわいこと', note: 'まだ、鳴っている 第8話', url: 'https://ncode.syosetu.com/n8678mk/8/' }],   // 2026-11-07 ユーザー：出禁のあと
     songs: [], gallery: [] },
   { id: 'hinata', group: 'ch1', no: 9, title: 'ヒナタ編', en: 'Hinata',
     parts: [{ name: 'ヒナタ編', from: 189, to: 200 }],
@@ -80,8 +79,7 @@ window.SF_ARCS = [
     kindle: null, lead: "物語が終わっても、三人の日常は続いていく。\n\n本編のその先の、何気ない日々のひとこま。", instagram: true,
     shorts: [   // 「まだ、鳴っている」は話ごとに時期が違うので、いったん載せない（各話の時期が決まったら、編ごとに eps でその話だけ出せる）
       { title: '怖', note: 'まだ、鳴っている 第6話', url: 'https://ncode.syosetu.com/n8678mk/6/' },   // 2026-11-07 ユーザー
-      { title: '音の鳴る石', note: '連載', url: 'https://ncode.syosetu.com/n5455ml/' },
-      { title: 'Blue Night Drive', chara: 'kouta', note: '短篇' }],   // 短篇・未公開（カードだけ）。公開されたら url を足す（2026-11-07 ユーザー）
+      { title: '音の鳴る石', note: '連載', url: 'https://ncode.syosetu.com/n5455ml/' }],
     songs: [], gallery: [] },
   { id: 'produce', group: 'mid', no: 10, title: 'プロデュース編', en: 'Produce',
     parts: [{ name: 'プロデュース編', from: 290, to: 301 }],
@@ -92,7 +90,7 @@ window.SF_ARCS = [
   { id: 'before-the-sound', group: 'mid', no: 0, title: 'Before the Sound', en: 'Before the Sound',
     parts: [{ name: 'Before the Sound', from: 302, to: 309 }],
     kindle: null, lead: "まだSnow flakesという名前も、バンドも存在しなかった頃。\n\n幼いヒナタのそばには、小雪がいた。\n\n公園の音、古いカセット、初めて触れたギター。\n\n何気ない日々の中で、少年は少しずつ音楽と出会っていく。\n\nすべての音が鳴り始める前の、小さな物語。",
-    shorts: [{ title: 'Before the Sound', chara: 'trio', note: '文学賞版' }],   // url なし … 未公開（カードだけ）
+    shorts: [],
     songs: [], gallery: [] },
   { id: 'after-the-snow', group: 'ch2', no: 1, color: 'mikoto', title: 'After the Snow', en: 'After the Snow',
     parts: [{ name: '前編', no: 11, from: 310, to: 355 }, { name: '後編', no: 12, from: 356, to: null }],   // no：編ごとのピル（After the Snow 前編＝11・後編＝12。2026-11-14 ユーザー）

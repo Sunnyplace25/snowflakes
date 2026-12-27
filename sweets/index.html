@@ -5886,7 +5886,6 @@
     const SWEETS_VERSION = _isAutumn ? '2026-autumn' : _isSummer ? '2026-summer' : '2026-spring';
     const PASSWORD         = _isSummer ? 'cottoncandy' : 'applepie';
     const PASSWORD_SUMMER  = 'cottoncandy';
-    const PASSWORD_SHIROIHANA = 'kinakomochi';
 
     // Summer テーマ適用
     function applySummerTheme() {
@@ -6012,9 +6011,6 @@
           if (typeof gtag !== 'undefined') gtag('event', 'enter_summer', { event_category: 'sweets' });
         }
         unlock();
-      } else if (lower === PASSWORD_SHIROIHANA) {
-        localStorage.setItem('sf_shiroihana_unlocked', 'true');
-        window.location.href = 'shiroihana.html';
       } else {
         // Snow配布コード確認
         const upper = val.toUpperCase();
