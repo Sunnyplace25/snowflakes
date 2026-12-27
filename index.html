@@ -587,12 +587,15 @@
 /* 2026-12-15 ことりさん「Aにするかぁ」：占いのあとのお知らせは、Sweet Encore と おこづかい帳 を開くたびに交互に 1 つだけ */
 (function () {
   var seOn = Date.now() < Date.parse('2027-01-01T00:00:00+09:00'), pmOn = Date.now() < Date.parse('2027-02-01T00:00:00+09:00');
-  var turn = 0; try { turn = +(localStorage.getItem('sf_home_popup_turn') || 0); localStorage.setItem('sf_home_popup_turn', String((turn + 1) % 2)); } catch (e) {}
-  window.SF_HOME_POPUP = seOn && pmOn ? (turn ? 'pm' : 'se') : seOn ? 'se' : pmOn ? 'pm' : '';
+  var turn = 0; try { turn = +(localStorage.getItem('sf_home_popup_turn') || 0) || 0; } catch (e) {}
+  /* 2026-12-27 ことりさん「トップのポップアップにもだしてほしい」：MIXNEST を足して、出ているものを順番に 1 つずつ */
+  var mxOn = Date.now() < Date.parse('2027-02-01T00:00:00+09:00'), on = [seOn && 'se', mxOn && 'mx', pmOn && 'pm'].filter(Boolean);
+  window.SF_HOME_POPUP = on.length ? on[turn % on.length] : '';
+  try { localStorage.setItem('sf_home_popup_turn', String(on.length ? (turn + 1) % on.length : 0)); } catch (e) {}
 })();
 </script>
 <style>
-  #sweet-encore-popup, #pocket-money-popup {
+  #sweet-encore-popup, #pocket-money-popup, #mixnest-popup {
     position: fixed;
     inset: 0;
     margin: auto;
@@ -605,9 +608,9 @@
     color: #f8fafc;
     text-align: center;
   }
-  #sweet-encore-popup::backdrop, #pocket-money-popup::backdrop { background: rgba(8, 13, 24, .84); }
-  #sweet-encore-popup img, #pocket-money-popup img { display: block; width: 100%; height: auto; }
-  #sweet-encore-popup button, #pocket-money-popup button {
+  #sweet-encore-popup::backdrop, #pocket-money-popup::backdrop, #mixnest-popup::backdrop { background: rgba(8, 13, 24, .84); }
+  #sweet-encore-popup img, #pocket-money-popup img, #mixnest-popup img { display: block; width: 100%; height: auto; }
+  #sweet-encore-popup button, #pocket-money-popup button, #mixnest-popup button {
     position: absolute; top: 8px; right: 8px; width: 44px; height: 44px;
     border: 1px solid #95a3b8; border-radius: 50%;
     background: #101927; color: #fff; font-size: 24px; cursor: pointer;
@@ -616,15 +619,15 @@
     margin: 20px 12px 12px; color: #fff;
     font: 600 34px/1.1 'Cormorant Garamond', Georgia, serif;
   }
-  #pocket-money-popup h2 { margin: 18px 12px 8px; color: #fff; font-size: 22px; font-weight: 700; letter-spacing: .04em; }
-  #sweet-encore-popup a, #pocket-money-popup a {
+  #pocket-money-popup h2, #mixnest-popup h2 { margin: 18px 12px 8px; color: #fff; font-size: 22px; font-weight: 700; letter-spacing: .04em; }
+  #sweet-encore-popup a, #pocket-money-popup a, #mixnest-popup a {
     display: inline-flex; align-items: center; justify-content: center;
     min-height: 44px; margin: 0 16px 22px; padding: 0 20px;
     border: 1px solid #95bce7; border-radius: 24px; color: #c5e0ff;
   }
   #sweet-encore-popup .se-pop-lead { margin: -2px 16px 18px; color: #dbe7f5; font-size: 14px; line-height: 1.8; letter-spacing: .03em; }
-  #pocket-money-popup .se-pop-lead { margin: 0 16px 18px; color: #dbe7f5; font-size: 14px; line-height: 1.8; letter-spacing: .03em; }
-  #sweet-encore-popup :focus-visible, #pocket-money-popup :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  #pocket-money-popup .se-pop-lead, #mixnest-popup .se-pop-lead { margin: 0 16px 18px; color: #dbe7f5; font-size: 14px; line-height: 1.8; letter-spacing: .03em; }
+  #sweet-encore-popup :focus-visible, #pocket-money-popup :focus-visible, #mixnest-popup :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 </style>
 <dialog id="sweet-encore-popup" aria-labelledby="sweet-encore-popup-title">
   <form method="dialog">
@@ -701,6 +704,39 @@
   try { if (sessionStorage.getItem(storageKey) === '1') return; } catch {}
   const remember = function () { try { sessionStorage.setItem(storageKey, '1'); } catch {} };
   const track = function (name) { if (typeof gtag === 'function') gtag('event', name, { campaign: 'pocket_money', source: 'homepage_popup' }); };
+  popup.addEventListener('close', remember);
+  popup.querySelector('a').addEventListener('click', function () { track('popup_click'); remember(); });
+  popup.addEventListener('click', function (event) {
+    if (event.target !== popup) return;
+    const b = popup.getBoundingClientRect();
+    if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) popup.close();
+  });
+  document.addEventListener('sf:daily-oracle-finished', function () {
+    const image = popup.querySelector('img'); image.src = image.dataset.src;
+    popup.showModal(); track('popup_view');
+  }, { once: true });
+})();
+</script>
+
+<!-- MIXNEST の予告（2027-01-31 まで。1 月に公開したら文とリンクを直す） -->
+<dialog id="mixnest-popup" aria-labelledby="mixnest-popup-title">
+  <form method="dialog">
+    <button type="submit" aria-label="閉じる">×</button>
+  </form>
+  <img data-src="mixnest/mixnest_popup.webp" width="800" height="500" alt="MIXNEST の画面。VU メーターとピークメーター、パートごとの波形が並んでいる">
+  <h2 id="mixnest-popup-title">MIXNEST</h2>
+  <p class="se-pop-lead">ステムを、配信できる1曲に。<br>山吹ことりが開発するミックスツール<br>2027年1月 公開予定</p>
+  <a href="mixnest/">紹介ページを見る</a>
+</dialog>
+<script>
+(function () {
+  if (window.SF_HOME_POPUP !== 'mx') return;
+  const popup = document.getElementById('mixnest-popup');
+  if (typeof popup.showModal !== 'function') return;
+  const storageKey = 'sf_mixnest_popup_closed';
+  try { if (sessionStorage.getItem(storageKey) === '1') return; } catch {}
+  const remember = function () { try { sessionStorage.setItem(storageKey, '1'); } catch {} };
+  const track = function (name) { if (typeof gtag === 'function') gtag('event', name, { campaign: 'mixnest_teaser', source: 'homepage_popup' }); };
   popup.addEventListener('close', remember);
   popup.querySelector('a').addEventListener('click', function () { track('popup_click'); remember(); });
   popup.addEventListener('click', function (event) {

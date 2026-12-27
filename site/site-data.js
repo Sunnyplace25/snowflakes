@@ -131,6 +131,7 @@
   //   ・date が今日より先のものは、その日まで表示しない
   //   ・release: '作品ID' を書くと、同じ作品の自動の「リリース」行を出さない（同じ内容を二重に出さない）
   var news = [
+    { date: '2026-12-27', category: 'info', title: 'ミックスツール「MIXNEST」の予告ページを公開しました（2027年1月公開予定）', url: 'mixnest/' },
     { date: '2026-12-15', category: 'game', title: '「スノフレのおこづかい帳」を公開しました', url: 'game/pocket-money/' }
   ];
 
