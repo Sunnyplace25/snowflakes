@@ -42,8 +42,14 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://sunnyplace25.github.io/snowflakes/mixnest/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sunnyplace25.github.io/snowflakes/artists/kotori/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
