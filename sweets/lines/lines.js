@@ -52,7 +52,7 @@
   }
   function hakodate(x) {
     var n = { hayate: 1, kouta: 2, hinata: 3 }[x.hk], ok = false; try { ok = localStorage.getItem('se-hakodate-key') === '1' || +(localStorage.getItem('se-hakodate-open') || 0) >= n; } catch (e) {}
-    return { id: x.id, t: '函館 SIDE STORY', k: '『Sweet Encore』の幕間・第' + n + '話（SWEETs 限定）', x: ok ? '『Sweet Encore』の合間、道内ツアーの函館の夜。' : '『Sweet Encore』の合間、道内ツアーの函館の夜。フォトギャラリーで写真に ♡ を押していくと読めます。', u: ok ? '../hakodate/side.html?ep=' + n : '../hakodate/', go: ok ? '読む' : 'フォトギャラリーへ' };
+    return { id: x.id, t: 'Sweet Encore 幕間', k: ['それぞれの夜', '開演前の街', 'この街に響く音'][n - 1] + '（SWEETs 限定）', x: ok ? '『Sweet Encore』の合間、道内ツアーの函館の夜。' : '『Sweet Encore』の合間、道内ツアーの函館の夜。フォトギャラリーで写真に ♡ を押していくと読めます。', u: ok ? '../hakodate/side.html?ep=' + n : '../hakodate/', go: ok ? '読む' : 'フォトギャラリーへ' };
   }
   function draw(fresh) {
     var sky = box.querySelector('.sky'), svg = sky.querySelector('svg'), o = sky.getBoundingClientRect(), py = null, h = '';

@@ -135,7 +135,7 @@
   //   → 公開前はページを開けて、ポスターだけ見せる。写真・鍵・SIDE STORY は 12/12 22:00 から（本体のスクリプトは動かさない）
   if (window.__SE_LOCK) document.addEventListener('DOMContentLoaded', () => {
     ['#keybar', '#gprog', '#groups', '#side', '.lb', '.toast', '.unlock'].forEach(q => document.querySelectorAll(q).forEach(e => e.remove()));
-    const lead = document.querySelector('.lead'); if (lead) lead.innerHTML = 'オフィシャルサイト SWEETs 限定<br>函館ツアーの写真と SIDE STORY は<br><b style="font-weight:400;color:#f9a8d4">2026年12月12日 22:00</b> から公開します。';
+    const lead = document.querySelector('.lead'); if (lead) lead.innerHTML = 'オフィシャルサイト SWEETs 限定<br>函館ツアーの写真と『Sweet Encore』の幕間は<br><b style="font-weight:400;color:#f9a8d4">2026年12月12日 22:00</b> から公開します。';
     const po = document.querySelector('.poster'); if (po) po.insertAdjacentHTML('afterend', '<p style="text-align:center;color:#cbd5e1;font-size:13px;line-height:2;margin-top:4px">写真は 12月12日 22:00 から見られます。</p>');
   });
 </script>
@@ -154,7 +154,7 @@
 <main>
   <p class="eyebrow">SWEET ENCORE — HAKODATE</p>
   <h1>函館ツアー</h1>
-  <p class="lead">オフィシャルサイト SWEETs 限定<br>写真の ♡ を押すと、写真が見られるようになります。<br>1 か所の写真 3 枚に ♡ を押すごとに、SIDE STORY が 1 話ずつ開きます。</p>
+  <p class="lead">オフィシャルサイト SWEETs 限定<br>写真の ♡ を押すと、写真が見られるようになります。<br>1 か所の写真 3 枚に ♡ を押すごとに、『Sweet Encore』の幕間が 1 話ずつ開きます。</p>
   <div class="keybar" id="keybar"></div>
 
   <section class="sec" id="gallery">
@@ -166,14 +166,14 @@
   </section>
 
   <section class="sec" id="side">
-    <span class="sec-label">SIDE STORY</span>
-    <h2>函館 SIDE STORY</h2>
+    <span class="sec-label">INTERLUDE</span>
+    <h2>Sweet Encore 幕間</h2>
     <div class="acc" id="acc"></div>
   </section>
 </main>
 <div class="lb" id="lb"><button class="x" aria-label="閉じる">✕</button><button class="pv" aria-label="前へ">‹</button><img alt=""><button class="nx" aria-label="次へ">›</button><div class="cap"></div><div class="cnt"></div></div>
 <div class="toast" id="toast"></div>
-<div class="unlock" id="unlock"><div class="box"><div class="ic">🔓</div><p class="t1">鍵が開きました！</p><p class="ep"></p><p class="ti"></p><p class="where">ページのいちばん下の<br>「函館 SIDE STORY」から読めます</p><button class="ok">OK</button></div></div>
+<div class="unlock" id="unlock"><div class="box"><div class="ic">🔓</div><p class="t1">鍵が開きました！</p><p class="ep"></p><p class="ti"></p><p class="where">ページのいちばん下の<br>「Sweet Encore 幕間」から読めます</p><button class="ok">OK</button></div></div>
 <script src="side_stories.js"></script>
 <script>
 if (!window.__SE_LOCK) {
