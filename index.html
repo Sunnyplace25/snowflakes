@@ -594,6 +594,7 @@
   try { localStorage.setItem('sf_home_popup_turn', String(on.length ? (turn + 1) % on.length : 0)); } catch (e) {}
 })();
 </script>
+<script src="sweets/top-pop.js" data-href="sweets/"></script>
 <style>
   #sweet-encore-popup, #pocket-money-popup, #mixnest-popup {
     position: fixed;
@@ -1121,7 +1122,6 @@ function closeTowaSpotifyPopup() {
   <span class="nav-label">Snow flakes</span>
   <div class="nav-right" style="flex:1;justify-content:flex-end;">
     <a class="nav-portfolio sf-pc-only" href="portfolio_ja.html">Portfolio</a>
-    <a class="nav-gacha" href="gacha/">ガチャ</a>
     <a class="nav-sweets" href="sweets/">SWEETs</a>
     <a class="nav-app" data-sf-action="pocketapp" href="game/pocket-money/" title="スノフレのおこづかい帳">おこづかい帳</a>   <!-- 2026-12-15 ことりさん：タスク管理アプリ（taskpwa・ファクトリーに残す）から差しかえ -->
   </div>
@@ -1204,7 +1204,7 @@ function sfShare(anchor) {
   <div style="position:relative;z-index:3;display:flex;gap:clamp(24px,6vw,56px);margin-top:48px;">
     <a href="stories/" style="font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:6px;color:#475569;text-decoration:none;transition:color 0.3s;" onmouseover="this.style.color='#93c5fd'" onmouseout="this.style.color='#475569'">STORY</a>
     <a href="music.html" style="font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:6px;color:#475569;text-decoration:none;transition:color 0.3s;" onmouseover="this.style.color='#c4b5fd'" onmouseout="this.style.color='#475569'">MUSIC</a>
-    <a href="./sweets/" style="font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:6px;color:#475569;text-decoration:none;transition:color 0.3s;" onmouseover="this.style.color='#f9a8d4'" onmouseout="this.style.color='#475569'">SWEETs</a>
+    <a href="sweets/" style="font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:6px;color:#475569;text-decoration:none;transition:color 0.3s;" onmouseover="this.style.color='#f9a8d4'" onmouseout="this.style.color='#475569'">SWEETs</a>
   </div>
   <!-- シェア（作品・音楽ページの share ボタンと同じ形） -->
   <button onclick="sfShare()" type="button" title="シェアして❄ Snowをゲット" style="position:relative;z-index:3;margin-top:32px;display:inline-flex;align-items:center;gap:8px;background:none;cursor:pointer;border:1px solid rgba(255,255,255,0.25);border-radius:100px;padding:9px 22px;color:#cbd5e1;font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:4px;transition:border-color 0.2s,color 0.2s;" onmouseover="this.style.borderColor='rgba(255,255,255,0.5)';this.style.color='#fff'" onmouseout="this.style.borderColor='rgba(255,255,255,0.25)';this.style.color='#cbd5e1'">
@@ -2753,7 +2753,7 @@ function sfShare(anchor) {
 
   <!-- SWEETs -->
   <div style="max-width:680px;margin:0 auto 64px;text-align:left;">
-    <a href="./sweets/" style="display:block;text-decoration:none;border-radius:20px;padding:32px 36px;background:rgba(249,168,212,0.03);border:1px solid rgba(249,168,212,0.2);transition:all 0.3s;" onmouseover="this.style.background='rgba(249,168,212,0.06)';this.style.borderColor='rgba(249,168,212,0.4)'" onmouseout="this.style.background='rgba(249,168,212,0.03)';this.style.borderColor='rgba(249,168,212,0.2)'">
+    <a href="sweets/" style="display:block;text-decoration:none;border-radius:20px;padding:32px 36px;background:rgba(249,168,212,0.03);border:1px solid rgba(249,168,212,0.2);transition:all 0.3s;" onmouseover="this.style.background='rgba(249,168,212,0.06)';this.style.borderColor='rgba(249,168,212,0.4)'" onmouseout="this.style.background='rgba(249,168,212,0.03)';this.style.borderColor='rgba(249,168,212,0.2)'">
       <div>
           <p style="font-size:11px;letter-spacing:5px;color:#f0abfc;font-family:'Cormorant Garamond',serif;margin-bottom:8px;">SPECIAL ROOM</p>
           <p style="font-size:22px;font-weight:300;color:white;font-family:'Cormorant Garamond',serif;letter-spacing:2px;margin-bottom:10px;">SWEETs</p>
@@ -3003,7 +3003,7 @@ function sfShare(anchor) {
     <img id="sf-tutorial-img" src="plofile/chibi_hinata.webp" alt="ヒナタ 環陽向 Snow flakes スノーフレークス スノフレ キャラクター 山吹ことり">
     <div id="sf-tutorial-bubble">
       <p id="sf-tutorial-name">HINATA</p>
-      <p id="sf-tutorial-line">ようこそ、Snow flakesへ。<br><br>このサイトでは、<br>物語を読んだり、音楽を聴いたり、<br>いろいろな部屋を訪れることで<br>「Snow」が少しずつ積もっていきます。<br><br>集めたSnowで、<br>ガチャや特別なページが開くことがあります。<br><br>毎日少しずつ遊ぶのがおすすめ。<br>ホームに追加しておくと便利です。<br><br>まずは、今日の物語からどうぞ。</p>
+      <p id="sf-tutorial-line">ようこそ、Snow flakesへ。<br><br>このサイトでは、<br>物語を読んだり、音楽を聴いたり、<br>三人の部屋を訪れたりできます。<br><br>毎日少しずつ遊ぶのがおすすめ。<br>ホームに追加しておくと便利です。<br><br>まずは、今日の物語からどうぞ。</p>
       <button id="sf-tutorial-btn" onclick="sfCloseTutorial()">はじめる</button>
     </div>
   </div>
@@ -3021,10 +3021,10 @@ function sfShare(anchor) {
     var fl = Array.from({length: 60}, function() { return {
       x: Math.random() * c.width,
       y: Math.random() * c.height,
-      r: Math.random() * 2 + 0.4,
+      r: Math.random() * 2.4 + 0.8,
       s: Math.random() * 0.6 + 0.15,
       d: (Math.random() - 0.5) * 0.25,
-      o: Math.random() * 0.5 + 0.3
+      o: Math.random() * 0.5 + 0.25
     }; });
     function draw() {
       cx.clearRect(0, 0, c.width, c.height);
@@ -3386,7 +3386,7 @@ function sfShare(anchor) {
   #new-release-close:hover { color: #94a3b8; }
 </style>
 
-<div id="new-release-overlay">
+<div id="new-release-overlay" hidden style="display:none!important">
   <div id="new-release-card">
     <button id="new-release-close" onclick="closeNewRelease()">✕</button>
     <p class="nr-label">GACHA</p>
@@ -3617,17 +3617,13 @@ function sfShare(anchor) {
         '見つけてくれてありがとう',
         '今日は、少しだけ賑やかだね',
         'また来ると思ってた',
-        'SWEETsCode、気づいた？',
         'ちゃんと見てくれてるんだ',
         '静かな場所だけど、嬉しい',
         '少しでも楽しんでくれたらいい'
       ]; },
       KOUTA: function(n) { return [
         'お、また来てる',
-        'ちゃんと見つけてくれたんだ',
         'SWEETs ROOM、覗いてった？',
-        '甘いもの、増えてるかも',
-        'コード、意外と気づいてもらえて嬉しい',
         'ゆっくりしてけば？',
         '今日はどこから見る？',
         '来てくれてありがと'
@@ -3635,13 +3631,10 @@ function sfShare(anchor) {
       HAYATE: function(n) { return [
         'お、来た来た！',
         'また遊びに来てくれたんだな',
-        'SWEETsCode、もうゲットした？',
-        'ヒント見つけるの早くない？',
         '結構ちゃんと見てくれてるじゃん',
         '楽しんでくれてたら嬉しい！',
         '今日は何見る？',
-        'また来てくれてありがとな！',
-        'ことりの部屋では月1回<br><span style="color:#f9a8d4;letter-spacing:1px;">プロテインコーヒー</span>がもらえるぞ！'
+        'また来てくれてありがとな！'
       ]; }
     };
 
@@ -3772,30 +3765,7 @@ function sfShare(anchor) {
   })();
 </script>
 
-<script>
-  const canvas = document.getElementById('snow');
-  const ctx = canvas.getContext('2d');
-  function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
-  window.addEventListener('resize', resize); resize();
-  const flakes = Array.from({length: 70}, () => ({
-    x: Math.random()*innerWidth, y: Math.random()*innerHeight,
-    r: Math.random()*1.8+0.4, speed: Math.random()*0.5+0.15,
-    drift: (Math.random()-0.5)*0.25
-  }));
-  function draw() {
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.fillStyle='#fff';
-    for (const f of flakes) {
-      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
-      f.y+=f.speed; f.x+=f.drift;
-      if(f.y>canvas.height+4){f.y=-4;f.x=Math.random()*canvas.width;}
-      if(f.x<-4)f.x=canvas.width+4;
-      if(f.x>canvas.width+4)f.x=-4;
-    }
-    requestAnimationFrame(draw);
-  }
-  draw();
-</script>
+<script src="site/snowfall.js"></script>
 
 <!-- ★ いいねボタン / Firebase Realtime Database -->
 <script type="module">
@@ -4419,7 +4389,7 @@ document.addEventListener('visibilitychange', function() {
     <p id="banner-item-name"></p>
     <p id="banner-item-desc"></p>
     <p id="banner-item-sweets-note">アイテムはSWEETs 内でコンテンツを<br>使用する鍵となります</p>
-    <a id="banner-item-sweets-link" href="./sweets/">SWEETs →</a>
+    <a id="banner-item-sweets-link" href="sweets/">SWEETs →</a>
     <button id="banner-item-close" onclick="closeBannerItemPopup()">── 受け取る ──</button>
   </div>
 </div>
@@ -4721,7 +4691,7 @@ document.addEventListener('visibilitychange', function() {
   var STEPS = [
     { text: '物語に触れてみよう<br><span style="font-size:11px;color:#64748b;letter-spacing:1px;">デイリーアップデート</span>', target: 'banner' },
     { text: 'Snow flakesの音楽を<br>聴いてみよう', target: 'player' },
-    { text: 'ガチャをひいて<br>アイテムを集めよう！', target: 'gacha' },
+    
     { text: '特別なコンテンツが<br>集まる場所へ', target: 'sweets' }
   ];
   var currentStep = 0;
@@ -5014,7 +4984,6 @@ document.addEventListener('visibilitychange', function() {
   <a href="game/"><span class="pnd"></span>GAME</a>
   <a href="video/"><span class="pnd"></span>VIDEO</a>
   <a href="sweets/"><span class="pnd"></span>SWEETs</a>
-  <a href="gacha/"><span class="pnd"></span>GACHA</a>
 </nav>
 <script>
 (function() {
@@ -5325,7 +5294,6 @@ document.addEventListener('visibilitychange', function() {
   <a href="game/"><span class="pnd"></span>GAME</a>
   <a href="video/"><span class="pnd"></span>VIDEO</a>
   <a href="sweets/" class="link-sweets"><span class="pnd"></span>SWEETs</a>
-  <a href="gacha/" class="link-gacha"><span class="pnd"></span>GACHA</a>
   <a href="about/"><span class="pnd"></span>ABOUT</a>
   <a href="artists/kotori/"><span class="pnd"></span>KOTORI</a>
   <a href="support-lp.html"><span class="pnd"></span>SUPPORT</a>

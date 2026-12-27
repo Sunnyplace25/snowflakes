@@ -21,6 +21,7 @@
   <link rel="icon" href="../../favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
   <script src="../../snow.js"></script>
+<script src="../../sweets/open.js" data-room="kouta"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -482,6 +483,7 @@
     }
   </style>
 <script src="../../site/linebreak.js" defer></script>
+<style>html{scrollbar-width:thin;scrollbar-color:#fca5a5 #0c1220}#kouta-diary-popup [id$=content]{max-height:46vh!important;overflow-y:auto!important;color:#dbe3ee!important;font-size:14px!important;line-height:2.1!important;font-style:normal!important;scrollbar-width:none!important;-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent)!important;mask-image:linear-gradient(#000 calc(100% - 34px),transparent)!important;padding-bottom:30px!important}#kouta-diary-popup button,#kouta-diary-popup [id$=pagenum],#kouta-diary-popup .room-hs-label{color:#cbd5e1!important}#kouta-diary-popup button{font-size:15px!important;padding:8px 12px!important}</style>
 </head>
 <body>
   <nav class="nav">
@@ -1624,7 +1626,7 @@
     var _DR_CANDY_LABEL = 'ハニーレモンキャンディー';
     var _DR_SAVE_PREFIX = 'sf_diary_kouta_p';
 
-    function _isDiaryPageUnlocked(idx) {
+    function _isDiaryPageUnlocked(idx) { return true;
       return idx === 0 || localStorage.getItem(_DR_SAVE_PREFIX + idx) === '1';
     }
 
@@ -1699,7 +1701,7 @@
     function openDiaryPeek() {
       var pages = _getUnlockedEntries();
       if (!pages.length) return;
-      _diaryPage = pages.length - 1;
+      _diaryPage = 0;
       _renderDiaryPage(pages);
       document.getElementById('kouta-diary-state1').style.display = 'none';
       document.getElementById('kouta-diary-state2').style.display = '';
@@ -2067,5 +2069,7 @@
     <p style="font-size:11px;color:#475569;letter-spacing:1px;">All rights reserved. Unauthorized reproduction or AI training is prohibited.</p>
   </footer>
 
+<script src="../../sweets/room-guide.js"></script>
+<script src="../../sweets/drop.js" data-root="../../" data-ut="room/undertone/"></script>
 </body>
 </html>

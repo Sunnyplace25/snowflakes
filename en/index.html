@@ -451,7 +451,6 @@
   </div>
   <span class="nav-label">Snow flakes</span>
   <div class="nav-right" style="flex:1;justify-content:flex-end;">
-    <a class="nav-gacha" href="gacha/">ガチャ</a>
     <a class="nav-sweets" href="sweets/">SWEETs</a>
     <a class="nav-app" data-sf-action="taskapp" href="https://sunnyplace25.github.io/taskpwa/" target="_blank">アプリ</a>
   </div>
@@ -528,9 +527,6 @@
       <p style="font-size:12px;letter-spacing:4px;color:#64748b;font-family:'Cormorant Garamond',serif;margin-bottom:8px;">2026.05.15</p>
       <p style="font-size:15px;letter-spacing:1px;color:#cbd5e1;font-weight:300;line-height:1.8;">
         <a href="./sweets/" style="color:#f9a8d4;text-decoration:none;letter-spacing:3px;font-family:'Cormorant Garamond',serif;font-size:20px;">SWEETs</a>　コンテンツ内に三人の部屋「STADIO」を実装しました
-      </p>
-      <p style="font-size:15px;letter-spacing:1px;color:#cbd5e1;font-weight:300;line-height:1.8;margin-top:4px;">
-        <a href="./gacha/" style="color:#fde68a;text-decoration:none;letter-spacing:3px;font-family:'Cormorant Garamond',serif;font-size:20px;">ガチャ</a>　10連を追加しました（レアアイテム確定あり）
       </p>
       <p style="font-size:12px;letter-spacing:1px;color:#475569;font-weight:300;line-height:1.8;margin-top:8px;">
         2026 Spring 【SWEETs code】 は <a href="https://www.instagram.com/snowflakes_story" target="_blank" style="color:#64748b;text-decoration:none;">Instagram</a> をチェック
@@ -1374,7 +1370,7 @@
     <img id="sf-tutorial-img" src="plofile/chibi_hinata.webp" alt="HINATA">
     <div id="sf-tutorial-bubble">
       <p id="sf-tutorial-name">HINATA</p>
-      <p id="sf-tutorial-line">ようこそ、Snow flakesへ。<br><br>このサイトでは、<br>物語を読んだり、音楽を聴いたり、<br>いろいろな部屋を訪れることで<br>「Snow」が少しずつ積もっていきます。<br><br>集めたSnowで、<br>ガチャや特別なページが開くことがあります。<br><br>毎日少しずつ遊ぶのがおすすめ。<br>ホームに追加しておくと便利です。<br><br>まずは、今日の物語からどうぞ。</p>
+      <p id="sf-tutorial-line">ようこそ、Snow flakesへ。<br><br>このサイトでは、<br>物語を読んだり、音楽を聴いたり、<br>三人の部屋を訪れたりできます。<br><br>毎日少しずつ遊ぶのがおすすめ。<br>ホームに追加しておくと便利です。<br><br>まずは、今日の物語からどうぞ。</p>
       <button id="sf-tutorial-btn" onclick="sfCloseTutorial()">はじめる</button>
     </div>
   </div>
@@ -1392,10 +1388,10 @@
     var fl = Array.from({length: 60}, function() { return {
       x: Math.random() * c.width,
       y: Math.random() * c.height,
-      r: Math.random() * 2 + 0.4,
+      r: Math.random() * 2.4 + 0.8,
       s: Math.random() * 0.6 + 0.15,
       d: (Math.random() - 0.5) * 0.25,
-      o: Math.random() * 0.5 + 0.3
+      o: Math.random() * 0.5 + 0.25
     }; });
     function draw() {
       cx.clearRect(0, 0, c.width, c.height);
@@ -1665,17 +1661,13 @@
         '見つけてくれてありがとう',
         '今日は、少しだけ賑やかだね',
         'また来ると思ってた',
-        'SWEETsCode、気づいた？',
         'ちゃんと見てくれてるんだ',
         '静かな場所だけど、嬉しい',
         '少しでも楽しんでくれたらいい'
       ]; },
       KOUTA: function(n) { return [
         'お、また来てる',
-        'ちゃんと見つけてくれたんだ',
         'SWEETs ROOM、覗いてった？',
-        '甘いもの、増えてるかも',
-        'コード、意外と気づいてもらえて嬉しい',
         'ゆっくりしてけば？',
         '今日はどこから見る？',
         '来てくれてありがと'
@@ -1683,13 +1675,10 @@
       HAYATE: function(n) { return [
         'お、来た来た！',
         'また遊びに来てくれたんだな',
-        'SWEETsCode、もうゲットした？',
-        'ヒント見つけるの早くない？',
         '結構ちゃんと見てくれてるじゃん',
         '楽しんでくれてたら嬉しい！',
         '今日は何見る？',
-        'また来てくれてありがとな！',
-        'ことりの部屋では月1回<br><span style="color:#f9a8d4;letter-spacing:1px;">プロテインコーヒー</span>がもらえるぞ！'
+        'また来てくれてありがとな！'
       ]; }
     };
 
@@ -1782,30 +1771,7 @@
   })();
 </script>
 
-<script>
-  const canvas = document.getElementById('snow');
-  const ctx = canvas.getContext('2d');
-  function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
-  window.addEventListener('resize', resize); resize();
-  const flakes = Array.from({length: 70}, () => ({
-    x: Math.random()*innerWidth, y: Math.random()*innerHeight,
-    r: Math.random()*1.8+0.4, speed: Math.random()*0.5+0.15,
-    drift: (Math.random()-0.5)*0.25
-  }));
-  function draw() {
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.fillStyle='#fff';
-    for (const f of flakes) {
-      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
-      f.y+=f.speed; f.x+=f.drift;
-      if(f.y>canvas.height+4){f.y=-4;f.x=Math.random()*canvas.width;}
-      if(f.x<-4)f.x=canvas.width+4;
-      if(f.x>canvas.width+4)f.x=-4;
-    }
-    requestAnimationFrame(draw);
-  }
-  draw();
-</script>
+<script src="../site/snowfall.js"></script>
 
 <!-- ★ いいねボタン / Firebase Realtime Database -->
 <script type="module">

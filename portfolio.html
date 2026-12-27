@@ -699,35 +699,7 @@
   <p class="footer-copy">© 2024–2026 Kotori Yamabuki · Snow flakes</p>
 </footer>
 
-<script>
-// ── Snow particles ──────────────────────────────────────────────────────────
-(function(){
-  var c=document.getElementById('snow'),ctx=c.getContext('2d');
-  var W,H,flakes=[];
-  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
-  resize();window.addEventListener('resize',resize);
-  for(var i=0;i<55;i++){flakes.push({
-    x:Math.random()*1e4%W,y:Math.random()*H,
-    r:Math.random()*1.8+0.4,
-    sp:Math.random()*0.5+0.2,
-    sw:Math.random()*0.8-0.4,
-    op:Math.random()*0.5+0.2
-  });}
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    flakes.forEach(function(f){
-      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-      ctx.fillStyle='rgba(255,255,255,'+f.op+')';ctx.fill();
-      f.y+=f.sp;f.x+=f.sw;
-      if(f.y>H+4)f.y=-4;
-      if(f.x>W+4)f.x=-4;
-      if(f.x<-4)f.x=W+4;
-    });
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-</script>
+<script src="site/snowfall.js"></script>
 
 <script src="site/search.js" data-root="" defer></script>
 </body>

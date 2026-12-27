@@ -37,9 +37,9 @@
   function today() { return new Date().toLocaleDateString('ja-JP'); }
 
   function getBalance() {
-    return parseInt(localStorage.getItem(KEY_BAL) || '0', 10);
+    return 9999;
   }
-  function setBalance(n) {
+  function setBalance(n) { return;
     localStorage.setItem(KEY_BAL, String(Math.max(0, n)));
   }
 
@@ -66,7 +66,7 @@
   }
 
   // Spend points. Returns true if successful.
-  function spend(amount) {
+  function spend(amount) { return true;
     if (getBalance() < amount) return false;
     setBalance(getBalance() - amount);
     updateUI();
@@ -108,11 +108,11 @@
     }
   }
 
-  function toast(pts, label) {
+  function toast(pts, label) { if (!label) return;
     var t = document.createElement('div');
     t.className = 'sf-toast';
     var inner = label
-      ? '<span class="sf-toast-label">' + label + '</span><span class="sf-toast-flake">❄</span><span class="sf-toast-pts">+' + pts + '</span>'
+      ? '<span class="sf-toast-label">' + label + '</span>'
       : '<span class="sf-toast-flake">❄</span><span class="sf-toast-pts">+' + pts + '</span>';
     t.innerHTML = inner;
     document.body.appendChild(t);
@@ -136,7 +136,7 @@
   // Add + show toast
   function addWithToast(action, label) {
     var pts = add(action);
-    if (pts > 0) toast(pts, label);
+    
     return pts;
   }
 
@@ -204,7 +204,7 @@
     catch(e) { return {}; }
   }
   // Add monthly item (returns count if first time this month, 0 if already got)
-  function addMonthlyItem(action, itemId) {
+  function addMonthlyItem(action, itemId) { if (itemId === 'proteincoffee') return 0;
     if (isMonthlyDone(action)) return 0;
     var items = getMonthlyItems();
     items[itemId] = (items[itemId] || 0) + 1;
@@ -222,7 +222,7 @@
   function markNDaysDone(action) {
     localStorage.setItem(KEY_NDAY + action, String(Date.now()));
   }
-  function addNDaysItem(action, itemId, n) {
+  function addNDaysItem(action, itemId, n) { if (itemId === 'proteincoffee') return 0;
     if (isNDaysDone(action, n)) return 0;
     var items = getMonthlyItems();
     items[itemId] = (items[itemId] || 0) + 1;
@@ -233,7 +233,7 @@
   }
 
   // Add monthly item directly without monthly-action restriction (for gacha drops etc.)
-  function addMItemDirect(itemId, count) {
+  function addMItemDirect(itemId, count) { if (itemId === 'proteincoffee') return 0;
     var items = getMonthlyItems();
     items[itemId] = (items[itemId] || 0) + (count || 1);
     localStorage.setItem(KEY_MITEMS, JSON.stringify(items));
@@ -339,9 +339,7 @@
   function addOnce(key, amount, label) {
     if (isUnlocked(key)) return 0;
     unlockItem(key);
-    setBalance(getBalance() + amount);
     updateUI();
-    toast(amount, label);
     return amount;
   }
 
@@ -578,3 +576,16 @@
   });
 
 })(window);
+
+/* Snow ポイントは終了（2026-12-27）。前にためた数は消さずに残す */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '.sf-snow-nav,.snow-badge,.snow-bal,#snow-get-popup,#snow-dialog,#login-bonus-popup{display:none!important}';
+  document.head.appendChild(st);
+  function clean() {
+    [].forEach.call(document.querySelectorAll('.sf-snow-val'), function (e) { e.parentNode.style.display = 'none'; });
+    [].forEach.call(document.querySelectorAll('button[title*="Snow"]'), function (b) { b.title = 'シェア'; });
+    [].forEach.call(document.querySelectorAll('a[href*="gacha/"]'), function (a) { a.remove(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', clean); else clean();
+})();

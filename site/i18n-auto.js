@@ -65,10 +65,7 @@
     '最新話を読む': ['Read the latest episode', '최신화 읽기', '阅读最新话'],
     // スペシャルコンテンツ
     'スペシャルコンテンツ': ['Special Contents', '스페셜 콘텐츠', '特别内容'],
-    'Snow flakesの世界をもっと深く楽しめる、コアコンテンツエリア。\nアイテムを集めて、限定エピソードを解放しよう！\n本編では描かれなかった、彼らの意外な一面をのぞけるかも？\nLIVEアーカイブやノベルゲームなど、さまざまなコンテンツも楽しめます。（まもなくアップデート予定！）': [
-      'A core content area to enjoy the world of Snow flakes more deeply.\nCollect items and unlock limited episodes!\nYou might catch unexpected sides of them never shown in the main story.\nEnjoy LIVE archives, novel games and much more. (Update coming soon!)',
-      'Snow flakes의 세계를 더 깊이 즐길 수 있는 코어 콘텐츠 에리어.\n아이템을 모아서 한정 에피소드를 해금하자!\n본편에서는 그려지지 않은 그들의 의외의 일면을 엿볼 수 있을지도?\nLIVE 아카이브와 노벨 게임 등 다양한 콘텐츠도 즐길 수 있습니다. (곧 업데이트 예정!)',
-      '更深入享受 Snow flakes 世界的核心内容区。\n收集道具，解锁限定剧情吧！\n或许能窥见正篇中未曾描绘的、他们意外的一面？\n还可以享受 LIVE 存档和视觉小说游戏等各种内容。（即将更新！）'],
+    '三人の物語を、時間の順に読めるファンルーム。\n一話読むごとに星が灯って、線がつながっていきます。\n三人の部屋では、手帳や日記も読めます。\nLIVEアーカイブやノベルゲームなど、さまざまなコンテンツも楽しめます。': ['A fan room where you can read the stories of the three members in chronological order.\nEach episode you read lights a star, and the lines connect.\nIn their rooms, you can also read their notebooks and diary.\nEnjoy LIVE archives, a visual novel game, and more.', '세 사람의 이야기를 시간 순서대로 읽을 수 있는 팬 룸.\n한 편을 읽을 때마다 별이 켜지고, 선이 이어집니다.\n세 사람의 방에서는 수첩과 일기도 읽을 수 있습니다.\nLIVE 아카이브와 노벨 게임 등 다양한 콘텐츠도 즐길 수 있습니다.', '可以按时间顺序阅读三人故事的粉丝空间。\n每读完一话，就会点亮一颗星，连成一条线。\n在三人的房间里，还能读到笔记本和日记。\n此外还有 LIVE 存档、视觉小说游戏等丰富内容。'],
     '見る →': ['View →', '보기 →', '查看 →'],
     // 制作者・応援・リンク・フッター
     '制作者紹介': ['About the Creator', '제작자 소개', '创作者介绍'],

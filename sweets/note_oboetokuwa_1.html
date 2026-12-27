@@ -60,7 +60,7 @@
   <div id="locked-view">
     <p class="locked-eyebrow">NOTE</p>
     <p class="locked-title">「覚えとくわ」解説</p>
-    <p class="locked-msg">SWEETs ROOMでプロテインコーヒー ×1 と交換すると読めます。</p>
+    <p class="locked-msg">この解説は、ただいま公開をお休みしています。</p>
     <a class="back-btn" href="./index.html#sw-notes">SWEETs ROOMへ</a>
   </div>
   <div id="content-view">
@@ -122,31 +122,7 @@
     bodyEl.innerHTML = html;
     if (window.SfPhrase) SfPhrase.apply(bodyEl);   // 改行を句読点の位置に寄せる
   });
-  (function() {
-    var canvas = document.getElementById('snow');
-    if (!canvas) return;
-    var ctx = canvas.getContext('2d');
-    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-    resize();
-    window.addEventListener('resize', resize);
-    var flakes = [];
-    for (var i = 0; i < 70; i++) {
-      flakes.push({ x:Math.random()*window.innerWidth, y:Math.random()*window.innerHeight, r:Math.random()*2+0.5, speed:Math.random()*0.5+0.2, drift:(Math.random()-0.5)*0.3, opacity:Math.random()*0.5+0.2 });
-    }
-    function drawSnow() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      flakes.forEach(function(f) {
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
-        ctx.fillStyle = 'rgba(255,255,255,'+f.opacity+')'; ctx.fill();
-        f.y += f.speed; f.x += f.drift;
-        if (f.y > canvas.height) { f.y = -5; f.x = Math.random()*canvas.width; }
-        if (f.x > canvas.width) f.x = 0;
-        if (f.x < 0) f.x = canvas.width;
-      });
-      requestAnimationFrame(drawSnow);
-    }
-    drawSnow();
-  })();
 </script>
+<script src="../site/snowfall.js"></script>
 </body>
 </html>

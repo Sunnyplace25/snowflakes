@@ -4,6 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ヒナタの部屋｜Snow flakes キャラクタープロフィール</title>
+<meta name="description" content="Snow flakes のギターボーカル、ヒナタの部屋。プロフィールと、歌にする前の言葉とコードを書きとめたメモを読めます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snow flakes 公式">
+<meta property="og:title" content="ヒナタの部屋｜Snow flakes">
+<meta property="og:description" content="Snow flakes のギターボーカル、ヒナタの部屋。プロフィールと、歌にする前の言葉とコードを書きとめたメモを読めます。">
+<meta property="og:url" content="https://sunnyplace25.github.io/snowflakes/room/hinata/">
+<meta property="og:image" content="https://sunnyplace25.github.io/snowflakes/room/hinata/room_top.webp">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ヒナタの部屋｜Snow flakes">
+<meta name="twitter:description" content="Snow flakes のギターボーカル、ヒナタの部屋。プロフィールと、歌にする前の言葉とコードを書きとめたメモを読めます。">
+<meta name="twitter:image" content="https://sunnyplace25.github.io/snowflakes/room/hinata/room_top.webp">
+<link rel="canonical" href="https://sunnyplace25.github.io/snowflakes/room/hinata/">
   <!-- /index.html → / へ正規化（データ分散防止） -->
   <script>(function(){var p=location.pathname;if(p.endsWith("/index.html"))location.replace(location.origin+p.slice(0,p.length-10)+location.search+location.hash);})();</script>
   <!-- Google tag (gtag.js) -->
@@ -13,6 +26,7 @@
   <link rel="icon" href="../../favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
   <script src="../../snow.js"></script>
+<script src="../../sweets/open.js" data-room="hinata"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -485,6 +499,7 @@
     }
   </style>
 <script src="../../site/linebreak.js" defer></script>
+<style>html{scrollbar-width:thin;scrollbar-color:#93c5fd #0c1220}#hinata-notebook-popup [id$=content]{max-height:46vh!important;overflow-y:auto!important;color:#dbe3ee!important;font-size:14px!important;line-height:2.1!important;font-style:normal!important;scrollbar-width:none!important;-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent)!important;mask-image:linear-gradient(#000 calc(100% - 34px),transparent)!important;padding-bottom:30px!important}#hinata-notebook-popup button,#hinata-notebook-popup [id$=pagenum],#hinata-notebook-popup .room-hs-label{color:#cbd5e1!important}#hinata-notebook-popup button{font-size:15px!important;padding:8px 12px!important}</style>
 </head>
 <body>
   <nav class="nav">
@@ -1050,7 +1065,7 @@
     var _NB_CANDY_IMG = '../../item/candy_milk.webp';
     var _NB_SAVE_PREFIX = 'sf_notebook_hinata_p';
 
-    function _isNotebookPageUnlocked(idx) {
+    function _isNotebookPageUnlocked(idx) { return true;
       return idx === 0 || localStorage.getItem(_NB_SAVE_PREFIX + idx) === '1';
     }
 
@@ -1505,5 +1520,7 @@
     </div>
   </div>
 
+<script src="../../sweets/room-guide.js"></script>
+<script src="../../sweets/drop.js" data-root="../../" data-ut="room/undertone/"></script>
 </body>
 </html>

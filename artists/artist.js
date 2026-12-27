@@ -64,8 +64,10 @@
   };
 
   // ── 雪／雨
-  var canvas = document.getElementById('snow');
-  if (canvas) {
+  var canvas = document.getElementById('snow'), self = document.currentScript;
+  if (canvas && document.body.getAttribute('data-particles') !== 'rain') {   /* 雪は HP 共通の部品（site/snowfall.js） */
+    var sn = document.createElement('script'); sn.src = self.src.replace(/artists\/artist\.js.*$/, 'site/snowfall.js'); document.body.appendChild(sn);
+  } else if (canvas) {
     var ctx = canvas.getContext('2d');
     var rain = document.body.getAttribute('data-particles') === 'rain';
     function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }

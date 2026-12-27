@@ -6,6 +6,19 @@
   <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Under tone｜Snow flakes ひとつ多い音 続編ノベルゲーム &amp; 占い</title>
+<meta name="description" content="『ひとつ多い音』の続編となるノベルゲームと占い。路地裏の店「Under tone」へ。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snow flakes 公式">
+<meta property="og:title" content="Under tone｜Snow flakes">
+<meta property="og:description" content="『ひとつ多い音』の続編となるノベルゲームと占い。路地裏の店「Under tone」へ。">
+<meta property="og:url" content="https://sunnyplace25.github.io/snowflakes/room/undertone/">
+<meta property="og:image" content="https://sunnyplace25.github.io/snowflakes/img/ogp/sweets-room.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Under tone｜Snow flakes">
+<meta name="twitter:description" content="『ひとつ多い音』の続編となるノベルゲームと占い。路地裏の店「Under tone」へ。">
+<meta name="twitter:image" content="https://sunnyplace25.github.io/snowflakes/img/ogp/sweets-room.jpg">
+<link rel="canonical" href="https://sunnyplace25.github.io/snowflakes/room/undertone/">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <!-- /index.html → / へ正規化（データ分散防止） -->
@@ -941,7 +954,7 @@
 })();
 </script>
 
-<canvas id="snow"></canvas>
+<canvas id="snow" data-color="196,181,253"></canvas>
 <a class="back-link" href="../../sweets/">← SWEETs</a>
 <button id="sound-toggle" onclick="toggleSound()" style="position:fixed;top:20px;right:100px;z-index:50;background:none;border:none;cursor:pointer;font-size:15px;color:#475569;font-family:'Cormorant Garamond',serif;letter-spacing:2px;padding:2px 6px;transition:color 0.2s;" title="サウンド ON/OFF">♪</button>
 <div class="snow-bal">❄ <span class="sf-snow-val">0</span></div>
@@ -1320,7 +1333,7 @@
 
       <!-- フッター -->
       <div class="chapter-footer" id="chapter-footer" style="display:none;">
-        <a href="../../sweets/index.html" class="ch-back-btn" style="display:block;text-align:center;font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:5px;color:#a78bfa;text-decoration:none;">帰る</a>
+        <a href="../../sweets/" class="ch-back-btn" style="display:block;text-align:center;font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:5px;color:#a78bfa;text-decoration:none;">帰る</a>
       </div>
     </div>
   </div>
@@ -1368,17 +1381,17 @@
           <button class="choose-item" onclick="openTarot('oracle')">
             <span class="choose-mark">◯</span>
             <span class="choose-text">一枚引く</span>
-            <span class="choose-sub">ONE ORACLE · 5 Snow</span>
+            <span class="choose-sub">ONE ORACLE</span>
           </button>
           <button class="choose-item" onclick="openTarot('yesno')">
             <span class="choose-mark">◯</span>
             <span class="choose-text">Yes / No を聞く</span>
-            <span class="choose-sub">YES · NO · 10 Snow</span>
+            <span class="choose-sub">YES · NO</span>
           </button>
           <button class="choose-item" onclick="openSpread()">
             <span class="choose-mark">◯</span>
             <span class="choose-text">深く見る</span>
-            <span class="choose-sub">3 CARDS · 15 Snow</span>
+            <span class="choose-sub">3 CARDS</span>
           </button>
         </div>
         <p style="font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:3px;color:#334155;text-align:center;margin-top:20px;line-height:2;">Snow flakes Tarot  ·  Words &amp; Interpretation  ·<br>Kotori Yamabuki</p>
@@ -1423,7 +1436,7 @@
         <button class="choose-item choose-item--stone" id="appraise-btn" onclick="appraiseStone()" style="display:none;width:100%;margin:0;">
           <span class="choose-mark">◎</span>
           <span class="choose-text">アイテムを鑑定する</span>
-          <span class="choose-sub" id="rawstone-sub">5 Snow</span>
+          <span class="choose-sub" id="rawstone-sub"></span>
         </button>
         <!-- 鑑定済み3種 -->
         <div id="shop-rawstone-types" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"></div>
@@ -4907,7 +4920,7 @@ function submitUtPw() {
     var ch21Read = _seenProseScenes.has(5) || ch21Unlocked;
     if (ch21Read) {
       btn.style.display = '';
-      if (sub) sub.textContent = '5 Snow';
+      if (sub) sub.textContent = '';
       // 所持0でもボタンは表示、半透明で押せる（押したら「もっていません」）
       btn.disabled = false;
       btn.style.opacity = arr.length === 0 ? '0.45' : '1';
@@ -5216,20 +5229,20 @@ function submitUtPw() {
   window.eatCake = function() {
     var items = SfSnow.getMonthlyItems();
     var cnt = items['cookie'] || 0;
-    if (cnt <= 0) { showItemMsgPopup('../../item/cookie.webp', 'クッキーがありません\n\nガチャで手に入る'); return; }
+    if (cnt <= 0) { showItemMsgPopup('../../item/cookie.webp', 'クッキーがありません'); return; }
     items['cookie'] = cnt - 1;
     localStorage.setItem('sf_monthly_items', JSON.stringify(items));
     SfSnow.addDirect(35, 'クッキーを食べる');
     localStorage.setItem('sf_ut_cookie_eaten', 'true');
     renderStones();
-    showItemMsgPopup('../../item/cookie.webp', '食べた。\n\n＋ 35 Snow');
+    showItemMsgPopup('../../item/cookie.webp', '食べた。');
 
   };
 
   window.giveCakeToNagi = function() {
     var items = SfSnow.getMonthlyItems();
     var cnt = items['cookie'] || 0;
-    if (cnt <= 0) { showItemMsgPopup('../../item/cookie.webp', 'クッキーがありません\n\nガチャで手に入る'); return; }
+    if (cnt <= 0) { showItemMsgPopup('../../item/cookie.webp', 'クッキーがありません'); return; }
     items['cookie'] = cnt - 1;
     localStorage.setItem('sf_monthly_items', JSON.stringify(items));
     // 累計カウント更新
@@ -5287,20 +5300,20 @@ function submitUtPw() {
   window.drinkBeer = function() {
     var items = SfSnow.getMonthlyItems();
     var cnt = items['beer'] || 0;
-    if (cnt <= 0) { showItemMsgPopup('../../item/beer.webp', 'ビールがありません\n\nガチャで手に入る'); return; }
+    if (cnt <= 0) { showItemMsgPopup('../../item/beer.webp', 'ビールがありません'); return; }
     items['beer'] = cnt - 1;
     localStorage.setItem('sf_monthly_items', JSON.stringify(items));
     SfSnow.addDirect(35, 'ビールを飲む');
     localStorage.setItem('sf_ut_beer_drunk', 'true');
     renderStones();
-    showItemMsgPopup('../../item/beer.webp', '飲んだ。\n\n＋ 35 Snow');
+    showItemMsgPopup('../../item/beer.webp', '飲んだ。');
 
   };
 
   window.giveBeerToNagi = function() {
     var items = SfSnow.getMonthlyItems();
     var cnt = items['beer'] || 0;
-    if (cnt <= 0) { showItemMsgPopup('../../item/beer.webp', 'ビールがありません\n\nガチャで手に入る'); return; }
+    if (cnt <= 0) { showItemMsgPopup('../../item/beer.webp', 'ビールがありません'); return; }
     items['beer'] = cnt - 1;
     localStorage.setItem('sf_monthly_items', JSON.stringify(items));
     // 累計カウント更新
@@ -5885,7 +5898,7 @@ function submitUtPw() {
     SfSnow.addDirect(35, '甘い。');
     localStorage.setItem('sf_ut_choco_eaten', 'true');
     renderStones();
-    showItemMsgPopup('../../item/chocolate.webp', '甘い。\n\n+ 35 Snow');
+    showItemMsgPopup('../../item/chocolate.webp', '甘い。');
 
   };
 
@@ -6317,30 +6330,7 @@ function submitUtPw() {
 </script>
 
 <!-- Snow (purple tint) -->
-<script>
-  var c = document.getElementById('snow'), cx = c.getContext('2d');
-  function rsz(){ c.width=innerWidth; c.height=innerHeight; }
-  window.addEventListener('resize', rsz); rsz();
-  var fl = Array.from({length:35}, function(){return{
-    x:Math.random()*innerWidth, y:Math.random()*innerHeight,
-    r:Math.random()*1.2+0.2, s:Math.random()*0.28+0.07, d:(Math.random()-.5)*0.13
-  };});
-  function draw(){
-    var burst = window._snowBurst && Date.now() < window._snowBurst;
-    var alpha = burst ? 0.85 : 0.5;
-    var speedMul = burst ? 2.8 : 1;
-    cx.clearRect(0,0,c.width,c.height);
-    cx.fillStyle = burst ? 'rgba(255,255,255,' + alpha + ')' : 'rgba(196,181,253,' + alpha + ')';
-    fl.forEach(function(f){
-      cx.beginPath(); cx.arc(f.x,f.y, burst ? f.r*1.6 : f.r ,0,Math.PI*2); cx.fill();
-      f.y += f.s * speedMul; f.x += f.d;
-      if(f.y>c.height+4){f.y=-4; f.x=Math.random()*c.width;}
-      if(f.x<-4)f.x=c.width+4; if(f.x>c.width+4)f.x=-4;
-    });
-    requestAnimationFrame(draw);
-  }
-  draw();
-</script>
+<script src="../../site/snowfall.js"></script>
 
 <!-- Nagi beer popup -->
 <style>

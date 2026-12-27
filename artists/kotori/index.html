@@ -229,7 +229,7 @@
         <a class="kf-card" href="../../">
           <p class="kf-type">WEBSITE</p>
           <p class="kf-name">Snow flakes 公式サイト</p>
-          <p class="kf-desc">小説・音楽・キャラ・ガチャ・ゲーム・SWEETsが全部ここに。毎日アプデ。</p>
+          <p class="kf-desc">小説・音楽・キャラ・ゲーム・SWEETsが全部ここに。毎日アプデ。</p>
         </a>
         <a class="kf-card" href="../../intro_video.html">
           <p class="kf-type">VIDEO</p>
@@ -399,31 +399,6 @@
 <script src="../artists.js"></script>
 <script src="../artist.js"></script>
 <script>SfArtists.render(document.getElementById('kotori-artists'), { base: '../../', exclude: 'kotori' });</script>
-<!-- 旧「山吹ことりの部屋」（kotori.html）で行っていた訪問特典を引き継ぐ（2026-10-29）。条件・記録のキーは同じ：
-     毎日の Snow（visit_kotori_room）／月1回のプロテインコーヒー（visit_kotori_coffee → proteincoffee・お知らせから自分で開く方式） -->
-<script src="../../snow.js"></script>
-<script>
-(function () {
-  if (typeof SfSnow === 'undefined') return;
-  SfSnow.addWithToast('visit_kotori_room', '山吹ことりのページを訪問');
-  if (SfSnow.isMonthlyDone('visit_kotori_coffee')) return;
-  SfSnow.addMonthlyItem('visit_kotori_coffee', 'proteincoffee');
-  setTimeout(function () {
-    var n = document.createElement('div');
-    n.id = 'item-notice';
-    n.setAttribute('role', 'status');
-    n.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:14px;'
-      + 'width:max-content;box-sizing:border-box;max-width:calc(100vw - 32px);padding:12px 14px 12px 18px;border-radius:14px;background:rgba(12,18,32,.96);border:1px solid rgba(147,197,253,.35);'
-      + 'box-shadow:0 8px 28px rgba(0,0,0,.45);font-family:\'Noto Serif JP\',serif;font-size:13px;line-height:1.7;color:#e2e8f0;';
-    n.innerHTML = '<img src="../../item/proteincoffee.webp" alt="" style="width:34px;height:34px;object-fit:contain;flex-shrink:0;">'
-      + '<span>今月のアイテム「プロテインコーヒー」が届きました</span>'
-      + '<a href="../../item/?item=proteincoffee" style="color:#93c5fd;text-decoration:none;white-space:nowrap;">見る →</a>'
-      + '<button type="button" aria-label="閉じる" style="background:none;border:none;color:#cbd5e1;font-size:16px;cursor:pointer;padding:4px 6px;">×</button>';
-    n.querySelector('button').addEventListener('click', function () { n.remove(); });
-    document.body.appendChild(n);
-  }, 1200);
-})();
-</script>
 <script src="../../site/search.js" data-root="../../" defer></script>
 </body>
 </html>

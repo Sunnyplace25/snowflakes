@@ -141,7 +141,7 @@
 </head>
 <body>
 
-  <canvas id="snow-canvas"></canvas>
+  <canvas id="snow-canvas" data-z="0"></canvas>
 
   <div id="content">
     <div class="content-header">
@@ -277,49 +277,8 @@
       const post = header.parentElement;
       post.classList.toggle('open');
     }
-
-    const canvas = document.getElementById('snow-canvas');
-    const ctx = canvas.getContext('2d');
-    let flakes = [];
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    for (let i = 0; i < 60; i++) {
-      flakes.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: Math.random() * 2 + 0.5,
-        speed: Math.random() * 0.6 + 0.2,
-        drift: Math.random() * 0.4 - 0.2,
-        opacity: Math.random() * 0.4 + 0.15
-      });
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      flakes.forEach(f => {
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${f.opacity})`;
-        ctx.fill();
-        f.y += f.speed;
-        f.x += f.drift;
-        if (f.y > canvas.height + 4) {
-          f.y = -4;
-          f.x = Math.random() * canvas.width;
-        }
-        if (f.x > canvas.width + 4) f.x = -4;
-        if (f.x < -4) f.x = canvas.width + 4;
-      });
-      requestAnimationFrame(draw);
-    }
-    draw();
-  </script>
+</script>
+<script src="../site/snowfall.js"></script>
 
 </body>
 </html>

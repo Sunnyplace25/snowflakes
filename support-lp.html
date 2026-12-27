@@ -301,44 +301,8 @@
 
 <a class="back" href="artists/kotori/#factory">← ことりファクトリーへ戻る</a>
 
-<canvas id="snow-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;"></canvas>
-<script>
-(function(){
-  var canvas = document.getElementById('snow-canvas');
-  var ctx = canvas.getContext('2d');
-  var flakes = [];
-  var W, H;
-  function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-  resize();
-  window.addEventListener('resize', resize);
-  for(var i = 0; i < 55; i++){
-    flakes.push({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      r: Math.random() * 1.6 + 0.4,
-      speed: Math.random() * 0.5 + 0.2,
-      drift: Math.random() * 0.3 - 0.15,
-      opacity: Math.random() * 0.4 + 0.1
-    });
-  }
-  function draw(){
-    ctx.clearRect(0, 0, W, H);
-    flakes.forEach(function(f){
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,' + f.opacity + ')';
-      ctx.fill();
-      f.y += f.speed;
-      f.x += f.drift;
-      if(f.y > H + 4){ f.y = -4; f.x = Math.random() * W; }
-      if(f.x > W + 4) f.x = -4;
-      if(f.x < -4) f.x = W + 4;
-    });
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-</script>
+<canvas id="snow-canvas" data-z="0" style="position:fixed;inset:0;pointer-events:none;z-index:0;"></canvas>
+<script src="site/snowfall.js"></script>
 
 </body>
 </html>

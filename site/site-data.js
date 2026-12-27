@@ -89,7 +89,7 @@
     { id: 'pocket-money', status: 'public', title: 'スノフレのおこづかい帳', kind: 'おこづかい帳アプリ', href: 'game/pocket-money/',
       text: 'Snow flakes の3人といっしょにつける、おこづかい帳。推しといっしょにちょきんして、目標を達成すると新しい曲がひらきます。',
       note: '無料・スマホにもパソコンにも入れられます', credit: 'Created by Kotori Yamabuki', work: 'snowflakes', image: 'img/games/pocket-money.webp', imageSpec: '1200×750（16:10）' },
-    { id: 'gacha', status: 'public', title: '今日の音', kind: 'ガチャ・占い', href: 'gacha/',
+    { id: 'gacha', status: 'hidden', title: '今日の音', kind: 'ガチャ・占い', href: 'gacha/',
       text: '積もった ❄ Snow でガチャを引いてアイテムを集めよう。', note: '', work: 'snowflakes', image: 'img/games/gacha.webp', imageSpec: '1200×750（16:10）' },   // ちびキャラのスタジオ：2026-10-29 ユーザー指定
     // 2026-11-09 ユーザー指示で、いったん非表示（status を 'public' に戻せば出る）
     { id: 'hayatecchi', status: 'hidden', title: 'ハヤテっち', kind: 'キャラクター育成ゲーム', href: 'hayatecchi-lp.html',
@@ -116,7 +116,7 @@
     { id: 'video', status: 'hidden', label: 'VIDEO', title: '映像', href: 'video/', text: 'MV や映像作品をまとめて観られます。', image: 'img/entrances/video.webp', markOnImage: 'VIDEO', imageSpec: '1200×675（16:9）' },   // TOWA「届く場所」ジャケット別案から3人の顔の部分：2026-10-29 ユーザー指定
     // 説明文：2026-10-29 ユーザー指定の文のまま（\n は改行。行の間は空けない・2026-10-29 指示。旧文「限定エピソードやLIVEアーカイブ、ノベルゲームなどが集まる場所です。」）
     { id: 'sweets', label: 'SWEETs', title: 'SWEETs ROOM', href: 'sweets/',
-      text: 'Snow flakesの世界をもっと深く楽しめる、コアコンテンツエリア。\nアイテムを集めて、限定エピソードを解放しよう！\n本編では描かれなかった、彼らの意外な一面をのぞけるかも？\nLIVEアーカイブやノベルゲームなど、さまざまなコンテンツも楽しめます。（まもなくアップデート予定！）',
+      text: '三人の物語を、時間の順に読めるファンルーム。\n一話読むごとに星が灯って、線がつながっていきます。\n三人の部屋では、手帳や日記も読めます。\nLIVEアーカイブやノベルゲームなど、さまざまなコンテンツも楽しめます。',
       image: 'img/entrances/sweets.webp', markOnImage: 'SWEETs', imageSpec: '1200×675（16:9）' },   // 3人とスイーツ：2026-10-29 ユーザー指定
     // 2026-12-15 ことりさん「探しづらいと思うんだよな わかる導線はほしい」：おこづかい帳アプリの入口
     { id: 'pocket-money', label: 'APP', title: 'スノフレのおこづかい帳', href: 'game/pocket-money/',
