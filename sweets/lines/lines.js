@@ -78,7 +78,7 @@
     return hit;
   }
   function tabs(fresh) {
-    who.innerHTML = ['hayate', 'hinata', 'kouta', 'koyuki', 'saku'].map(function (k) { var p = L[k];
+    who.innerHTML = ['hayate', 'hinata', 'kouta', 'koyuki', 'saku'].filter(function (k) { return L[k] && !L[k].hold; }).map(function (k) { var p = L[k];
       if (!can(k)) return '<button type="button" class="hid" style="--w:' + L[k].c + '" disabled><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"/></svg>？？？</span></button>';
       return '<button type="button" data-k="' + k + '" class="' + (p.need ? 'sub' : '') + (k === fresh ? ' come' : '') + '" style="--w:' + p.c + '" aria-pressed="' + (k === cur) + '"><img src="' + p.face + '" alt=""' + (p.pos ? ' style="object-position:' + p.pos + '"' : '') + '><b>' + p.name + '</b><small>★ ' + count(k) + '／' + total(k) + '</small></button>'; }).join('');
   }
