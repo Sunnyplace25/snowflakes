@@ -249,12 +249,14 @@
 
       <div class="kf-line"><span class="kf-line-label kf-planned">IN PROGRESS</span><hr></div>
       <div class="kf-grid">
-        <a class="kf-card" href="https://youtube.com/shorts/hR7jcdhsTTo" target="_blank" rel="noopener noreferrer">
+        <!-- 2026-12-27 ことりさん「リンクを横動画にして・紹介ページもリンクで」。専用ページ mixnest/ を公開したら、#mixnest を ../../mixnest/ に替える -->
+        <div class="kf-card">
           <span class="kf-badge" style="color:#93c5fd;border-color:rgba(147,197,253,0.35);">制作中</span>
           <p class="kf-type">TOOL</p>
           <p class="kf-name">MIXNEST</p>
-          <p class="kf-desc">初心者向けのオーディオミキシングツール。紹介動画（YouTube ショート）へ。</p>
-        </a>
+          <p class="kf-desc">初心者向けのオーディオミキシングツール。</p>
+          <p class="kf-links"><a href="https://www.youtube.com/watch?v=pc2xsT0Pgrg" target="_blank" rel="noopener noreferrer">▶ 紹介動画（YouTube）</a><a href="#mixnest">紹介を見る</a></p>
+        </div>
       </div>
 
       <div class="kf-line"><span class="kf-line-label kf-archive">ARCHIVE</span><hr></div>
@@ -310,6 +312,9 @@
     #factory .kf-type { font-family: 'Cormorant Garamond', serif; font-size: 10px; letter-spacing: 4px; color: #94a3b8; margin: 0 0 10px; }
     #factory .kf-name { font-size: 15px; color: #fff; font-weight: 300; line-height: 1.5; margin: 0 0 8px; }
     #factory .kf-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.85; margin: 0; }
+    #factory .kf-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+    #factory .kf-links a { font-size: 12.5px; color: #93c5fd; text-decoration: none; padding: 8px 14px; border-radius: 100px; border: 1px solid rgba(147,197,253,0.35); white-space: nowrap; }
+    #factory .kf-links a:hover { background: rgba(147,197,253,0.12); }
     #factory .kf-badge { position: absolute; top: 14px; right: 14px; font-family: 'Cormorant Garamond', serif; font-size: 10px; letter-spacing: 2px; padding: 2px 9px; border-radius: 100px; color: #cbd5e1; border: 1px solid rgba(203,213,225,0.3); }
     #factory .kf-credit { padding-top: 44px; border-top: 1px solid rgba(255,255,255,0.08); text-align: center; }
     #factory .kf-credit-label { display: block; font-family: 'Cormorant Garamond', serif; font-size: 11px; letter-spacing: 6px; color: #94a3b8; margin-bottom: 4px; }
@@ -407,7 +412,7 @@
     n.id = 'item-notice';
     n.setAttribute('role', 'status');
     n.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:14px;'
-      + 'max-width:calc(100vw - 32px);padding:12px 14px 12px 18px;border-radius:14px;background:rgba(12,18,32,.96);border:1px solid rgba(147,197,253,.35);'
+      + 'width:max-content;box-sizing:border-box;max-width:calc(100vw - 32px);padding:12px 14px 12px 18px;border-radius:14px;background:rgba(12,18,32,.96);border:1px solid rgba(147,197,253,.35);'
       + 'box-shadow:0 8px 28px rgba(0,0,0,.45);font-family:\'Noto Serif JP\',serif;font-size:13px;line-height:1.7;color:#e2e8f0;';
     n.innerHTML = '<img src="../../item/proteincoffee.webp" alt="" style="width:34px;height:34px;object-fit:contain;flex-shrink:0;">'
       + '<span>今月のアイテム「プロテインコーヒー」が届きました</span>'
