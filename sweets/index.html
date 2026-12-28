@@ -2281,6 +2281,15 @@
 
           <!-- SIDE B panel: Moon Veil gate -->
           <div id="ut-panel-b" style="display:none;">
+            <!-- SIDE B：準備中のテープ（2026-12-28）。公開するときは、このテープを外して下の hidden を取る -->
+            <style>
+              .ko-box{position:relative;height:300px;border-radius:16px;overflow:hidden;border:1px solid rgba(196,181,253,.15);background:radial-gradient(ellipse at 50% 35%,#1b1a33,#090c18 75%)}
+              .ko-tape{position:absolute;left:-15%;width:130%;padding:7px 0;background:repeating-linear-gradient(-45deg,#15130c 0 14px,#e9bd2c 14px 28px);box-shadow:0 6px 18px rgba(0,0,0,.6)}
+              .ko-tape span{display:block;background:#e9bd2c;color:#15130c;font:700 19px/36px 'Noto Serif JP',serif;letter-spacing:3px;white-space:nowrap;text-indent:-40px}
+              .ko-1{top:66px;transform:rotate(-9deg)}.ko-2{top:176px;transform:rotate(7deg)}.ko-2 span{text-indent:-130px}
+            </style>
+            <div class="ko-box" role="img" aria-label="KEEP OUT（準備中）"><div class="ko-tape ko-1" aria-hidden="true"><span>KEEP OUT　準備中　KEEP OUT　準備中　KEEP OUT　準備中　KEEP OUT　準備中　KEEP OUT　準備中　KEEP OUT　準備中　</span></div><div class="ko-tape ko-2" aria-hidden="true"><span>KEEP OUT　準備中　KEEP OUT　準備中　KEEP OUT　準備中　KEEP OUT　準備中　KEEP OUT　準備中　KEEP OUT　準備中　</span></div></div>
+            <div hidden>
             <!-- アイテムカウンター -->
             <div id="utb-gate-counter" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px;width:100%;"></div>
             <p id="utb-gate-progress" style="font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:4px;color:#64748b;text-align:center;margin-bottom:8px;"></p>
@@ -2293,6 +2302,7 @@
                 <p style="font-family:'Cormorant Garamond',serif;font-size:16px;letter-spacing:5px;color:#c4b5fd;margin-bottom:6px;">Moon Veil</p>
                 <p style="font-size:11px;color:#4c3f8a;letter-spacing:1px;font-style:italic;">── 終わりが決まっていたから、触れられた ──</p>
               </div>
+            </div>
             </div>
           </div>
 
