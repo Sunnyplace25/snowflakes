@@ -45,6 +45,8 @@ try {
 // もらったアイコン（2026-12-28 ことりさん「もらったアイコンはどこでみるのさ」）：小銭キャッチでもらった分を並べ、押すとおさいふの顔が替わる。推しごとに覚える
 // 選ぶ一覧の順はヒナタ・コウタ・ハヤテ
 const ICONS = { hinata: ['hinata1', 'mikoto', 'hinata3', 'hinata4'], kouta: ['kouta1', 'yuuki', 'kouta3', 'kouta2'], hayate: ['hayate1', 'hikari', 'hayate3', 'hayate4'] }
+// シークレットは、選ぶとおさいふの顔が四角くなり、絵が言葉ごと出る（2026-12-28 ことりさん「Special はアイコンが四角になって文字ごと出る」）。棚の丸いアイコンはそのまま
+const SPECIAL = { hinata4: 'sc_hinata.webp', kouta2: 'dn_kouta.webp', hayate4: 'sc_hayate.webp' }
 const iconKey = 'snowflakes-pocket-money-icon'
 function readKey(key) { try { return JSON.parse(localStorage.getItem(key)) || {} } catch { return {} } }
 // その人のアイコンだけを、その人の顔に使う（2026-12-28 ことりさん「推しキャラ選択とアイコンがちぐはぐになる」）
@@ -54,7 +56,8 @@ function iconOf(who) {
 }
 function showIcon() {
   const favorite = $('portrait').dataset.character, name = iconOf(favorite)
-  $('favorite-image').src = assetUrl(name ? 'game/i_' + name + '.webp' : 'face_' + favorite + '.webp')
+  $('portrait').classList.toggle('special', !!SPECIAL[name])
+  $('favorite-image').src = assetUrl(SPECIAL[name] ? 'game/' + SPECIAL[name] : name ? 'game/i_' + name + '.webp' : 'face_' + favorite + '.webp')
 }
 // 推しは選んだその場で決まる（名前や目標の書きかけには触らない）
 function setFavorite(who) {
@@ -81,13 +84,15 @@ const iconSeenKey = 'snowflakes-pocket-money-icon-seen'
 function showNewIcon() {
   let seen = 0
   try { seen = Number(localStorage.getItem(iconSeenKey)) || 0 } catch {}
-  const fresh = countIcons() > seen
+  const count = countIcons(), fresh = count > seen
+  if (seen > count) try { localStorage.setItem(iconSeenKey, String(count)) } catch {}
   $('icon-new').hidden = !fresh
   $('portrait').setAttribute('aria-label', fresh ? '顔を替える（新しいアイコンがあります）' : '顔を替える')
 }
 function askIcon(who, name, src) {
   if (who === favoriteOf() && name === iconOf(who)) return closeIcons()
-  $('icon-ask-image').src = src
+  $('icon-ask-image').src = SPECIAL[name] ? assetUrl('game/' + SPECIAL[name]) : src
+  $('icon-ask-image').classList.toggle('special', !!SPECIAL[name])
   $('icon-ask-who').textContent = who === favoriteOf() ? '' : '推しキャラも' + people[who] + 'に替わります。'
   $('icon-ok').onclick = () => {
     $('icon-ask').close()
