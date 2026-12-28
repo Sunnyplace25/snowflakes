@@ -46,42 +46,68 @@ try {
 const ICONS = { hayate: ['hayate1', 'hikari', 'hayate3', 'hayate4'], hinata: ['hinata1', 'mikoto', 'hinata3', 'hinata4'], kouta: ['kouta1', 'yuuki', 'kouta3', 'kouta2'] }
 const iconKey = 'snowflakes-pocket-money-icon'
 function readKey(key) { try { return JSON.parse(localStorage.getItem(key)) || {} } catch { return {} } }
-function hasIcon(name) {
-  const got = readKey('snowflakes-coin-catch-icons')
-  return Object.keys(ICONS).some(who => ICONS[who].some((icon, i) => icon === name && got[who]?.[i]))
+// その人のアイコンだけを、その人の顔に使う（2026-12-28 ことりさん「推しキャラ選択とアイコンがちぐはぐになる」）
+function iconOf(who) {
+  const name = readKey(iconKey)[who], at = ICONS[who].indexOf(name)
+  return at >= 0 && readKey('snowflakes-coin-catch-icons')[who]?.[at] ? name : ''
 }
 function showIcon() {
-  const favorite = $('portrait').dataset.character, name = readKey(iconKey)[favorite]
-  if (name && hasIcon(name)) $('favorite-image').src = assetUrl('game/i_' + name + '.webp')
-  else $('favorite-image').src = assetUrl('face_' + favorite + '.webp')
+  const favorite = $('portrait').dataset.character, name = iconOf(favorite)
+  $('favorite-image').src = assetUrl(name ? 'game/i_' + name + '.webp' : 'face_' + favorite + '.webp')
 }
-function chooseIcon(name) {
-  const all = readKey(iconKey)
-  all[favoriteOf()] = name
-  try { localStorage.setItem(iconKey, JSON.stringify(all)) } catch {}
-  showIcon()
+// 推しは選んだその場で決まる（名前や目標の書きかけには触らない）
+function setFavorite(who) {
+  profile = { ...profile, favorite: who }
+  try { localStorage.setItem(settingsKey, JSON.stringify(profile)) } catch {}
+  $('favorite').value = who
+  showFavorite(who)
   showIcons()
+  greet()
+}
+function chooseIcon(who, name) {
+  const all = readKey(iconKey)
+  all[who] = name
+  try { localStorage.setItem(iconKey, JSON.stringify(all)) } catch {}
+  setFavorite(who)
+}
+// 「変更しますか？」と聞いてから替え、棚を閉じて顔の見える所へ戻る（2026-12-28 ことりさん「変更しますかってひとこと」「じどうでとじる」）
+function askIcon(who, name, src) {
+  if (who === favoriteOf() && name === iconOf(who)) return closeIcons()
+  $('icon-ask-image').src = src
+  $('icon-ask-who').textContent = who === favoriteOf() ? '' : '推しキャラも' + people[who] + 'に替わります。'
+  $('icon-ok').onclick = () => {
+    $('icon-ask').close()
+    chooseIcon(who, name)
+    closeIcons()
+  }
+  $('icon-ask').showModal()
+}
+function closeIcons() {
+  $('icons').open = false
+  page = 'calendar'
+  render()
+  window.scrollTo(0, 0)
 }
 function showIcons() {
-  const got = readKey('snowflakes-coin-catch-icons'), saved = readKey(iconKey)[favoriteOf()], now = saved && hasIcon(saved) ? saved : ''
-  const cell = (src, label, name, ok) => {
+  const got = readKey('snowflakes-coin-catch-icons')
+  const cell = (who, src, label, name, ok) => {
     const button = document.createElement('button')
     button.type = 'button'
     button.disabled = !ok
-    button.setAttribute('aria-pressed', String(ok && name === now))
+    button.setAttribute('aria-pressed', String(ok && who === favoriteOf() && name === iconOf(who)))
     button.setAttribute('aria-label', label)
     const image = document.createElement('img')
     image.src = src
     image.alt = ''
     button.append(image)
-    button.onclick = () => chooseIcon(name)
+    button.onclick = () => askIcon(who, name, src)
     return button
   }
-  const rows = [['いつもの顔', [cell(assetUrl('face_' + favoriteOf() + '.webp'), 'いつもの顔', '', true)]]]
-  for (const who of Object.keys(ICONS)) {
-    // 4 つめはシークレット：もらうまでは何も出さない
-    rows.push([people[who], ICONS[who].flatMap((name, i) => i < 3 || got[who]?.[i] ? [cell('game/i_' + name + '.webp', people[who] + 'のアイコン ' + (i + 1) + (got[who]?.[i] ? '' : '（まだもらっていません）'), name, !!got[who]?.[i])] : [])])
-  }
+  // 4 つめはシークレット：もらうまでは何も出さない
+  const rows = Object.keys(ICONS).map(who => [people[who], [
+    cell(who, assetUrl('face_' + who + '.webp'), people[who] + 'のいつもの顔', '', true),
+    ...ICONS[who].flatMap((name, i) => i < 3 || got[who]?.[i] ? [cell(who, assetUrl('game/i_' + name + '.webp'), people[who] + 'のアイコン ' + (i + 1) + (got[who]?.[i] ? '' : '（まだもらっていません）'), name, !!got[who]?.[i])] : []),
+  ]])
   $('icon-list').replaceChildren(...rows.map(([label, cells]) => {
     const row = document.createElement('div')
     row.append(element('strong', label), ...cells)
@@ -609,7 +635,7 @@ $('cancel').onclick = () => $('editor').close()
 $('prev').onclick = () => changeMonth(-1)
 $('next').onclick = () => changeMonth(1)
 document.querySelectorAll('[data-add]').forEach(button => { button.onclick = () => openEditor(button.dataset.add) })
-$('favorite').onchange = event => showFavorite(event.target.value)
+$('favorite').onchange = event => setFavorite(event.target.value)
 // 2026-12-14 ことりさん「曲はロックしとく？目標が達成したらひらく」：2 曲目はちょきんの目標をはじめて達成したらひらく（一度ひらいたらずっと）
 const unlockKey = 'snowflakes-pocket-money-unlocked'
 let goalUnlocked = false
@@ -687,6 +713,7 @@ function openIcons() {
   $('icons').scrollIntoView({ block: 'center' })
 }
 $('portrait').onclick = openIcons
+$('icon-no').onclick = () => $('icon-ask').close()
 window.addEventListener('pageshow', () => {
   showIcon()
   showIcons()
