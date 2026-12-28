@@ -43,7 +43,8 @@ try {
   $('storage-error').textContent = '設定を読み込めませんでした。'
 }
 // もらったアイコン（2026-12-28 ことりさん「もらったアイコンはどこでみるのさ」）：小銭キャッチでもらった分を並べ、押すとおさいふの顔が替わる。推しごとに覚える
-const ICONS = { hayate: ['hayate1', 'hikari', 'hayate3', 'hayate4'], hinata: ['hinata1', 'mikoto', 'hinata3', 'hinata4'], kouta: ['kouta1', 'yuuki', 'kouta3', 'kouta2'] }
+// 選ぶ一覧の順はヒナタ・コウタ・ハヤテ
+const ICONS = { hinata: ['hinata1', 'mikoto', 'hinata3', 'hinata4'], kouta: ['kouta1', 'yuuki', 'kouta3', 'kouta2'], hayate: ['hayate1', 'hikari', 'hayate3', 'hayate4'] }
 const iconKey = 'snowflakes-pocket-money-icon'
 function readKey(key) { try { return JSON.parse(localStorage.getItem(key)) || {} } catch { return {} } }
 // その人のアイコンだけを、その人の顔に使う（2026-12-28 ことりさん「推しキャラ選択とアイコンがちぐはぐになる」）
