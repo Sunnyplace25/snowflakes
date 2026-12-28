@@ -46,6 +46,7 @@ nav .settings-button{font-size:23px;line-height:1}
 .music audio{display:block;width:100%;height:44px}
 .music p{font-size:13px;margin:6px 0 10px}.music .lock-hint{margin:-2px 0 8px;padding:6px 9px;border-radius:9px;background:#f3f7fa;color:var(--muted)}
 .music summary:focus-visible,.music audio:focus-visible{outline:3px solid var(--theme-focus);outline-offset:2px}
+#icons p{margin:0 0 8px;font-size:13px;color:var(--muted)}#icon-list>div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}#icon-list strong{grid-column:1/-1;font-size:13px}#icon-list button{aspect-ratio:1;width:100%;max-width:84px;padding:3px;border-radius:50%;border-width:2px;overflow:hidden}#icon-list button[aria-pressed=true]{border:3px solid var(--theme-accent)}#icon-list img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}#icon-list button:disabled{border-style:dashed;cursor:default}#icon-list button:disabled img{filter:brightness(0);opacity:.15}button.portrait{padding:0;min-height:0;flex:none}.game-area{margin-top:14px;text-align:center;color:var(--muted);font-size:13px}.game-area p{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 6px}.game-area button{font-size:13px;color:var(--muted)}.game-area [hidden]{display:none}.game-link{display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;min-height:44px;margin:0 auto;padding:0 14px;color:var(--muted);font-size:13px;text-decoration:none}.game-link img{width:24px;height:24px}.game-link:focus-visible{outline:3px solid var(--theme-focus);outline-offset:2px;border-radius:12px}
 </style>
 <body>
 <div class="app">
@@ -55,7 +56,7 @@ nav .settings-button{font-size:23px;line-height:1}
     <div>
       <span>いまのおさいふ</span><strong class="balance" id="balance">0円</strong>
     </div>
-    <div class="portrait" id="portrait" data-character="hinata"><img id="favorite-image" src="face_hinata.webp" alt="ヒナタ"></div>
+    <button type="button" class="portrait" id="portrait" data-character="hinata" title="顔を替える"><img id="favorite-image" src="face_hinata.webp" alt="ヒナタ"></button>
   </div>
   <div id="goal" class="goal" hidden>
     <strong id="goal-status"></strong>
@@ -117,8 +118,10 @@ nav .settings-button{font-size:23px;line-height:1}
     <button class="earn">設定を保存する</button>
   </form>
   <p id="settings-error" class="error" role="alert"></p>
-  <small>バージョン 1.04</small>
+  <small>バージョン 1.05</small>
 </section>
+<section id="icons" class="panel" hidden><h2>もらったアイコン</h2><p>押すと、おさいふの顔が替わります。</p><div id="icon-list"></div></section>
+<div class="game-area"><p id="game-hint"><img src="game/coin.webp" alt="" width="24" height="24"><span>きょうの記録をつけると、<br>「小銭キャッチ」で5回遊べます。</span></p><button type="button" id="game-none">きょうはつかっていない</button><a class="game-link" id="game-link" href="game/" hidden><img src="game/coin.webp" alt="" width="24" height="24"><span id="game-left">小銭キャッチ</span></a></div>
 <p id="storage-error" class="error" role="alert" hidden></p>
 </div>
 <dialog id="editor" aria-labelledby="editor-title">

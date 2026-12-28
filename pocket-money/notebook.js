@@ -42,12 +42,58 @@ try {
   $('storage-error').hidden = false
   $('storage-error').textContent = '設定を読み込めませんでした。'
 }
+// もらったアイコン（2026-12-28 ことりさん「もらったアイコンはどこでみるのさ」）：小銭キャッチでもらった分を並べ、押すとおさいふの顔が替わる。推しごとに覚える
+const ICONS = { hayate: ['hayate1', 'hikari', 'hayate3', 'hayate4'], hinata: ['hinata1', 'mikoto', 'hinata3', 'hinata4'], kouta: ['kouta1', 'yuuki', 'kouta3', 'kouta2'] }
+const iconKey = 'snowflakes-pocket-money-icon'
+function readKey(key) { try { return JSON.parse(localStorage.getItem(key)) || {} } catch { return {} } }
+function hasIcon(name) {
+  const got = readKey('snowflakes-coin-catch-icons')
+  return Object.keys(ICONS).some(who => ICONS[who].some((icon, i) => icon === name && got[who]?.[i]))
+}
+function showIcon() {
+  const favorite = $('portrait').dataset.character, name = readKey(iconKey)[favorite]
+  if (name && hasIcon(name)) $('favorite-image').src = assetUrl('game/i_' + name + '.webp')
+  else $('favorite-image').src = assetUrl('face_' + favorite + '.webp')
+}
+function chooseIcon(name) {
+  const all = readKey(iconKey)
+  all[favoriteOf()] = name
+  try { localStorage.setItem(iconKey, JSON.stringify(all)) } catch {}
+  showIcon()
+  showIcons()
+}
+function showIcons() {
+  const got = readKey('snowflakes-coin-catch-icons'), saved = readKey(iconKey)[favoriteOf()], now = saved && hasIcon(saved) ? saved : ''
+  const cell = (src, label, name, ok) => {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.disabled = !ok
+    button.setAttribute('aria-pressed', String(ok && name === now))
+    button.setAttribute('aria-label', label)
+    const image = document.createElement('img')
+    image.src = src
+    image.alt = ''
+    button.append(image)
+    button.onclick = () => chooseIcon(name)
+    return button
+  }
+  const rows = [['いつもの顔', [cell(assetUrl('face_' + favoriteOf() + '.webp'), 'いつもの顔', '', true)]]]
+  for (const who of Object.keys(ICONS)) {
+    // 4 つめはシークレット：もらうまでは何も出さない
+    rows.push([people[who], ICONS[who].flatMap((name, i) => i < 3 || got[who]?.[i] ? [cell('game/i_' + name + '.webp', people[who] + 'のアイコン ' + (i + 1) + (got[who]?.[i] ? '' : '（まだもらっていません）'), name, !!got[who]?.[i])] : [])])
+  }
+  $('icon-list').replaceChildren(...rows.map(([label, cells]) => {
+    const row = document.createElement('div')
+    row.append(element('strong', label), ...cells)
+    return row
+  }))
+}
 function showFavorite(person) {
   const favorite = Object.hasOwn(people, person) ? person : 'hinata'
   document.documentElement.dataset.theme = favorite
   $('portrait').dataset.character = favorite
-  $('favorite-image').src = assetUrl('face_' + favorite + '.webp')
   $('favorite-image').alt = people[favorite]
+  showIcon()
 }
 function showProfile() {
   showFavorite(profile.favorite)
@@ -444,7 +490,8 @@ function render() {
   $('calendar').hidden = $('records').hidden = page !== 'calendar'
   $('report').hidden = page !== 'report'
   $('categories').hidden = page !== 'categories'
-  $('settings').hidden = page !== 'settings'
+  $('settings').hidden = $('icons').hidden = page !== 'settings'
+  if (page === 'settings') showIcons()
   document.querySelectorAll('[data-page]').forEach(button => {
     if (button.dataset.page === page) button.setAttribute('aria-current', 'page')
     else button.removeAttribute('aria-current')
@@ -496,6 +543,7 @@ form.onsubmit = event => {
   }
   const previousBalance = sum(state.entries)
   const firstEntry = !editing && state.entries.length === 0
+  const wasEditing = !!editing
   const entries = [...state.entries.filter(item => item.id !== entry.id), entry]
   if (!persist({ ...state, entries }, $('entry-error'))) return
   if (firstEntry) trackOnce('pm_first_entry')
@@ -507,6 +555,7 @@ form.onsubmit = event => {
   render()
   react(entry, previousBalance)
   announceUnlock()
+  if (!wasEditing) openGame()
 }
 $('delete').onclick = () => {
   if (!editing || !confirm('この記録をけしますか？')) return
@@ -630,3 +679,35 @@ showProfile()
 greet()
 render()
 announceUnlock()
+$('portrait').onclick = () => {
+  page = 'settings'
+  render()
+  $('icons').scrollIntoView({ block: 'center' })
+}
+window.addEventListener('pageshow', () => { showIcon(); showIcons() })
+showIcon()
+showIcons()
+// 小銭キャッチ（2026-12-28 ことりさん「記録をつけるとミニゲームができるとか？」「回数はせいげんあり」）
+// その日の記録を1つつけるか「きょうはつかっていない」を押すと、その日は5回まで遊べる。何度記録しても回数は増えない
+const gameKey = 'snowflakes-coin-catch-day'
+const GAME_MAX = 5
+function gameDay() {
+  try {
+    const day = JSON.parse(localStorage.getItem(gameKey))
+    return day && day.d === dateKey(new Date()) ? day : null
+  } catch { return null }
+}
+function showGame() {
+  const day = gameDay(), left = day ? Math.max(0, GAME_MAX - day.n) : 0
+  $('game-hint').hidden = $('game-none').hidden = !!day
+  $('game-link').hidden = !day
+  $('game-left').textContent = left ? '小銭キャッチ　あと' + left + '回' : '小銭キャッチ　きょうはおしまい'
+}
+function openGame() {
+  if (!gameDay()) try { localStorage.setItem(gameKey, JSON.stringify({ d: dateKey(new Date()), n: 0 })) } catch {}
+  showGame()
+}
+$('game-none').onclick = () => { openGame(); $('game-link').focus() }
+window.addEventListener('pageshow', showGame)
+document.addEventListener('visibilitychange', () => { if (!document.hidden) showGame() })
+showGame()
