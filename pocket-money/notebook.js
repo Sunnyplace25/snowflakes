@@ -492,6 +492,7 @@ function render() {
   $('categories').hidden = page !== 'categories'
   $('settings').hidden = $('icons').hidden = page !== 'settings'
   if (page === 'settings') showIcons()
+  else $('icons').open = false
   document.querySelectorAll('[data-page]').forEach(button => {
     if (button.dataset.page === page) button.setAttribute('aria-current', 'page')
     else button.removeAttribute('aria-current')
@@ -679,12 +680,21 @@ showProfile()
 greet()
 render()
 announceUnlock()
-$('portrait').onclick = () => {
+function openIcons() {
   page = 'settings'
   render()
+  $('icons').open = true
   $('icons').scrollIntoView({ block: 'center' })
 }
-window.addEventListener('pageshow', () => { showIcon(); showIcons() })
+$('portrait').onclick = openIcons
+window.addEventListener('pageshow', () => {
+  showIcon()
+  showIcons()
+  if (location.hash === '#icons') {
+    history.replaceState(null, '', location.pathname + location.search)
+    openIcons()
+  }
+})
 showIcon()
 showIcons()
 // 小銭キャッチ（2026-12-28 ことりさん「記録をつけるとミニゲームができるとか？」「回数はせいげんあり」）
