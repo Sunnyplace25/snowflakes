@@ -59,3 +59,6 @@
 .sh-lines h3{font-weight:500;font-size:20px;letter-spacing:2px;color:#f9a8d4;margin-bottom:8px}.sh-lines a{padding:0 0 10px;overflow:hidden}.sh-lines img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 0;margin:0 0 8px}
 html{scrollbar-width:thin;scrollbar-color:#f9a8d4 #0c1220}
 .sh-lines p span{display:inline-block}
+/* あそぶ：ゲームと診断（絵を大きく） */
+#sh-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}#sh-games.sh-off{display:none}
+.sh-game{display:block;text-decoration:none;color:#e2e8f0}.sh-game img{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:12px}.sh-game b{display:block;font-weight:500;font-size:20px;color:#f9a8d4}.sh-game span{display:block;font-size:15px;line-height:1.8}.sh-game:hover img{filter:brightness(1.1)}.sh-game:focus-visible{outline:2px solid #f9a8d4;outline-offset:4px;border-radius:14px}

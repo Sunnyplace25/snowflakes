@@ -4,7 +4,7 @@
   function isDown0(x) { return (window.SH_DOWN || []).indexOf(x) >= 0; }
   var SHELVES = [
     { key: 'home',    name: '部屋',     c: '#f9a8d4', ids: ['rooms-section', 'sh-lines-top', 'sh-list', 'sw-goal-sec', 'sw-top'] },
-    { key: 'play',    name: 'あそぶ',   c: '#f9a8d4', lead: '物語の路地裏と、占い。', ids: ['undertone-section'] },
+    { key: 'play',    name: 'あそぶ',   c: '#f9a8d4', lead: '物語の路地裏と、占いと、診断。', ids: ['undertone-section', 'sh-games'] },
     { key: 'read',    name: 'よむ',     c: '#f9a8d4', lead: isDown0('note') ? '特別編と、インタビュー。' : '作品の裏側をつづった NOTES と、特集。', ids: ['sw-notes', 'sw-another', 'sh-season'] },
     { key: 'listen',  name: 'きく',     c: '#f9a8d4', lead: isDown0('song') ? 'ライブの記録。' : 'ここだけのデモ音源と、ライブの記録。', ids: ['music-section', 'live-archive-section'] },
     { key: 'collect', name: 'アイテム', c: '#f9a8d4', lead: 'これまでに集めたアイテム。', ids: ['items-section', 'sw-exchange'] }
@@ -30,13 +30,15 @@
   if ($('se-section')) $('se-section').querySelector('.section-label').textContent = 'special episode';
   var ar = document.querySelector('#archive-section-acc>button .itv-section-title'); if (ar) { ar.textContent = 'interview'; ar.style.color = '#f9a8d4'; }
   [['itv-summer-section-acc', 2], ['itv-section-acc', 1]].forEach(function (x) { var t = $(x[0]) && $(x[0]).querySelector('.itv-section-title'); if (t) t.textContent = 'Special Interview ' + x[1]; });
+  var games = make('div', 'section', [['../game/oto/', 'oto', 'あなたの音診断', '今のあなたは、どんな音を持っているか。'], ['../game/pocket-money/', 'pocket-money', 'スノフレのおこづかい帳', '三人といっしょにつける、おこづかい帳。']].map(function (g) { return '<a class="sh-game" href="' + g[0] + '"><img src="../img/games/' + g[1] + '.webp" alt="" loading="lazy"><b>' + g[2] + '</b><span>' + g[3] + '</span></a>'; }).join('')); games.id = 'sh-games';
+  $('undertone-section').after(games);
   var season = make('div', 'section'); season.id = 'sh-season';
   ['ase-section', 'se-section', 'archive-section'].forEach(function (id) { var e = $(id); if (e) season.appendChild(e); });
   content.insertBefore(season, content.querySelector('footer'));
   function lines(id) { var e = make('div', 'section sh-lines', '<h3>プリズム</h3><p>角度が変われば、見えるものも変わる。<br><span>同じ時間を過ごした</span><span>三人の物語を、</span><span>一人ずつ追えます。</span></p><div>' +
     [['hayate', 'ハヤテ', '#fde68a'], ['hinata', 'ヒナタ', '#93c5fd'], ['kouta', 'コウタ', '#fca5a5']].map(function (x) { return '<a style="--c:' + x[2] + '" href="lines/#' + x[0] + '"><img src="' + (x[0] === 'hayate' ? 'lines/img/face_hayate' : '../portfolio/' + x[0]) + '.webp" alt=""><b>' + x[1] + '</b></a>'; }).join('') + '</div>'); e.id = id; return e; }
   var list = make('div', 'section', '<div class="sh-cards">' +
-    card('#play', '#f9a8d4', 'あそぶ', 'Under tone・占い') + card('#read', '#f9a8d4', 'よむ', isDown('note') ? '特別編・インタビュー' : 'NOTES・特集') +
+    card('#play', '#f9a8d4', 'あそぶ', 'Under tone・占い・診断') + card('#read', '#f9a8d4', 'よむ', isDown('note') ? '特別編・インタビュー' : 'NOTES・特集') +
     card('#listen', '#f9a8d4', 'きく', isDown('song') ? 'LIVE ARCHIVE' : 'デモ音源・LIVE ARCHIVE') + card('#collect', '#f9a8d4', 'アイテム', 'これまでに集めたもの') +
     '</div>'); list.id = 'sh-list';
   $('rooms-section').after(lines('sh-lines-top'), list); list.after($('sw-goal-sec')); $('sw-goal-sec').after($('sw-top'));
