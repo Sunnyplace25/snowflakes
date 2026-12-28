@@ -72,6 +72,19 @@ function chooseIcon(who, name) {
   setFavorite(who)
 }
 // 「変更しますか？」と聞いてから替え、棚を閉じて顔の見える所へ戻る（2026-12-28 ことりさん「変更しますかってひとこと」「じどうでとじる」）
+function countIcons() {
+  const got = readKey('snowflakes-coin-catch-icons')
+  return Object.keys(ICONS).reduce((sum, who) => sum + ICONS[who].filter((name, i) => got[who]?.[i]).length, 0)
+}
+// まだ見ていないアイコンがあるときだけ、顔に赤い丸を出す。棚を開いたら消える
+const iconSeenKey = 'snowflakes-pocket-money-icon-seen'
+function showNewIcon() {
+  let seen = 0
+  try { seen = Number(localStorage.getItem(iconSeenKey)) || 0 } catch {}
+  const fresh = countIcons() > seen
+  $('icon-new').hidden = !fresh
+  $('portrait').setAttribute('aria-label', fresh ? '顔を替える（新しいアイコンがあります）' : '顔を替える')
+}
 function askIcon(who, name, src) {
   if (who === favoriteOf() && name === iconOf(who)) return closeIcons()
   $('icon-ask-image').src = src
@@ -715,7 +728,13 @@ function openIcons() {
 }
 $('portrait').onclick = openIcons
 $('icon-no').onclick = () => $('icon-ask').close()
+$('icons').addEventListener('toggle', () => {
+  if (!$('icons').open) return
+  try { localStorage.setItem(iconSeenKey, String(countIcons())) } catch {}
+  showNewIcon()
+})
 window.addEventListener('pageshow', () => {
+  showNewIcon()
   showIcon()
   showIcons()
   if (location.hash === '#icons') {
@@ -725,6 +744,7 @@ window.addEventListener('pageshow', () => {
 })
 showIcon()
 showIcons()
+showNewIcon()
 // 小銭キャッチ（2026-12-28 ことりさん「記録をつけるとミニゲームができるとか？」「回数はせいげんあり」）
 // その日の記録を1つつけるか「きょうはつかっていない」を押すと、その日は5回まで遊べる。何度記録しても回数は増えない
 const gameKey = 'snowflakes-coin-catch-day'
