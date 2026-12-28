@@ -5,7 +5,7 @@
   var SHELVES = [
     { key: 'home',    name: '部屋',     c: '#f9a8d4', ids: ['rooms-section', 'sh-lines-top', 'sh-list', 'sw-goal-sec', 'sw-top'] },
     { key: 'play',    name: 'あそぶ',   c: '#f9a8d4', lead: '物語の路地裏と、占い。', ids: ['undertone-section'] },
-    { key: 'read',    name: 'よむ',     c: '#f9a8d4', lead: isDown0('note') ? '三人の物語と、特別編、インタビュー。' : '作品の裏側をつづった NOTES と、特集。', ids: ['sh-lines', 'sw-notes', 'sw-another', 'sh-season'] },
+    { key: 'read',    name: 'よむ',     c: '#f9a8d4', lead: isDown0('note') ? '特別編と、インタビュー。' : '作品の裏側をつづった NOTES と、特集。', ids: ['sw-notes', 'sw-another', 'sh-season'] },
     { key: 'listen',  name: 'きく',     c: '#f9a8d4', lead: isDown0('song') ? 'ライブの記録。' : 'ここだけのデモ音源と、ライブの記録。', ids: ['music-section', 'live-archive-section'] },
     { key: 'collect', name: 'アイテム', c: '#f9a8d4', lead: 'これまでに集めたアイテム。', ids: ['items-section', 'sw-exchange'] }
   ];
@@ -36,10 +36,10 @@
   function lines(id) { var e = make('div', 'section sh-lines', '<h3>プリズム</h3><p>角度が変われば、見えるものも変わる。<br><span>同じ時間を過ごした</span><span>三人の物語を、</span><span>一人ずつ追えます。</span></p><div>' +
     [['hayate', 'ハヤテ', '#fde68a'], ['hinata', 'ヒナタ', '#93c5fd'], ['kouta', 'コウタ', '#fca5a5']].map(function (x) { return '<a style="--c:' + x[2] + '" href="lines/#' + x[0] + '"><img src="' + (x[0] === 'hayate' ? 'lines/img/face_hayate' : '../portfolio/' + x[0]) + '.webp" alt=""><b>' + x[1] + '</b></a>'; }).join('') + '</div>'); e.id = id; return e; }
   var list = make('div', 'section', '<div class="sh-cards">' +
-    card('#play', '#f9a8d4', 'あそぶ', 'Under tone・占い') + card('#read', '#f9a8d4', 'よむ', isDown('note') ? '三人の物語・特別編・インタビュー' : 'NOTES・特集') +
+    card('#play', '#f9a8d4', 'あそぶ', 'Under tone・占い') + card('#read', '#f9a8d4', 'よむ', isDown('note') ? '特別編・インタビュー' : 'NOTES・特集') +
     card('#listen', '#f9a8d4', 'きく', isDown('song') ? 'LIVE ARCHIVE' : 'デモ音源・LIVE ARCHIVE') + card('#collect', '#f9a8d4', 'アイテム', 'これまでに集めたもの') +
     '</div>'); list.id = 'sh-list';
-  $('rooms-section').after(lines('sh-lines-top'), list); content.insertBefore(lines('sh-lines'), content.querySelector('#sw-another,#sw-notes')); list.after($('sw-goal-sec')); $('sw-goal-sec').after($('sw-top'));
+  $('rooms-section').after(lines('sh-lines-top'), list); list.after($('sw-goal-sec')); $('sw-goal-sec').after($('sw-top'));
   if (isDown('note')) ['sw-notes', 'horror-notes-campaign'].forEach(function (id) { if ($(id)) $(id).classList.add('sh-down'); });
   if (isDown('song') && $('music-section')) $('music-section').classList.add('sh-down');
   [].forEach.call(document.querySelectorAll('#notice-acc-body>*'), function (a) { var t = a.textContent.trim(); if ((isDown('song') && /^MUSIC/.test(t)) || (isDown('note') && /^NOTE/.test(t))) a.classList.add('sh-down'); });
@@ -70,7 +70,6 @@
   var now = null;
   function show(s) {
     now = s.key;
-    var ln = $('sh-lines'), an = $('sw-another'); if (ln && an && (an.compareDocumentPosition(ln) & 4)) an.before(ln);
     SHELVES.forEach(function (x) { x.ids.forEach(function (id) { var e = $(id); if (e) e.classList.toggle('sh-off', x !== s); }); });
     [].forEach.call(tabs.children, function (a, i) { if (SHELVES[i] === s) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     head.classList.toggle('sh-off', !s.lead); head.style.setProperty('--c', s.c);
