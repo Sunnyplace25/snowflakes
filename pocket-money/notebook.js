@@ -46,7 +46,7 @@ try {
 // 選ぶ一覧の順はヒナタ・コウタ・ハヤテ
 const ICONS = { hinata: ['hinata1', 'mikoto', 'hinata3', 'hinata4'], kouta: ['kouta1', 'yuuki', 'kouta3', 'kouta2'], hayate: ['hayate1', 'hikari', 'hayate3', 'hayate4'] }
 // シークレットは、選ぶとおさいふの顔が四角くなり、絵が言葉ごと出る（2026-12-28 ことりさん「Special はアイコンが四角になって文字ごと出る」）。棚の丸いアイコンはそのまま
-const SPECIAL = { hinata4: 'sc_hinata.webp', kouta2: 'dn_kouta.webp', hayate4: 'sc_hayate.webp' }
+const SPECIAL = { hinata3: 'sp_hinata.webp', kouta3: 'sp_kouta.webp', hayate3: 'sp_hayate.webp', hinata4: 'sc_hinata.webp', kouta2: 'dn_kouta.webp', hayate4: 'sc_hayate.webp' } // 文字ごと出す大きい絵
 const iconKey = 'snowflakes-pocket-money-icon'
 function readKey(key) { try { return JSON.parse(localStorage.getItem(key)) || {} } catch { return {} } }
 // その人のアイコンだけを、その人の顔に使う（2026-12-28 ことりさん「推しキャラ選択とアイコンがちぐはぐになる」）
@@ -56,7 +56,7 @@ function iconOf(who) {
 }
 function showIcon() {
   const favorite = $('portrait').dataset.character, name = iconOf(favorite)
-  $('portrait').classList.toggle('special', !!SPECIAL[name])
+  $('portrait').classList.add('special') // 表示は全部四角・棚は丸（12/28 ことりさん）
   $('favorite-image').src = assetUrl(SPECIAL[name] ? 'game/' + SPECIAL[name] : name ? 'game/i_' + name + '.webp' : 'face_' + favorite + '.webp')
 }
 // 推しは選んだその場で決まる（名前や目標の書きかけには触らない）
@@ -92,7 +92,7 @@ function showNewIcon() {
 function askIcon(who, name, src) {
   if (who === favoriteOf() && name === iconOf(who)) return closeIcons()
   $('icon-ask-image').src = SPECIAL[name] ? assetUrl('game/' + SPECIAL[name]) : src
-  $('icon-ask-image').classList.toggle('special', !!SPECIAL[name])
+  $('icon-ask-image').classList.add('special')
   $('icon-ask-who').textContent = who === favoriteOf() ? '' : '推しキャラも' + people[who] + 'に替わります。'
   $('icon-ok').onclick = () => {
     $('icon-ask').close()
