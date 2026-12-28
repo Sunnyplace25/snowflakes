@@ -34,6 +34,15 @@
     .pm-manga .pm-short { aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #000; }
     .pm-manga iframe { width: 100%; height: 100%; border: 0; display: block; }
     .pm-manga figcaption { text-align: center; font-weight: 700; margin-top: 8px; }
+    /* 2026-12-28 アップデート情報 */
+    .pm-up-date { text-align: center; color: #93c5fd; font-family: 'Cormorant Garamond', serif; font-size: 20px; letter-spacing: .08em; margin: 0 0 6px; }
+    .pm-up-head { text-align: center; color: #e2e8f0; font-size: 18px; font-weight: 500; line-height: 1.8; margin: 0 0 24px; }
+    .pm-shots { display: flex; gap: 18px; justify-content: center; margin: 0 0 26px; }
+    .pm-shots figure { margin: 0; width: min(300px, calc(50% - 9px)); }
+    .pm-shots img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 8px 28px rgba(0,0,0,.35); }
+    .pm-shots figcaption { text-align: center; margin-top: 10px; color: #cbd5e1; font-size: 14px; }
+    .pm-up-list { list-style: none; margin: 0 auto; padding: 0; max-width: 640px; display: grid; gap: 10px; }
+    .pm-up-list li { padding: 14px 18px; border-radius: 12px; background: rgba(147,197,253,.06); border: 1px solid rgba(147,197,253,.16); color: #cbd5e1; line-height: 1.8; }
     .pm-steps { list-style: none; padding: 0; margin: 0; counter-reset: pm; display: grid; gap: 14px; }
     .pm-steps li { counter-increment: pm; position: relative; padding: 18px 20px 18px 64px; border-radius: 14px; background: rgba(147,197,253,.06); border: 1px solid rgba(147,197,253,.16); color: #cbd5e1; line-height: 1.9; }
     .pm-steps li::before { content: counter(pm); position: absolute; left: 18px; top: 18px; width: 32px; height: 32px; border-radius: 50%; background: #5aa9d6; color: #0c1220; font-weight: 600; display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; font-size: 18px; }
@@ -72,6 +81,26 @@
     <div class="sf-actions" style="margin-top:28px"><a class="pill" href="../../pocket-money/">おこづかい帳をひらく →</a></div>
   </header>
   <div id="share-toast">リンクをコピーしました</div>
+
+  <!-- アップデート情報：新しいものを上に足す（2026-12-28 ことりさん「アップデート情報みたいなん」） -->
+  <section class="sf-sec" id="update">
+    <div class="sf-wrap">
+      <span class="sf-sec-label">UPDATE</span>
+      <h2 class="sf-sec-title sf-head-gap">アップデート情報</h2>
+      <p class="pm-up-date">2026.12.28</p>
+      <p class="pm-up-head">ミニゲーム「小銭キャッチ」で遊べるようになりました</p>
+      <div class="pm-shots">
+        <figure><img src="../../img/games/pocket-money-coin-title.webp" alt="小銭キャッチのタイトル画面。ハヤテ・ヒナタ・コウタから選ぶ" width="720" height="1000" loading="lazy"><figcaption>3人から選べます</figcaption></figure>
+        <figure><img src="../../img/games/pocket-money-coin-play.webp" alt="小銭キャッチのプレイ画面。ヒナタが落ちてくる小銭を集めている" width="720" height="1000" loading="lazy"><figcaption>落ちてくる小銭を集めます</figcaption></figure>
+      </div>
+      <ul class="pm-up-list">
+        <li>おこづかい帳に記録するか、「きょうはつかっていない」を押すと、1日5回まで遊べます。</li>
+        <li>買いものに当たると、お金が飛んでいきます。</li>
+        <li>3,000円・6,000円・10,000円をこえると、アイコンがもらえます。もらったアイコンは、おこづかい帳の顔に使えます。</li>
+        <li>ゲームで集めたお金は、おさいふの金額には入りません。</li>
+      </ul>
+    </div>
+  </section>
 
   <!-- 紹介動画：YouTube の ID を下の PM_YOUTUBE に入れると表示（2026-12-14 ことりさん「YouTube にあげるから、あとでアドレス」） -->
   <section class="sf-sec" id="movie" hidden>
