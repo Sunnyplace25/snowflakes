@@ -3,7 +3,7 @@
   function get(s) { try { return s.getItem(KEY); } catch (e) { return null; } }
   function set(s) { try { s.setItem(KEY, '1'); } catch (e) {} }
   var look = location.hash === '#sw-pop';
-  if (!look && (window.SF_HOME_POPUP === 'np' || get(localStorage) || get(sessionStorage))) return;
+  if (!look && (window.SF_HOME_POPUP !== 'sw' || get(localStorage) || get(sessionStorage))) return;
   window.SF_HOME_POPUP = 'sw';
   var st = document.createElement('style');
   st.textContent = '#sw-pop{position:fixed;inset:0;margin:auto;width:min(420px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:1px solid rgba(249,168,212,.45);border-radius:20px;background:#101927;color:#f8fafc;text-align:center;overflow:auto;scrollbar-width:none}#sw-pop::backdrop{background:rgba(8,13,24,.84)}' +

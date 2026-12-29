@@ -589,14 +589,17 @@
 /* 2026-12-15 ことりさん「Aにするかぁ」：占いのあとのお知らせは、Sweet Encore と おこづかい帳 を開くたびに交互に 1 つだけ */
 (function () {
   var seOn = Date.now() < Date.parse('2027-01-01T00:00:00+09:00'), pmOn = Date.now() < Date.parse('2027-02-01T00:00:00+09:00');
-  var turn = 0; try { turn = +(localStorage.getItem('sf_home_popup_turn') || 0) || 0; } catch (e) {}
+  var turn = 0; try { turn = +(localStorage.getItem('sf_home_popup_turn_1229') || 0) || 0; } catch (e) {}
   /* 2026-12-27 ことりさん「トップのポップアップにもだしてほしい」：MIXNEST を足して、出ているものを順番に 1 つずつ */
-  var mxOn = Date.now() < Date.parse('2027-02-01T00:00:00+09:00'), on = [seOn && 'se', mxOn && 'mx', pmOn && 'pm'].filter(Boolean);
+  var mxOn = Date.now() < Date.parse('2027-02-01T00:00:00+09:00'), swOn = true;
+  /* 2026-12-29 ことりさん「順番に出してね」：ミニゲーム → SWEETs（リンクを押すまで）→ MIXNEST → Sweet Encore。中身は sweets/top-pop.js ほか */
+  try { swOn = !localStorage.getItem('sf_sweets_renewal_popup'); } catch (e) {}
+  var on = [pmOn && 'pm', swOn && 'sw', mxOn && 'mx', seOn && 'se'].filter(Boolean);
   window.SF_HOME_POPUP = on.length ? on[turn % on.length] : '';
-  try { localStorage.setItem('sf_home_popup_turn', String(on.length ? (turn + 1) % on.length : 0)); } catch (e) {}
+  try { localStorage.setItem('sf_home_popup_turn_1229', String(on.length ? (turn + 1) % on.length : 0)); } catch (e) {}
 })();
 </script>
-<script src="sweets/top-pop.js" data-href="sweets/"></script>
+<script src="sweets/top-pop.js?v=20261229" data-href="sweets/"></script>
 <style>
   #sweet-encore-popup, #pocket-money-popup, #mixnest-popup {
     position: fixed;
@@ -630,6 +633,10 @@
   }
   #sweet-encore-popup .se-pop-lead { margin: -2px 16px 18px; color: #dbe7f5; font-size: 14px; line-height: 1.8; letter-spacing: .03em; }
   #pocket-money-popup .se-pop-lead, #mixnest-popup .se-pop-lead { margin: 0 16px 18px; color: #dbe7f5; font-size: 14px; line-height: 1.8; letter-spacing: .03em; }
+  #pocket-money-popup .pm-pop-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: #101927; }
+  #pocket-money-popup .pm-pop-shots img { max-height: 46vh; object-fit: cover; object-position: center 30%; }
+  #pocket-money-popup a.pm-pop-go { margin-bottom: 4px; border-color: #c5e0ff; background: #c5e0ff; color: #101927; font-weight: 700; text-decoration: none; }
+  #pocket-money-popup a.pm-pop-how { display: flex; width: max-content; margin: 0 auto 12px; border: 0; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
   #sweet-encore-popup :focus-visible, #pocket-money-popup :focus-visible, #mixnest-popup :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 </style>
 <dialog id="sweet-encore-popup" aria-labelledby="sweet-encore-popup-title">
@@ -693,29 +700,31 @@
   <form method="dialog">
     <button type="submit" aria-label="閉じる">×</button>
   </form>
-  <img data-src="img/games/pocket-money.webp" width="1200" height="750" alt="">
-  <h2 id="pocket-money-popup-title">スノフレのおこづかい帳</h2>
-  <p class="se-pop-lead">推しといっしょに、ちょきん。<br>目標を達成すると、新しい曲がひらきます</p>
-  <a href="game/pocket-money/">使い方を見る</a>
+  <!-- 2026-12-29 ことりさん「アップデートミニゲームのHPポップも作って誘導してね」 -->
+  <div class="pm-pop-shots"><img data-src="img/games/pocket-money-coin-title.webp" width="720" height="1000" alt="小銭キャッチのタイトル画面"><img data-src="img/games/pocket-money-coin-play.webp" width="720" height="1000" alt="小銭キャッチのプレイ画面"></div>
+  <h2 id="pocket-money-popup-title">ミニゲームで遊べます</h2>
+  <p class="se-pop-lead">「スノフレのおこづかい帳」に<br>「小銭キャッチ」が入りました。<br>記録をつけた日は、5回まで遊べます。</p>
+  <a class="pm-pop-go" href="pocket-money/">おこづかい帳をひらく</a>
+  <a class="pm-pop-how" href="game/pocket-money/">使い方を見る</a>
 </dialog>
 <script>
 (function () {
   if (window.SF_HOME_POPUP !== 'pm') return;
   const popup = document.getElementById('pocket-money-popup');
   if (typeof popup.showModal !== 'function') return;
-  const storageKey = 'sf_pocket_money_popup_closed';
+  const storageKey = 'sf_pocket_money_popup_game_closed';
   try { if (sessionStorage.getItem(storageKey) === '1') return; } catch {}
   const remember = function () { try { sessionStorage.setItem(storageKey, '1'); } catch {} };
-  const track = function (name) { if (typeof gtag === 'function') gtag('event', name, { campaign: 'pocket_money', source: 'homepage_popup' }); };
+  const track = function (name) { if (typeof gtag === 'function') gtag('event', name, { campaign: 'pocket_money_game', source: 'homepage_popup' }); };
   popup.addEventListener('close', remember);
-  popup.querySelector('a').addEventListener('click', function () { track('popup_click'); remember(); });
+  popup.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { track('popup_click'); remember(); }); });
   popup.addEventListener('click', function (event) {
     if (event.target !== popup) return;
     const b = popup.getBoundingClientRect();
     if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) popup.close();
   });
   document.addEventListener('sf:daily-oracle-finished', function () {
-    const image = popup.querySelector('img'); image.src = image.dataset.src;
+    popup.querySelectorAll('img').forEach(function (image) { image.src = image.dataset.src; });
     popup.showModal(); track('popup_view');
   }, { once: true });
 })();
