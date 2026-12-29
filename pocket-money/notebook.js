@@ -52,13 +52,14 @@ function readKey(key) { try { return JSON.parse(localStorage.getItem(key)) || {}
 // その人のアイコンだけを、その人の顔に使う（2026-12-28 ことりさん「推しキャラ選択とアイコンがちぐはぐになる」）
 function iconOf(who) {
   const name = readKey(iconKey)[who], at = ICONS[who].indexOf(name)
+  if (isStamp(name)) return stampWho(name) === who && ownedStamps().some(item => item[0] === name) ? name : ''
   return at >= 0 && readKey('snowflakes-coin-catch-icons')[who]?.[at] ? name : ''
 }
 function showIcon() {
   const favorite = $('portrait').dataset.character, name = iconOf(favorite)
-  $('portrait').classList.toggle('special', !!SPECIAL[name]) // ノーマルは丸・シークレットだけ四角で絵を全部見せる（12/28 ことりさん）
+  $('portrait').classList.toggle('special', !!bigIcon(name)) // ノーマルは丸・シークレットだけ四角で絵を全部見せる（12/28 ことりさん）
   $('portrait').classList.toggle('full', /3$/.test(name || '')) // 1万円の絵は端が切れているので、丸いっぱいに広げる
-  $('favorite-image').src = assetUrl(SPECIAL[name] ? 'game/' + SPECIAL[name] : name ? 'game/i_' + name + '.webp' : 'face_' + favorite + '.webp')
+  $('favorite-image').src = assetUrl(bigIcon(name) ? 'game/' + bigIcon(name) : name ? 'game/i_' + name + '.webp' : 'face_' + favorite + '.webp')
 }
 // 推しは選んだその場で決まる（名前や目標の書きかけには触らない）
 function setFavorite(who) {
@@ -133,6 +134,39 @@ function showIcons() {
     row.append(element('strong', label), ...cells)
     return row
   }))
+}
+// スタンプ（2026-12-29 ことりさん「スタンプギャラリーとか 条件満たしたらスタンプの画像もコレクションできる」）
+// アイコンが 9 つ（三人とも 3,000円・6,000円・10,000円）そろうと始まる。そこから、月曜から日曜までに 3 日つけた週に 1 枚（ことりさん「１しゅうかんに１かいでいいかなぁ」）
+// だれでも 0 枚から始まる（ことりさん「いきなりすたんぷはいったらだめ」「スタンプは０から」）。シークレットの 3 枚は 18 枚のあと、ゲームで見つけた分だけ週に 1 枚入る
+const STAMPS = [['up_hinata', 'おこづかいUP！'], ['up_kouta', '悪くない'], ['up_hayate', '残るもんってさ、だいたい後から効いてくるんだよ'], ['dn_hinata', 'やりたいならやればいい'], ['dn_hayate', '俺、今、結構幸せだわ'], ['rest_hinata', 'んじゃ、一旦休憩'], ['sp_hinata', 'それ込みでも、いい日だろ'], ['sp_kouta', 'わかるやつにだけ、届けばいい'], ['sp_hayate', '守りたい方を、ちゃんと守る'], ['st_mikoto', 'お手伝いがんばるね'], ['st_yuuki', '目標まであとすこし'], ['st_hikari', 'おこづかいほしいな'], ['st_rin', '悪いクセだね'], ['st_kouta', '急いで選ばなくて、いいんじゃないかな'], ['st_hinata', '必要だと思った時が、タイミングだろ'], ['st_hayate', 'それで十分だろ'], ['st2_kouta', 'ちゃんと一日が終わった感じする'], ['st_akari', 'がんばったね']]
+const SECRET_STAMPS = { hinata: ['sc_hinata', '別に'], kouta: ['dn_kouta', 'ゆっくりでいいか'], hayate: ['sc_hayate', '……ポテト、ひとつちょうだい'] }
+// スタンプもおさいふの顔にできる（ことりさん「スタンプもアイコンにできるようにする？」）。家族は、アイコンと同じ組の推しに合わせる
+const STAMP_FAMILY = { st_mikoto: 'hinata', st_yuuki: 'kouta', st_akari: 'kouta', st_hikari: 'hayate', st_rin: 'hayate' }
+const stampWho = name => STAMP_FAMILY[name] || name.split('_')[1]
+const isStamp = name => !!name && [...STAMPS, ...Object.values(SECRET_STAMPS)].some(item => item[0] === name)
+const bigIcon = name => SPECIAL[name] || (isStamp(name) ? name + '.webp' : '')
+const WEEK_DAYS = 3 // 1 週間にこの日数つけると、その週の 1 枚
+const stampKey = 'snowflakes-pocket-money-stamps'
+const readStamps = () => { const saved = readKey(stampKey); return { days: Array.isArray(saved.days) ? saved.days : null, seen: Array.isArray(saved.seen) ? saved.seen : [] } }
+const writeStamps = value => { try { localStorage.setItem(stampKey, JSON.stringify(value)) } catch {} }
+// 数えるのは、この機能が入ってから実際につけた日だけ（ことりさん「きょうから数える機能でいいよ」）。前の日付をまとめて入れても増えない
+const plainIcons = () => { const got = readKey('snowflakes-coin-catch-icons'); return Object.keys(ICONS).reduce((sum, who) => sum + [0, 1, 2].filter(i => got[who]?.[i]).length, 0) }
+const weekOf = key => { const [y, m, d] = key.split('-').map(Number), date = new Date(y, m - 1, d); date.setDate(date.getDate() - (date.getDay() + 6) % 7); return dateKey(date) } // その週の月曜日
+const goodWeeks = () => { const weeks = {}; stampDays().forEach(day => { const week = weekOf(day); weeks[week] = (weeks[week] || 0) + 1 }); return Object.values(weeks).filter(count => count >= WEEK_DAYS).length }
+const stampsOpen = () => plainIcons() >= 9
+const stampCount = () => Math.min(STAMPS.length, goodWeeks())
+function stampDays() {
+  return readStamps().days || []
+}
+function addStampDay() {
+  if (!stampsOpen()) return
+  const days = stampDays(), now = dateKey(new Date())
+  if (!days.includes(now)) writeStamps({ ...readStamps(), days: [...days, now] })
+}
+function ownedStamps() {
+  if (!stampsOpen()) return []
+  const got = readKey('snowflakes-coin-catch-icons')
+  return [...STAMPS.slice(0, stampCount()), ...Object.keys(SECRET_STAMPS).filter(who => got[who]?.[3]).map(who => SECRET_STAMPS[who]).slice(0, Math.max(0, goodWeeks() - STAMPS.length))]
 }
 function showFavorite(person) {
   const favorite = Object.hasOwn(people, person) ? person : 'hinata'
@@ -536,9 +570,9 @@ function render() {
   $('calendar').hidden = $('records').hidden = page !== 'calendar'
   $('report').hidden = page !== 'report'
   $('categories').hidden = page !== 'categories'
-  $('settings').hidden = $('icons').hidden = page !== 'settings'
+  $('settings').hidden = $('icons').hidden = $('stamps').hidden = page !== 'settings'
   if (page === 'settings') showIcons()
-  else $('icons').open = false
+  else $('icons').open = $('stamps').open = false
   document.querySelectorAll('[data-page]').forEach(button => {
     if (button.dataset.page === page) button.setAttribute('aria-current', 'page')
     else button.removeAttribute('aria-current')
@@ -769,9 +803,59 @@ function showGame() {
 }
 function openGame() {
   if (!gameDay()) try { localStorage.setItem(gameKey, JSON.stringify({ d: dateKey(new Date()), n: 0 })) } catch {}
+  addStampDay()
   showGame()
+  announceStamps()
 }
-$('game-none').onclick = () => { openGame(); $('game-link').focus() }
+$('game-none').onclick = () => { openGame(); if (!$('stamp-view').open) $('game-link').focus() }
 window.addEventListener('pageshow', showGame)
 document.addEventListener('visibilitychange', () => { if (!document.hidden) showGame() })
 showGame()
+function openStamp([name, words], title) {
+  $('stamp-title').textContent = title
+  $('stamp-title').hidden = !title
+  $('stamp-image').src = assetUrl('game/' + name + '.webp')
+  $('stamp-image').alt = words
+  const who = stampWho(name), using = who === favoriteOf() && iconOf(who) === name
+  $('stamp-who').textContent = who === favoriteOf() ? '' : '推しキャラも' + people[who] + 'に替わります。'
+  $('stamp-use').disabled = using
+  $('stamp-use').textContent = using ? 'いまのおさいふの顔です' : 'おさいふの顔にする'
+  $('stamp-use').onclick = () => {
+    $('stamp-view').close()
+    chooseIcon(who, name)
+    showStamps()
+    closeIcons()
+  }
+  if (!$('stamp-view').open) $('stamp-view').showModal()
+}
+function showStamps() {
+  const owned = ownedStamps(), names = owned.map(item => item[0])
+  const icons = plainIcons(), found = Object.keys(SECRET_STAMPS).filter(who => readKey('snowflakes-coin-catch-icons')[who]?.[3]).length
+  const now = new Date(), days = stampDays(), week = weekOf(dateKey(now)), need = WEEK_DAYS - days.filter(day => weekOf(day) === week).length
+  const left = 7 - (now.getDay() + 6) % 7 - (days.includes(dateKey(now)) ? 1 : 0) // 今週、これから記録できる日
+  const guide = owned.length >= STAMPS.length + found ? '' : need <= 0 ? '今週のスタンプはもらいました。' : need > left ? 'つぎは月曜日から数えます。' : '今週のスタンプまで、あと' + need + '日です。'
+  $('stamp-next').textContent = stampsOpen() ? '1週間に3日記録すると、スタンプが1枚もらえます。' + (guide && '\n' + guide) : 'アイコンが9つそろうと、スタンプを集められます。いまは' + icons + 'つです。'
+  // シークレットの 3 枚も、はじめから影で出す（ことりさん「シークレットもかげだそうか」）
+  $('stamp-list').replaceChildren(...[...STAMPS, ...Object.values(SECRET_STAMPS)].map((item, i) => {
+    const button = document.createElement('button'), image = document.createElement('img'), ok = names.includes(item[0])
+    button.type = 'button'
+    button.disabled = !ok
+    button.setAttribute('aria-label', ok ? item[1] : (i < STAMPS.length ? 'スタンプ ' + (i + 1) : 'シークレットのスタンプ') + '（まだもらっていません）')
+    button.setAttribute('aria-pressed', String(ok && stampWho(item[0]) === favoriteOf() && iconOf(favoriteOf()) === item[0]))
+    image.src = assetUrl('game/' + item[0] + '.webp')
+    image.alt = ''
+    button.append(image)
+    button.onclick = () => openStamp(item, '')
+    return button
+  }))
+}
+// 新しいスタンプは、もらったときに 1 回だけ大きく見せる
+function announceStamps() {
+  showStamps()
+  const saved = readStamps(), owned = ownedStamps(), fresh = owned.filter(item => !saved.seen.includes(item[0]))
+  if (!fresh.length || document.querySelector('dialog[open]')) return
+  writeStamps({ ...saved, seen: owned.map(item => item[0]) })
+  openStamp(fresh[fresh.length - 1], fresh.length > 1 ? 'スタンプが' + fresh.length + '枚入りました！' : 'スタンプをもらいました！')
+}
+$('stamp-close').onclick = () => $('stamp-view').close()
+window.addEventListener('pageshow', announceStamps)
