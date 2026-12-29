@@ -82,6 +82,34 @@
     });
   }
 
+  // 小説の本編を読んで戻るともらえるもの（2026-12-29 ことりさん「傘は半分のままの本編よんだらもらえるように」「懐中時計はMoonVeilで」）
+  // 「読む」を押して 40 秒以上たってから戻ると、1回だけ。物語のプリズム（sweets/lines）と同じ品・同じ保存先なので二重には取れない
+  var STORY = {
+    n0327lw: { key: 'umbrella_hinata', img: 'item/umbrella_hinata.webp', name: 'ヒナタの折りたたみ傘', desc: 'ヒナタが常に鞄に入れている黒い折りたたみ傘\nかさばらない。それがいい。', color: '#93c5fd' },
+    n9832lr: { key: 'pocket_watch', img: 'item/pocket_watch.webp', name: '止まった懐中時計', desc: '銀色の古い懐中時計。\n針は、ある時刻を指したまま動かない。', color: '#c4b5fd' }
+  };
+  var STORY_GO = 'sf_story_reading', STORY_MIN = 40000;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="ncode.syosetu.com/"]'); if (!a) return;
+    var m = /syosetu\.com\/(n[0-9a-z]+)/.exec(a.href), it = m && STORY[m[1]]; if (!it) return;
+    try { localStorage.setItem(STORY_GO, JSON.stringify({ id: m[1], at: Date.now() })); } catch (x) {}
+  }, true);
+  function onStoryReturn() {
+    if (document.visibilityState !== 'visible') return;
+    var g, u; try { g = JSON.parse(localStorage.getItem(STORY_GO)); } catch (x) {}
+    if (!g || !STORY[g.id]) return;
+    if (Date.now() - g.at < 1500) return;   // 押した直後（まだ離れていない）
+    localStorage.removeItem(STORY_GO);
+    if (Date.now() - g.at < STORY_MIN) return;
+    try { u = JSON.parse(localStorage.getItem('sf_unlocked') || '[]'); } catch (x) { u = []; }
+    var it = STORY[g.id]; if (u.indexOf(it.key) >= 0) return;
+    u.push(it.key); localStorage.setItem('sf_unlocked', JSON.stringify(u));
+    if (window.gtag) gtag('event', 'story_gift', { item: it.key });
+    setTimeout(function () { showPopup(it); }, 600);
+  }
+  document.addEventListener('visibilitychange', onStoryReturn);
+  window.addEventListener('pageshow', onStoryReturn);
+
   document.addEventListener('visibilitychange', onReturn);
   global.SfReadingRewards = { ITEMS: ITEMS, watchQF: watchQF, showPopup: showPopup };
 })(window);
