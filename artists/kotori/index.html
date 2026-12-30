@@ -206,13 +206,40 @@
     <div class="profile-text" style="font-size:14px;line-height:1.9;text-align:center;">
       <p>山吹ことりは、小説・音楽・映像・ゲームを横断して創作活動を行うクロスメディアクリエイター。</p>
     </div>
-    <!-- ことりの絵（2026-12-30 ことりさん「そんな大々的じゃなくていい」「さりげないギャラリーみたいなかんじで」「大きさはさっきくらいで」）。見出しと文字なし -->
-    <div class="kv-gal"><img src="img/yamabuki-kotori-guitar.webp" alt="アコースティックギターを弾く山吹ことり" width="1280" height="720" loading="lazy" decoding="async"><img src="img/yamabuki-kotori-mixing.webp" alt="パソコンに向かい、曲の音を整える山吹ことり" width="1280" height="720" loading="lazy" decoding="async"></div>
+    <!-- MV「置いた音」の絵（2026-12-30 ことりさん「さりげないギャラリーみたいなかんじで」「数枚固定のカルーセルで」）。PC は3枚ずつ。自動では動かさない・拡大なし -->
+    <div class="kv-car" role="group" aria-label="MV「置いた音」の絵">
+      <button type="button" class="kv-btn kv-prev" aria-label="前の絵">‹</button>
+      <div class="kv-gal" tabindex="0">
+        <img src="img/yamabuki-kotori-guitar.webp" alt="アコースティックギターを弾く山吹ことり" width="1280" height="720" decoding="async">
+        <img src="img/oita-oto-01.webp" alt="朝の部屋で小説を書く山吹ことり" width="960" height="540" decoding="async">
+        <img src="img/oita-oto-02.webp" alt="アコースティックギターを弾くヒナタ" width="960" height="540" decoding="async">
+        <img src="img/oita-oto-03.webp" alt="並んでギターを弾くヒナタと山吹ことり" width="960" height="540" loading="lazy" decoding="async">
+        <img src="img/oita-oto-04.webp" alt="ドラムの前に座るハヤテ" width="960" height="540" loading="lazy" decoding="async">
+        <img src="img/oita-oto-05.webp" alt="ベースを弾くコウタ" width="960" height="540" loading="lazy" decoding="async">
+        <img src="img/oita-oto-06.webp" alt="パソコンで原稿を書く山吹ことり" width="960" height="540" loading="lazy" decoding="async">
+        <img src="img/oita-oto-07.webp" alt="光の境で手を合わせる山吹ことりとヒナタ" width="960" height="540" loading="lazy" decoding="async">
+        <img src="img/oita-oto-08.webp" alt="夜の部屋で曲を作る山吹ことり" width="960" height="540" loading="lazy" decoding="async">
+        <img src="img/yamabuki-kotori-mixing.webp" alt="パソコンに向かい、曲の音を整える山吹ことり" width="1280" height="720" loading="lazy" decoding="async">
+        <img src="img/oita-oto-09.webp" alt="楽譜と CD が置かれた、夜明け前の机" width="960" height="540" loading="lazy" decoding="async">
+      </div>
+      <button type="button" class="kv-btn kv-next" aria-label="次の絵">›</button>
+    </div>
+    <p class="kv-note">MV「置いた音」より。制作イメージです。</p>
     <style>
-      .kv-gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 960px; margin: 32px auto 0; }
-      .kv-gal img { display: block; width: 100%; height: auto; border-radius: 8px; }
-      @media (max-width: 640px) { .kv-gal { grid-template-columns: 1fr; } }
+      .kv-car { position: relative; max-width: 960px; margin: 32px auto 0; }
+      .kv-gal { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 8px; }
+      .kv-gal::-webkit-scrollbar { display: none; }
+      .kv-gal img { flex: 0 0 calc((100% - 24px) / 3); width: calc((100% - 24px) / 3); height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; scroll-snap-align: start; }
+      .kv-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; width: 36px; height: 36px; padding: 0 0 3px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: rgba(12,18,32,.72); color: #e2e8f0; font-size: 20px; line-height: 1; cursor: pointer; }
+      .kv-btn:hover { background: rgba(12,18,32,.95); }
+      .kv-prev { left: -18px; } .kv-next { right: -18px; }
+      .kv-note { margin: 12px 0 0; text-align: center; font-size: 12px; letter-spacing: .06em; color: #94a3b8; }
+      @media (max-width: 640px) { .kv-gal img { flex-basis: 82%; width: 82%; } .kv-prev { left: 6px; } .kv-next { right: 6px; } }
     </style>
+    <script>(() => { const g = document.querySelector('.kv-gal'); const go = (d) => {
+      const step = g.children[1].offsetLeft - g.children[0].offsetLeft, n = Math.max(1, Math.round(g.clientWidth / step)), end = g.scrollWidth - g.clientWidth;
+      g.scrollTo({ left: d > 0 && g.scrollLeft >= end - 4 ? 0 : d < 0 && g.scrollLeft <= 4 ? end : g.scrollLeft + d * n * step, behavior: 'smooth' }); };
+      document.querySelector('.kv-prev').onclick = () => go(-1); document.querySelector('.kv-next').onclick = () => go(1); })();</script>
     <div class="hero-actions" style="margin-top:28px;">
       <a class="pill" href="../../about/#profile">プロフィール・経歴（ABOUT）→</a>
       <a class="pill" href="../../creative-process/">制作理念・AI技術の活用について →</a>
