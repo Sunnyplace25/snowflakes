@@ -350,6 +350,21 @@
       </div>
 
       <div class="kf-line"><span class="kf-line-label kf-shipped">SHIPPED</span><hr></div>
+      <!-- 画像つきの紹介（2026-12-30 ことりさん） -->
+      <div class="kf-grid kf-pics">
+        <a class="kf-card has-pic" href="../../game/pocket-money/">
+          <img class="kf-pic" src="../../img/games/pocket-money.webp" alt="スノフレのおこづかい帳の画面" width="1200" height="750" loading="lazy" decoding="async">
+          <p class="kf-type">WEB APP</p>
+          <p class="kf-name">スノフレのおこづかい帳</p>
+          <p class="kf-desc">Snow flakes の3人といっしょにつける、おこづかい帳アプリ。推しが声をかけてくれて、ちょきんの目標を達成すると新しい曲がひらく。</p>
+        </a>
+        <a class="kf-card has-pic" href="https://sunnyplace25.github.io/taskpwa/" target="_blank" rel="noopener noreferrer">
+          <img class="kf-pic" src="img/task-app.webp" alt="スノフレのタスク管理アプリの画面と落ちゲー" width="1200" height="750" loading="lazy" decoding="async">
+          <p class="kf-type">WEB APP</p>
+          <p class="kf-name">タスク管理アプリ</p>
+          <p class="kf-desc">PWA対応のシンプルなタスク管理アプリ。スノフレ落ちゲーや限定ストーリーあり。地味にゲームにこだわっている。ぜひ遊んでほしい。</p>
+        </a>
+      </div>
       <div class="kf-grid">
         <a class="kf-card" href="../../game/oto/">
           <p class="kf-type">GAME</p>
@@ -381,22 +396,13 @@
           <p class="kf-name">サイト紹介デモ映像</p>
           <p class="kf-desc">Snow flakesってなに？を映像で伝えるページ。作ったけどほぼ使っていない。</p>
         </a>
-        <a class="kf-card" href="../../game/pocket-money/">
-          <p class="kf-type">WEB APP</p>
-          <p class="kf-name">スノフレのおこづかい帳</p>
-          <p class="kf-desc">Snow flakes の3人といっしょにつける、おこづかい帳アプリ。推しが声をかけてくれて、ちょきんの目標を達成すると新しい曲がひらく。</p>
-        </a>
-        <a class="kf-card" href="https://sunnyplace25.github.io/taskpwa/" target="_blank" rel="noopener noreferrer">
-          <p class="kf-type">WEB APP</p>
-          <p class="kf-name">タスク管理アプリ</p>
-          <p class="kf-desc">PWA対応のシンプルなタスク管理アプリ。スノフレ落ちゲーや限定ストーリーあり。地味にゲームにこだわっている。ぜひ遊んでほしい。</p>
-        </a>
       </div>
 
       <div class="kf-line"><span class="kf-line-label kf-planned">IN PROGRESS</span><hr></div>
-      <div class="kf-grid">
+      <div class="kf-grid kf-pics" style="margin-bottom:44px">
         <!-- 2026-12-27 ことりさん「リンクを横動画にして・紹介ページもリンクで」。紹介ページは予告版の ../../mixnest/ -->
-        <div class="kf-card">
+        <div class="kf-card has-pic">
+          <img class="kf-pic" src="../../mixnest/mixnest_screen.webp" alt="ミックスツール MIXNEST の画面" width="1600" height="900" loading="lazy" decoding="async">
           <span class="kf-badge" style="color:#93c5fd;border-color:rgba(147,197,253,0.35);">制作中</span>
           <p class="kf-type">TOOL</p>
           <p class="kf-name">MIXNEST</p>
@@ -455,6 +461,10 @@
     #factory a.kf-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.2); }
     #factory .kf-glow { border-color: rgba(var(--g), 0.45); box-shadow: 0 0 18px rgba(var(--g), 0.16), 0 0 40px rgba(var(--g), 0.07); }
     #factory .kf-card.is-archive { filter: grayscale(0.3); }
+    #factory .kf-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 14px; }
+    #factory .kf-pics .kf-pic { display: block; width: calc(100% + 40px); max-width: none; margin: -22px -20px 18px; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border-radius: 13px 13px 0 0; }
+    #factory .has-pic .kf-badge { background: rgba(10,16,30,0.85); }
+    @media (max-width: 620px) { #factory .kf-pics { grid-template-columns: 1fr; } }
     #factory .kf-type { font-family: 'Cormorant Garamond', serif; font-size: 10px; letter-spacing: 4px; color: #94a3b8; margin: 0 0 10px; }
     #factory .kf-name { font-size: 15px; color: #fff; font-weight: 300; line-height: 1.5; margin: 0 0 8px; }
     #factory .kf-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.85; margin: 0; }
