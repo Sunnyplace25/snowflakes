@@ -143,7 +143,7 @@
 
   var state = load();
   if (state && state.date === today()) {
-    if (state.flipped) notifyFinished();
+    notifyFinished();   // 2026-12-30：めくらずに閉じた日も、お知らせは出す
     return;
   }
   var idx = Math.floor(Math.random() * CARDS.length);
@@ -266,7 +266,7 @@
       document.removeEventListener('keydown', onKey);
       setTimeout(function() {
         el.style.display = 'none';
-        if (showAnnouncement && state.flipped) notifyFinished();
+        if (showAnnouncement) notifyFinished();
       }, 400);
       track('daily_oracle_close', { flipped: !!state.flipped });
     }
