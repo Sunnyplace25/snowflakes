@@ -206,27 +206,26 @@
     <div class="profile-text" style="font-size:14px;line-height:1.9;text-align:center;">
       <p>山吹ことりは、小説・音楽・映像・ゲームを横断して創作活動を行うクロスメディアクリエイター。</p>
     </div>
+    <!-- ことりの絵（2026-12-30 ことりさん「そんな大々的じゃなくていい」「さりげないギャラリーみたいなかんじで」「大きさはさっきくらいで」）。見出しと文字なし・押すと大きく -->
+    <div class="kv-gal"><a href="img/yamabuki-kotori-guitar.webp"><img src="img/yamabuki-kotori-guitar.webp" alt="アコースティックギターを弾く山吹ことり" width="1280" height="720" loading="lazy" decoding="async"></a><a href="img/yamabuki-kotori-mixing.webp"><img src="img/yamabuki-kotori-mixing.webp" alt="パソコンに向かい、曲の音を整える山吹ことり" width="1280" height="720" loading="lazy" decoding="async"></a></div>
+    <dialog class="kv-big" aria-label="山吹ことりの絵"><img alt=""></dialog>
+    <style>
+      .kv-gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 960px; margin: 32px auto 0; }
+      .kv-gal a { display: block; border-radius: 8px; overflow: hidden; opacity: .9; transition: opacity .25s; }
+      .kv-gal a:hover, .kv-gal a:focus-visible { opacity: 1; }
+      .kv-gal img { display: block; width: 100%; height: auto; }
+      .kv-big { border: 0; padding: 0; margin: auto; background: none; max-width: 94vw; max-height: 90vh; }
+      .kv-big::backdrop { background: rgba(5,9,18,.86); }
+      .kv-big img { display: block; max-width: 94vw; max-height: 90vh; border-radius: 8px; cursor: pointer; }
+      @media (max-width: 640px) { .kv-gal { grid-template-columns: 1fr; } }
+    </style>
+    <script>(() => { const d = document.querySelector('.kv-big'), m = d.querySelector('img'); if (!d.showModal) return;
+      document.querySelectorAll('.kv-gal a').forEach((a) => a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); m.src = a.href; m.alt = a.querySelector('img').alt; d.showModal(); }));
+      d.addEventListener('click', () => d.close()); })();</script>
     <div class="hero-actions" style="margin-top:28px;">
       <a class="pill" href="../../about/#profile">プロフィール・経歴（ABOUT）→</a>
       <a class="pill" href="../../creative-process/">制作理念・AI技術の活用について →</a>
     </div>
-  </section>
-
-  <!-- 2.2 ビジュアル（2026-12-30 ことりさん「ことりのページに入れて、検索に出るように」） -->
-  <section class="a-section" id="visual">
-    <span class="sec-label">VISUAL</span>
-    <h2 class="sec-title">山吹ことり ビジュアル</h2>
-    <div class="kv-grid">
-      <figure><img src="img/yamabuki-kotori-guitar.webp" alt="アコースティックギターを弾く山吹ことり" width="1280" height="720" loading="lazy" decoding="async"><figcaption>ギターを弾く</figcaption></figure>
-      <figure><img src="img/yamabuki-kotori-mixing.webp" alt="パソコンに向かい、曲の音を整える山吹ことり" width="1280" height="720" loading="lazy" decoding="async"><figcaption>音を整える</figcaption></figure>
-    </div>
-    <style>
-      .kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 960px; margin: 0 auto; }
-      .kv-grid figure { margin: 0; }
-      .kv-grid img { display: block; width: 100%; height: auto; border-radius: 12px; }
-      .kv-grid figcaption { margin-top: 10px; text-align: center; font-size: 13px; letter-spacing: .08em; color: #cbd5e1; }
-      @media (max-width: 640px) { .kv-grid { grid-template-columns: 1fr; gap: 26px; } }
-    </style>
   </section>
 
   <!-- 2.5 MIXNEST（2026-12-26 ことりさん「ミックスネストの開発もおおきく」） -->
