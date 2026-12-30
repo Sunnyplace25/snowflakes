@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://sunnyplace25.github.io/snowflakes/</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://sunnyplace25.github.io/snowflakes/"/>
@@ -49,9 +50,18 @@
   </url>
   <url>
     <loc>https://sunnyplace25.github.io/snowflakes/artists/kotori/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://sunnyplace25.github.io/snowflakes/artists/kotori/img/main.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sunnyplace25.github.io/snowflakes/artists/kotori/img/yamabuki-kotori-guitar.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sunnyplace25.github.io/snowflakes/artists/kotori/img/yamabuki-kotori-mixing.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://sunnyplace25.github.io/snowflakes/creative-process/</loc>
