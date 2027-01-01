@@ -184,14 +184,162 @@ function showProfile() {
 }
 // 2026-12-15 ことりさん「コウタはじゃんっていわない」：3人の口調で（本編の名言から）
 const lines = {
-  hinata: { hello: '今日のぶんも、書いとこうか。', plan: '目標まで、どうやって近づこうか。', goal: '目標、届いたな。', unlock: '目標、届いたな。「その時のために」、聴いてみて。' },
-  kouta: { hello: '書いとくか。ゆっくりでいいよ。', plan: '目標までのやり方、考えてみるか。', goal: '……達成か。悪くない。', unlock: '達成か。「その時のために」、聴けるようになった。' },
-  hayate: { hello: 'よし、今日もつけとこうぜ。', plan: '目標までどうする？ 作戦、決めとこうぜ。', goal: '目標達成！ やるな！', unlock: '目標達成！ 「その時のために」、聴けるようになったぞ！' },
+  hinata: { hello: '今日のぶんも、書いとこうか。', plan: '目標まで、どうやって近づこうか。', unlock: '目標、届いたな。「その時のために」、聴いてみて。' },
+  kouta: { hello: '書いとくか。ゆっくりでいいよ。', plan: '目標までのやり方、考えてみるか。', unlock: '達成か。「その時のために」、聴けるようになった。' },
+  hayate: { hello: 'よし、今日もつけとこうぜ。', plan: '目標までどうする？ 作戦、決めとこうぜ。', unlock: '目標達成！ 「その時のために」、聴けるようになったぞ！' },
 }
 function favoriteOf() { return Object.hasOwn(people, profile.favorite) ? profile.favorite : 'hinata' }
+// セリフ（2027-01-01 ことりさん「セリフ足したい」・ユトの案をもとに口調をそろえた）。[ヒナタ, コウタ, ハヤテ] の順
+const WHO = ['hinata', 'kouta', 'hayate']
+const TALK = {
+  in: {
+    hinata: ['お、やったな。', 'おこづかい、増えたな。何に使う？', 'ちょっと嬉しいよな。', '欲しいもの、近づいたな。', 'うまいもの、食べたいな。', '今日、いい日だな。', 'なんか、わくわくするな。', 'なんか買いに行く？', '……増えたな。', '俺まで嬉しくなってきた。'],
+    kouta: ['よかったな。', '楽しみが増えたな。', '少しずつでいいんだ。', 'また一歩、前進だな。', '大切に使えよ。', '嬉しいよな、こういうの。', '頑張ったな。', '楽しみに取っておくか。', '焦らなくていいからな。', 'それで十分だろ。'],
+    hayate: ['お、入ったな。', 'で、何に使うんだよ。', '今日、飯おごってくれんの？', 'こういうのさ、後から効いてくるんだよ。', '顔、にやけてないか？', '別に、今すぐ決めなくてもよくね？', 'なくす前に書いたの、正解だろ。', 'プリン、食いに行くか。', 'いいぞ、リズムできてきたな！', 'ヒナタには内緒にしとけよ。ひと口って言われるぞ。'],
+  },
+  out: {
+    hinata: ['いいもの、あった？', '何買ったの？', '嬉しいことに使えた？', '俺にも見せて。', 'たまには、いいよな。', '楽しかったなら、いいと思う。', 'なんか、俺も欲しくなってきた。', '今度、いっしょに買いに行く？', 'また、楽しいこと見つけような。', '今日もおつかれ。'],
+    kouta: ['満足できたか。', '大事にしろよ。', '楽しめたなら、いいな。', '欲しかったものか。', '自分へのごほうびか。', 'そういう日もあるさ。', '気に入ったなら、よかった。', '必要なものもあるからな。', 'また少しずつ貯めればいい。', '今日も、よく書いたな。'],
+    hayate: ['お、買ったな。', 'それ、当たりだった？', '使うときは使う。それでよくね？', '欲しかったんだろ。ならいいって。', '食いもんなら、ひとつちょうだい。', '楽しかったなら、元は取れてる。', '忘れないうちに書いたな。偉いぞ！', 'レシート、ポケットで丸まってない？', 'まあ、そういう日もあるって。', 'コウタなら、ここで一時間は迷ってる。'],
+  },
+  // ほめる：その日の最初の記録で 3 回に 1 回と、「きょうはつかっていない」を押したとき
+  praise: {
+    hinata: ['すごいな。', 'えらいな、ちゃんと書いてて。', 'やったな。', '俺も、いっしょに喜んでいい？', '頑張ってるの、わかるよ。', 'なんか、俺が嬉しい。', 'もっと褒めたいけど、言葉が出てこない。', '今日も会えて、嬉しい。', 'すごい。ほんとに、すごい。'],
+    kouta: ['頑張ったな。', 'よくやったな。', '大したもんだ。', 'ちゃんと見てるよ。', '自信持っていいぞ。', '今日は胸張っていい。', '今日もお疲れさん。', '誇っていいんだぞ。'],
+    hayate: ['お、やるじゃん！', '偉いぞ！', 'さすがだな！', 'なかなかやるなぁ。', 'いいぞ、その調子！', 'よしよし、上出来！', 'よーし、拍手！', '今日も満点！', '天才か？'],
+  },
+  // 続いた日（3・5・14・50・100 日）
+  keep: {
+    hinata: ['おめでとう。ちゃんと続いてるな。', '頑張ってるの、わかるよ。'],
+    kouta: ['積み重ねてきたな。', 'よく続けたな。'],
+    hayate: ['やればできるじゃん！', 'よーし、拍手！'],
+  },
+  goal: {
+    hinata: ['目標、届いたな。', '目標、届いたな。俺まで嬉しい。'],
+    kouta: ['……達成か。悪くない。', '目標、達成か。よく頑張ったな。'],
+    hayate: ['目標達成！ やるな！', 'よし！ 今日は祝おうぜ。'],
+  },
+}
+// 1 人 1 つのもの
+const ONCE = {
+  first: ['これから、よろしくな。', 'いっしょに続けていこうな。', 'お、来たな。まあ、気楽にやろうぜ。'],
+  day7: ['もう一週間、毎日会ってるな。', '一週間、よく続いたな。', '一週間か。やるなぁ。'],
+  day30: ['毎日会えて、嬉しい。', '一か月か。頑張ったな。', '一か月も続いたのか。偉いじゃん。'],
+  count100: ['え、100回？ すごいな。', 'ここまで続けたんだな。', '100回？ 俺、そんなに続いたのドラムくらいだわ。'],
+  back: ['あ、久しぶり。', 'おかえり。', 'お、生きてたか。'],
+  year: ['もう一年、いっしょにいるんだな。', '一年間、ありがとな。', 'もう一年か。早いな。'],
+  plus: ['あ、戻ってる。よかった。', '戻ったな。ちゃんと見てたからだ。', 'おかえり、黒字！ よくやった！'],
+  rare: ['……あ、歌詞思いついた。', 'コーヒー淹れるけど、飲むか。', '実は今、二人とも寝てる。'],
+}
+// 残高がマイナスのとき。4 番目と 6 番目は三人の掛け合い。最後のヒナタは、はじめてのときだけ
+const MINUS = [
+  ['あれ、計算合ってる？', '一度、確認してみるか。', 'おーい、赤字だぞ。'],
+  ['お金、どこいった？', 'ちょっと使いすぎたか？', 'おっと、マイナス突入。'],
+  ['え、足りないの？', '慌てなくていいからな。', '収入の入れ忘れじゃない？'],
+  ['……見なかったことにする？', '見なかったことにするな。', 'ヒナタみたいなことするなよ。'],
+  ['もう使えない？', '次の収入まで待つか。', '一旦ストップな。'],
+  ['なんとかなるかな。', 'まずは確認しよう。', 'なんとかするためのおこづかい帳だろ？'],
+  ['マイナスって、初めて見たかも。', 'どこか、記録が抜けてないか？', '電卓持ってくるか？'],
+]
+const AMOUNTS = [
+  [/^7{3,4}$/, ['ラッキーセブンだ。', '何かいいことあるかもな。', 'お前、運いいな。']],
+  [/^123$/, ['いち、に、さん。並んでる。', 'きれいに並んだな。', 'ワン、ツー、スリー……おい、四つ目は？']],
+  [/^1234$/, ['いち、に、さん……って、続いてる。', 'きれいに並んだな。', 'ワン、ツー、スリー、フォー！']],
+  [/^(39){1,2}$/, ['サンキュー、だって。', 'ありがとな。', 'どういたしまして。……俺じゃないか。']],
+  [/^2525$/, ['にこにこ、だな。', '……ふっ。', 'ほら、笑っとけ。']],
+  [/^4649$/, ['よろしく。', 'よろしくな。', 'こちらこそ。']],
+  [/^10000$/, ['おお、桁が違う。', 'ずいぶん大きいな。', 'お、でかいな。']],
+  [/^(\d)\1{2,}$/, ['あ、数字そろってる。', 'お、珍しいな。', 'お、揃ったな。こういうの好きだわ。']],
+  [/^(?=\d{3})(\d)(\d?)\d?\2\1$/, ['これ、逆から読んでも同じだ。', 'よく見ると、面白い数字だな。', '逆から読んでみ。……な？']],
+]
+// 季節（月日の始まり・終わり）。もらった／つかった
+const SEASONS = [
+  [101, 107, [['新年から、いいことあったな。', 'お年玉かな。すぐ決めなくていいと思う。'], ['いい一年の始まりだな。', 'お年玉か。少し残しとくと、あとで助かる。'], ['お年玉？ いいなあ、俺もう配る側だよ。', 'お、幸先いいな！']], [['いいもの、買えた？'], ['正月くらい、楽しんでいいだろ。'], ['福袋か？ 中身、あとで教えて。']]],
+  [207, 214, [['チョコも、もらえたらいいな。'], ['嬉しい贈り物だな。'], ['お返し、忘れると怖いぞ。']], [['甘いもの、食べたくなってきた。'], ['喜んでくれるといいな。'], ['それ、自分用だろ。わかる。']]],
+  [320, 331, [['春って、なんか始まりそうだよな。'], ['次の楽しみが増えたな。'], ['あったかくなると、財布もゆるむんだよな。']], [['春の買い物だな。'], ['新しい季節だもんな。'], ['花見だろ。で、花は見た？']]],
+  [401, 410, [['最初の一歩だな。'], ['ここから少しずつだな。'], ['最初くらい、ちょっと残しとこうぜ。']], [['新しいものって、嬉しいよな。'], ['大切に使えよ。'], ['新しいのって、無駄に触るよな。']]],
+  [429, 506, [['どこか、行けそう？'], ['楽しみが増えたな。'], ['休みの前に入るの、強いな。']], [['楽しかった？'], ['いい思い出になったか。'], ['遊んだ？ じゃあ明日は寝とけ。']]],
+  [601, 615, [['雨の日にも、いいことあるんだな。'], ['ちょっと気分が晴れたな。'], ['雨でも、これはテンション上がるわ。']], [['雨の日の楽しみも、いるよな。'], ['少し気分転換できたか。'], ['まさか、また傘買った？']]],
+  [720, 731, [['アイス、何個買えるかな。'], ['夏の楽しみが増えたな。'], ['夏休み終わるまで、もつか？']], [['夏、楽しんでるな。'], ['暑いし、無理するなよ。'], ['宿題は？……いや、聞かなかったことにする。']]],
+  [801, 815, [['祭り、行きたいな。'], ['屋台でも見て回るか。'], ['屋台三軒はいけるな。']], [['焼きそば、食べたいな。'], ['楽しめたなら、いいだろ。'], ['焼きそば？ ひと口ちょうだい。']]],
+  [915, 930, [['うまいもの、食べたいな。'], ['秋の楽しみに取っておくか。'], ['食欲の秋だろ。もう顔に書いてある。']], [['秋って、誘惑が多いよな。'], ['いい買い物だったか。'], ['うまかった？ そこ大事だろ。']]],
+  [1024, 1031, [['お菓子、買えるな。'], ['いいことあったな。'], ['仮装しないで稼いだのか。やるな。']], [['俺のお菓子は？'], ['……ヒナタにも買ってやるか。'], ['ヒナタに見つかる前に食えよ。']]],
+  [1115, 1130, [['あったかいもの、買えるな。'], ['冬に向けて心強いな。'], ['鍋だな。肉、多めで。']], [['あったかいの、買えた？'], ['暖かくして過ごせよ。'], ['あったかいのは正義だろ。']]],
+  [1218, 1225, [['サンタ、来た？'], ['嬉しいプレゼントだな。'], ['サンタ、仕事早いな。']], [['メリークリスマス。'], ['いいクリスマスをな。'], ['ケーキのいちご、最初に食う派？']]],
+  [1226, 1231, [['今年最後のごほうびかな。'], ['いい締めくくりだな。'], ['最後に決めてくるじゃん。']], [['今年も、いっぱい楽しんだな。'], ['一年間、お疲れさん。'], ['今年の分、これで締めな。……まだ買う？']]],
+]
+// 開いたときの挨拶
+const HELLOS = [
+  [101, 103, ['あけましておめでとう。今年も、いっしょに書いていこうか。', 'あけましておめでとう。今年も、ゆっくりやろう。', 'あけましておめでとう！ 今年もつけていこうぜ。']],
+  [210, 214, ['チョコ、買った？ それも書いとこうか。', 'チョコ、自分の分も買っていいと思う。', 'チョコ、誰にやるんだ？ 言わなくていいけど。']],
+  [401, 410, ['新しいノートみたいで、いいな。今日から書こうか。', '新しいこと、始まる頃か。無理すんなよ。', '新学期だな。ノート、名前書いた？']],
+  [720, 831, ['暑いな。アイス買ったら、書いとこうか。', '暑いから、飲み物代はけちるなよ。', '夏は財布、溶けるぞ。アイスといっしょに。']],
+  [1025, 1031, ['お菓子、もう買った？', 'お菓子、買いすぎてないか。まあ、いいけど。', 'お菓子の予算、決めた？ 俺は破る気しかない。']],
+  [1201, 1217, ['雪、降ってる？ あったかくして書こうか。', '寒いな。手、あっためてからでいいよ。', '寒いな。肉まん、買って帰ろうぜ。']],
+  [1218, 1225, ['プレゼント、誰にあげるか決めた？', 'プレゼントは、金額じゃないと思う。', 'プレゼント代、足りてるか？ 今ならまだ間に合う。']],
+  [1231, 1231, ['今年のぶん、ここまで書いたんだな。', '一年、よく続いたな。', '今年もおつかれ！ よくここまでつけたな。']],
+]
+const inSeason = list => { const now = new Date(), day = (now.getMonth() + 1) * 100 + now.getDate(); return list.find(([from, to]) => day >= from && day <= to) }
+const mine = list => list[WHO.indexOf(favoriteOf())]
+// セリフの覚え書き（この端末の中だけ）。days＝実際に開いてつけた日
+const talkKey = 'snowflakes-pocket-money-talk'
+const readTalk = () => { const saved = readKey(talkKey); return { ...saved, days: Array.isArray(saved.days) ? saved.days : [] } }
+const writeTalk = value => { try { localStorage.setItem(talkKey, JSON.stringify({ ...readTalk(), ...value })) } catch {} }
+// 記録の id の頭には、つけた時刻が入っている。前からの人も、そこから続いた日を数えられる
+function writtenDays() {
+  const days = new Set(readTalk().days), now = Date.now()
+  for (const entry of state.entries) {
+    const time = parseInt(String(entry.id).slice(0, 8), 36)
+    if (time > 1735657200000 && time <= now) days.add(dateKey(new Date(time)))
+  }
+  return days
+}
+const dayBefore = (key, count = 1) => { const [y, m, d] = key.split('-').map(Number); return dateKey(new Date(y, m - 1, d - count)) }
+function streak() {
+  const days = writtenDays()
+  let count = 0, day = dateKey(new Date())
+  while (days.has(day)) { count++; day = dayBefore(day) }
+  return count
+}
+// 同じセリフは続けて出さない
+function sayOne(pool) {
+  const last = readTalk().last
+  const rest = pool.filter(text => text !== last)
+  const text = (rest.length ? rest : pool)[Math.floor(Math.random() * (rest.length || pool.length))]
+  writeTalk({ last: text })
+  speak(favoriteOf(), text)
+}
+let chatTimers = []
+function sayMinus() {
+  const first = !readTalk().minusSeen, pool = MINUS.map((_, i) => i).filter(i => i < 6 || first || favoriteOf() !== 'hinata')
+  const index = first && favoriteOf() === 'hinata' ? 6 : pool[Math.floor(Math.random() * pool.length)]
+  writeTalk({ minusSeen: true, minusDay: dateKey(new Date()) })
+  if (index !== 3 && index !== 5) return speak(favoriteOf(), mine(MINUS[index]))
+  speak('hinata', MINUS[index][0])
+  chatTimers = [1, 2].map(i => setTimeout(() => say(WHO[i], MINUS[index][i]), i * 2600))
+}
+// 続いた日のお祝い。その日の最初の 1 回だけ
+function sayStreak() {
+  const count = streak()
+  if (count === 7) speak(favoriteOf(), mine(ONCE.day7))
+  else if (count === 30) speak(favoriteOf(), mine(ONCE.day30))
+  else if ([3, 5, 14, 50, 100].includes(count)) sayOne(TALK.keep[favoriteOf()])
+  else return false
+  return true
+}
 function greet() {
-  const favorite = favoriteOf()
-  speak(favorite, profile.goal && !profile.plan ? lines[favorite].plan : lines[favorite].hello)
+  const favorite = favoriteOf(), now = dateKey(new Date()), talk = readTalk(), days = [...writtenDays()].sort()
+  const latest = days[days.length - 1], season = inSeason(HELLOS)
+  const [y, m, d] = (days[0] || now).split('-').map(Number), year = dateKey(new Date(y + 1, m - 1, d))
+  if (days.length && !talk.year && now >= year && now <= dayBefore(year, -30)) {
+    writeTalk({ year: true })
+    speak(favorite, mine(ONCE.year))
+  } else if (latest && latest <= dayBefore(now, 7) && talk.backDay !== now) {
+    writeTalk({ backDay: now })
+    speak(favorite, mine(ONCE.back))
+  } else if (sum(state.entries) < 0 && talk.minusDay !== now) sayMinus()
+  else if (season && (!profile.goal || profile.plan || Math.random() < .5)) speak(favorite, mine(season[2]))
+  else speak(favorite, profile.goal && !profile.plan ? lines[favorite].plan : lines[favorite].hello)
 }
 let state = initial
 try {
@@ -236,29 +384,50 @@ function persist(next, error) {
     return false
   }
 }
-function speak(person, text) {
+function say(person, text, name = '') {
   $('speaker').textContent = people[person]
   $('speaker-image').src = assetUrl('chibi_' + person + '.webp')
-  $('speech').textContent = profile.nickname ? profile.nickname + '、' + text : text
+  $('speech').textContent = name + text
 }
-function react(entry, previousBalance) {
+// 「お、」「……」などで始まるセリフとひとりごとには、名前を付けない
+function speak(person, text) {
+  chatTimers.forEach(clearTimeout)
+  const alone = ONCE.rare.includes(text) || /^(……|お、|あ、|え、|おお、|おっと|おーい|よし|よーし)/.test(text)
+  say(person, text, profile.nickname && !alone ? profile.nickname + '、' : '')
+}
+// 出す順：はじめて・達成・続いた日 → マイナス・使いすぎ（なったときだけ） → 特別な金額 → ちょきん → 激レア → ほめる → 季節 → 通常
+function react(entry, previousBalance, isNew = true, isFirst = false) {
+  const favorite = favoriteOf(), now = dateKey(new Date()), firstToday = isNew && !readTalk().days.includes(now)
+  if (isNew) markDay()
   const entries = state.entries.filter(item => item.date.startsWith(entry.date.slice(0, 7) + '-'))
   const income = sum(entries.filter(item => item.kind === 'in'))
   const spending = -sum(entries.filter(item => item.kind === 'out'))
-  const balance = sum(state.entries)
-  if (entry.kind === 'in' && profile.goal && previousBalance < profile.goal && balance >= profile.goal) {
-    speak(favoriteOf(), lines[favoriteOf()].goal)
-  } else if (entry.kind === 'in' && balance >= 1000 && Math.floor(balance / 1000) > Math.floor(previousBalance / 1000)) {
-    speak('hayate', 'ちょきん、' + money(balance) + 'か。やるな！')
-  } else if (entry.kind === 'out' && income > 0 && spending > income) {
-    speak('kouta', '今月、使いすぎてるかもな。まとめ、見てみるか。')
-  } else if (entry.kind === 'out' && balance < 0) {
-    speak('kouta', 'おさいふ、マイナスになってる。いっしょに見てみるか。')
-  } else if (entry.kind === 'in') {
-    speak('hinata', 'おこづかい、増えたな。何に使う？')
-  } else {
-    speak('hayate', 'つかったぶん、ちゃんと書けてるな！')
+  const balance = sum(state.entries), monthKey = entry.date.slice(0, 7)
+  const amount = AMOUNTS.find(([pattern]) => pattern.test(String(entry.amount)))
+  const season = inSeason(SEASONS), seasonal = season ? mine(season[entry.kind === 'in' ? 2 : 3]).filter(text => text !== readTalk().last) : []
+  if (entry.kind === 'in' && profile.goal && previousBalance < profile.goal && balance >= profile.goal) return sayOne(TALK.goal[favorite])
+  if (balance < 0 && previousBalance >= 0) return sayMinus()
+  if (isFirst) return speak(favorite, mine(ONCE.first))
+  if (firstToday && sayStreak()) return
+  if (isNew && state.entries.length === 100 && !readTalk().count100) {
+    writeTalk({ count100: true })
+    return speak(favorite, mine(ONCE.count100))
   }
+  if (balance >= 0 && previousBalance < 0) return speak(favorite, mine(ONCE.plus))
+  if (entry.kind === 'out' && income > 0 && spending > income && readTalk().over !== monthKey) {
+    writeTalk({ over: monthKey })
+    return speak('kouta', '今月、使いすぎてるかもな。まとめ、見てみるか。')
+  }
+  if (amount) return speak(favorite, mine(amount[1]))
+  if (entry.kind === 'in' && balance >= 1000 && Math.floor(balance / 1000) > Math.floor(previousBalance / 1000) && Math.random() < 1 / 3) return speak('hayate', 'ちょきん、' + money(balance) + 'か。やるな！')
+  if (Math.random() < .02) return speak(favorite, mine(ONCE.rare))
+  if (firstToday && Math.random() < 1 / 3) return sayOne(TALK.praise[favorite])
+  if (seasonal.length && Math.random() < .5) return sayOne(seasonal)
+  sayOne(TALK[entry.kind][favorite])
+}
+function markDay() {
+  const now = dateKey(new Date()), days = readTalk().days
+  if (!days.includes(now)) writeTalk({ days: [...days, now] })
 }
 function renderCalendar(entries) {
   const [year, number] = monthParts()
@@ -634,7 +803,7 @@ form.onsubmit = event => {
   page = 'calendar'
   $('editor').close()
   render()
-  react(entry, previousBalance)
+  react(entry, previousBalance, !wasEditing, firstEntry)
   announceUnlock()
   if (!wasEditing) openGame()
 }
@@ -807,7 +976,7 @@ function openGame() {
   showGame()
   announceStamps()
 }
-$('game-none').onclick = () => { openGame(); if (!$('stamp-view').open) $('game-link').focus() }
+$('game-none').onclick = () => { markDay(); if (!sayStreak()) sayOne(TALK.praise[favoriteOf()]); openGame(); if (!$('stamp-view').open) $('game-link').focus() }
 window.addEventListener('pageshow', showGame)
 document.addEventListener('visibilitychange', () => { if (!document.hidden) showGame() })
 showGame()
