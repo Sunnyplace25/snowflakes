@@ -124,6 +124,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://sunnyplace25.github.io/snowflakes/artists/kotori/music/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://sunnyplace25.github.io/snowflakes/artists/kotori/music/yamabuki-kotori-music.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sunnyplace25.github.io/snowflakes/artists/kotori/novel/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://sunnyplace25.github.io/snowflakes/artists/kotori/novel/yamabuki-kotori-novel.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://sunnyplace25.github.io/snowflakes/creative-process/</loc>
     <lastmod>2026-10-26</lastmod>
     <changefreq>monthly</changefreq>
