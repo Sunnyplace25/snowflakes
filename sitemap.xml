@@ -106,6 +106,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://sunnyplace25.github.io/snowflakes/artists/kotori/profile/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://sunnyplace25.github.io/snowflakes/artists/kotori/profile/yamabuki-kotori-profile.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://sunnyplace25.github.io/snowflakes/creative-process/</loc>
     <lastmod>2026-10-26</lastmod>
     <changefreq>monthly</changefreq>
