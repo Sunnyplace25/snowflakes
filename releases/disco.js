@@ -116,6 +116,8 @@
       種類（type）・説明文（note）はデータに残すが表示しない。話タイトル（epTitle）は原作の正式名称を登録したものだけ出す。
       話数のない作品（短編・書籍）は label または作品名を出す。複数曲の作品ページでは、どの曲の話かを ♪ で併記する */
   function storiesLines(items) {
+    // from：この日時より前は出さない（2026-12-23 苦いプリン前後編は 2027-01-02 21:00 から）
+    items = (items || []).filter(function (s) { return !s.from || Date.now() >= Date.parse(s.from); });
     if (!items.length) return '';
     return '<ul class="dd-stories">' + items.map(function (s) {
       var work = s.series || 'Snow flakes';

@@ -133,6 +133,7 @@
   var news = [
     { date: '2026-12-29', category: 'game', title: '「スノフレのおこづかい帳」で、アイコンとスタンプがもらえるようになりました', url: 'game/pocket-money/#update' },
     { date: '2026-12-27', category: 'info', title: 'ミックスツール「MIXNEST」の予告ページを公開しました（2027年1月公開予定）', url: 'mixnest/' },
+    { date: '2026-12-19', category: 'story', title: 'Snow flakes 連載1周年記念｜幕間「苦いプリン」追加公開のお知らせ', url: 'stories/nigai-purin/' },
     { date: '2026-12-15', category: 'game', title: '「スノフレのおこづかい帳」を公開しました', url: 'game/pocket-money/' }
   ];
 

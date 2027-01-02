@@ -312,7 +312,7 @@
 それでも
 なぜか
 満ちていく`,
-      stories: [{ type: 'related', work: MAIN, ep: 80, epTitle: '幕間｜SWEETs', url: NOVEL + '80' }, { type: 'related', label: 'Snow flakes 短篇連作「ショーケースの前で恋をした」', url: '../stories/showcase/', internal: true }],  // 短篇連作へのリンク：2026-11-03 ユーザー指示（11-04 表記を「特集」→「Snow flakes 短篇連作」に。サイト内の表記にそろえる）
+      stories: [{ type: 'related', work: MAIN, ep: 80, epTitle: '幕間｜SWEETs', url: NOVEL + '80' }, { type: 'related', work: MAIN, ep: 182, epTitle: '幕間｜苦いプリン（前編）', url: NOVEL + '182', from: '2027-01-02T21:00:00+09:00' }, { type: 'related', work: MAIN, ep: 183, epTitle: '幕間｜苦いプリン（後編）', url: NOVEL + '183', from: '2027-01-02T21:00:00+09:00' }, { type: 'related', label: 'Snow flakes 短篇連作「ショーケースの前で恋をした」', url: '../stories/showcase/', internal: true }],  // 短篇連作へのリンク：2026-11-03 ユーザー指示（11-04 表記を「特集」→「Snow flakes 短篇連作」に。サイト内の表記にそろえる）
       // SCENE GALLERY（2026-11-01 登録・4枚。タイトル・制作メモはユーザーが指定するまで空欄。元画像名・登録日などは _サイト用対応表.json）
       // 並び（2026-11-02 ユーザー指示）：コウタ（赤髪）→ ヒナタ（黒髪）→ ハヤテ（金髪）→ カフェの場面
       gallery: [
@@ -1794,7 +1794,7 @@ In One Sky
     'shining': { title: 'Shining', artists: ['snowflakes'], isrc: 'QTAFA2665112',
       spotify: 'https://open.spotify.com/intl-ja/track/2uawZtc7JRE39MGGz9OMy2', apple: 'https://music.apple.com/jp/song/shining/6838063367', amazon: 'https://music.amazon.co.jp/tracks/B0HSM3DXWC',   // 2026-12-25 配信開始
       teaser: ['少しずつでいい', '君だけの音を　見つけよう'],   // 2026-11-26 ユーザー「すこしずつでいい から君だけの音を見つけようまで」
-      stories: [{ type: 'related', work: MAIN, ep: 355, epTitle: '幕間｜Shining', url: NOVEL + '355' }],   // 2026-11-26 ユーザー「シャイニングは幕間の話にリンク」
+      stories: [{ type: 'related', work: MAIN, ep: 357, epTitle: '幕間｜Shining', url: NOVEL + '357' }],   // 2026-11-26 ユーザー「シャイニングは幕間の話にリンク」
       lyrics: `朝のひかりが　君を呼んでる
 ほどける空に　手をのばした
 涙のあとに　残る気配を
@@ -1906,6 +1906,7 @@ In One Sky
       lineMusic: 'https://lin.ee/5MwdDVx',
       spotify: 'https://open.spotify.com/track/1ehCSxXy4yfVF0EUF50TAZ',
       amazon: 'https://music.amazon.co.jp/albums/B0HPGMNF4M?trackAsin=B0HPGRQVPC',
+      stories: [{ type: 'related', label: 'Snow flakes 連載1周年記念「苦いプリン」特設ページ', url: '../stories/nigai-purin/', internal: true }],
       // 歌詞（2026-10-28 ユーザー指定・原文のまま）
       lyrics: `苦いプリン　少し欠けたまま
 甘い匂いだけ　口元にまだ残ってる
@@ -2085,7 +2086,7 @@ In One Sky
       releaseDate: '2026-06-16', jacket: 'Discography/Little Snow.webp',
       spotify: 'https://open.spotify.com/intl-ja/album/5I4Ge2faqF3Yfk0YhnSxO7',
       amazon: 'https://music.amazon.co.jp/albums/B0H5L1R8L8?marketplaceId=A1VC38T7YXB528&musicTerritory=JP',
-      tracks: ['little-snow', 'oto-ga-kieru-made'],      stories: [{ type: 'related', work: MAIN, ep: 200, epTitle: '届く声', url: NOVEL + '200' }] },
+      tracks: ['little-snow', 'oto-ga-kieru-made'],      stories: [{ type: 'related', work: MAIN, ep: 202, epTitle: '届く声', url: NOVEL + '202' }] },
     { id: 'shunkan-ni-nokoru', title: '瞬間に残る', type: 'album', artists: ['snowflakes'], status: 'public',
       releaseDate: '2026-07-01', jacket: 'Discography/瞬間に残る.webp',
       spotify: 'https://open.spotify.com/intl-ja/album/1owH28KblGMMsC9AtQ5seZ',

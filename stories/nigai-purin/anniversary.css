@@ -1,0 +1,185 @@
+/* 苦いプリン 特設ページ（2026-12-19 作り直し）
+   上から「カラメル（苦い）→ カスタード（甘い）→ コーヒー → 手紙」と、プリンの断面のように降りていく */
+.pp {
+  --burnt: #7a3a12;     /* カラメル（12/19 明るく） */
+  --caramel: #a4521a;   /* カラメル */
+  --syrup: #f2a548;     /* とろけたシロップ */
+  --custard: #ffe6a0;   /* カスタード */
+  --cream: #fff8e6;     /* 卵の白 */
+  --coffee: #f3d9b1;    /* カフェオレ */
+  --ink: #4a2a14;       /* 明るい面の文字 */
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Shippori Mincho B1", "Yu Mincho", serif;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 2.05;
+  font-feature-settings: "palt" 0;
+}
+.pp *, .pp *::before, .pp *::after { box-sizing: border-box; }
+.pp a { color: inherit; }
+.pp a:focus-visible { outline: 2px solid var(--syrup); outline-offset: 4px; border-radius: 2px; }
+.pp p { margin: 0 0 1.15em; }
+.pp p, .pp h2, .pp li, .pp blockquote { word-break: auto-phrase; text-wrap: pretty; }   /* 12/19「字こぼれないように」：文節で折り返し、最後の行に 1〜2 文字だけ残さない */
+.pp h2 { margin: 0 0 1.1em; font-weight: 700; font-size: clamp(1.3rem, 2.6vw, 1.7rem); line-height: 1.6; letter-spacing: .04em; }
+
+/* ── ナビ ── */
+.pp-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem max(1.25rem, calc((100% - 72rem) / 2));
+  background: var(--burnt); color: #fff0d8;
+}
+.pp-nav div { display: flex; gap: clamp(.9rem, 3vw, 1.8rem); }
+.pp-nav div a { font: 600 .9rem "Cormorant Garamond", serif; letter-spacing: .08em; text-decoration: none; opacity: .85; }
+.pp-nav div a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.pp-wordmark { font: 600 clamp(1.25rem, 3vw, 1.6rem) "Cormorant Garamond", serif; text-decoration: none; white-space: nowrap; }
+
+/* ── ① カラメル（ヒーロー）── */
+.pp-hero { background: radial-gradient(120% 95% at 72% 8%, #e0914a 0%, #b9631f 38%, var(--burnt) 100%); color: #fff4e0; }
+.pp-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "figure tagline title" "foot foot foot";
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+  max-width: 72rem; margin: 0 auto;
+  padding: clamp(1.5rem, 4vh, 3rem) clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 2vw, 1.5rem);
+}
+.pp-title { grid-area: title; margin: 0; display: flex; flex-direction: column; gap: 1rem; writing-mode: vertical-rl; color: #fff1da; }
+.pp-title-main { font-weight: 800; font-size: clamp(3.6rem, min(8vw, 11.5vh), 7.4rem); line-height: 1; letter-spacing: .1em; }
+.pp-title-sub { font-weight: 600; font-size: clamp(1rem, 1.7vw, 1.25rem); letter-spacing: .5em; color: #ffe1a8; padding-top: .4em; }
+.pp-tagline { grid-area: tagline; writing-mode: vertical-rl; margin: 0; padding-top: 4.5em; font-size: clamp(1rem, 1.5vw, 1.15rem); letter-spacing: .3em; color: #fff0d6; }
+.pp-hero-figure { grid-area: figure; margin: 0; position: relative; width: min(100%, 46rem); justify-self: center; }   /* 12/19 絵を切らずに全部見せる（下のプリンまで） */
+.pp-hero-figure img { display: block; box-shadow: 0 26px 50px -26px rgba(60, 22, 4, .7); width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 46% 46% 6px 6px / 22% 22% 6px 6px; /* プリンの型の肩 */ }
+.pp-hero-foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .5rem; }
+.pp-anniversary { margin: 0; font-family: "Zen Kaku Gothic New", sans-serif; font-size: .9rem; letter-spacing: .12em; color: #ffe7c2; }
+
+/* カラメルが垂れる境目 */
+.pp-drip { display: block; width: 100%; height: clamp(44px, 7vw, 110px); margin-top: -1px; fill: var(--burnt); background: var(--custard); }
+
+/* ── ボタン ── */
+.pp-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: .5rem 1.4rem;
+  border: 1.5px solid currentColor; border-radius: 999px;
+  font-family: "Zen Kaku Gothic New", sans-serif; font-size: .92rem; font-weight: 500; letter-spacing: .06em;
+  text-decoration: none; transition: background-color .2s, color .2s;
+}
+.pp-button:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.pp .pp-button-syrup { background: #fff4dc; border-color: #fff4dc; color: #7a3a12; }
+.pp .pp-button-syrup:hover { background: #ffe1a8; border-color: #ffe1a8; color: #7a3a12; }
+
+/* ── ② カスタード ── */
+.pp-custard { background: linear-gradient(var(--custard) 0, #fff0c4 38%, var(--cream) 100%); padding-bottom: clamp(2rem, 5vw, 4rem); }
+.pp-block { width: min(100% - 2.5rem, 56rem); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.25rem) 0; }
+.pp-block + .pp-block { border-top: 1px dashed rgba(110, 56, 20, .28); }
+.pp-small { font-family: "Zen Kaku Gothic New", sans-serif; font-size: .82rem; letter-spacing: .1em; color: #8a5a32; margin-bottom: .8em; }
+.pp-small-light { color: #8a5a32; }
+
+.pp-notice h2 { font-size: clamp(1.25rem, 2.4vw, 1.55rem); }
+.pp-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em .9em; margin-top: 1.6em; padding: 1rem 1.25rem; background: rgba(255, 255, 255, .55); border-left: 4px solid var(--caramel); border-radius: 0 6px 6px 0; }
+.pp-date time { font-weight: 800; font-size: clamp(1.15rem, 2.4vw, 1.45rem); letter-spacing: .03em; color: var(--caramel); }
+.pp-date-note { flex-basis: 100%; font-family: "Zen Kaku Gothic New", sans-serif; font-size: .85rem; color: #7a5638; }
+
+/* 話の一覧：プリンの層 */
+.pp-layers { list-style: none; margin: 0 0 1em; padding: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 28px -18px rgba(58, 36, 23, .55); }
+.pp-layer > a, .pp-layer > div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr) auto; align-items: center; gap: .75rem; padding: .95rem 1.2rem; text-decoration: none; }
+.pp-no { font-family: "Zen Kaku Gothic New", sans-serif; font-size: .82rem; letter-spacing: .05em; opacity: .8; }
+.pp-ep { font-weight: 700; }
+.pp-state { font-family: "Zen Kaku Gothic New", sans-serif; font-size: .75rem; padding: .1rem .65rem; border-radius: 999px; border: 1px solid currentColor; }
+.pp-layer-plain { background: rgba(255, 255, 255, .6); color: #7b5c44; }
+.pp-layer-plain .pp-ep { font-weight: 500; }
+.pp-layer-plain > a:hover { background: #fff; }
+.pp-layer-bitter { background: var(--caramel); color: #fbe7c8; }
+.pp-layer-sweet { background: #f1cf7e; color: #4a2a12; }
+.pp-layer-bitter > a:hover { background: #7f4419; }
+.pp-layer-sweet > a:hover { background: #f5d892; }
+.pp-layer-plain + .pp-layer-plain, .pp-layer-plain + .pp-layer-bitter { border-top: 1px solid rgba(110, 56, 20, .12); }
+
+/* 「……一歩先」 */
+.pp-about-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(1.25rem, 4vw, 2.75rem); align-items: start; margin-bottom: .6em; }
+.pp-quote { margin: 0; display: flex; flex-direction: column; gap: .7rem; writing-mode: vertical-rl; }
+.pp-quote blockquote { margin: 0; font-weight: 800; font-size: clamp(1.7rem, 3.6vw, 2.3rem); letter-spacing: .18em; color: var(--caramel); }
+.pp-quote figcaption { font-family: "Zen Kaku Gothic New", sans-serif; font-size: .78rem; letter-spacing: .12em; color: #8a5a32; padding-top: 1.2em; }
+
+/* 画像の置き場所（ことりさんが新しく作る） */
+.pp-slot { display: grid; place-items: center; margin: 1.6rem 0 1.8rem; border: 1.5px dashed rgba(110, 56, 20, .4); border-radius: 10px; color: #9a6b44; font-family: "Zen Kaku Gothic New", sans-serif; font-size: .85rem; letter-spacing: .1em; background: rgba(255, 255, 255, .35); }
+.pp-slot-wide { aspect-ratio: 16 / 9; }
+/* Instagram のリール（12/19） */
+.pp-ig { display: flex; justify-content: center; margin: 1.6rem 0 1.8rem; }
+.pp .pp-ig .instagram-media { margin: 0 auto !important; min-width: 0 !important; width: 100% !important; max-width: 420px !important; border-radius: 14px !important; box-shadow: 0 16px 32px -22px rgba(58, 30, 10, .6) !important; }
+.pp-ig iframe { border-radius: 14px !important; }
+.pp-ig-fallback { display: block; padding: 2rem; text-align: center; font-family: "Zen Kaku Gothic New", sans-serif; font-size: .9rem; color: var(--caramel); }
+
+.pp-other { color: #6b4e38; font-size: 1rem; }
+/* 未公開作品の絵 3 枚（12/19）：雨のコンビニ → ソファ → ギター */
+.pp-other-art { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 1.5vw, 1rem); margin-top: 1.8rem; }
+.pp-other-art img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; box-shadow: 0 16px 32px -22px rgba(58, 30, 10, .7); }
+.pp-other-art img:nth-child(1) { object-position: 50% 15%; }
+.pp-other-art img:nth-child(2) { object-position: 60% 20%; }
+.pp-other-art img:nth-child(3) { object-position: 50% 30%; }
+.pp-trio { margin-top: 1.8rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); }   /* まん中のヒナタを大きく（12/19） */
+.pp-trio img { aspect-ratio: auto; height: clamp(13rem, 42vw, 24rem); }   /* 高さをそろえ、両側は縦長（2:3 くらい）にしてコウタの頭まで入れる */
+.pp-trio img { filter: brightness(1.22) contrast(.96) saturate(1.05); }   /* 12/19「画像暗いからな」：明るいページになじむよう少し明るく */
+.pp-trio img:nth-child(2) { filter: brightness(1.55) contrast(.92) saturate(1.05); }   /* もうひとつの未公開作品：左からハヤテ・ヒナタ・コウタ（12/19） */
+.pp-trio img:nth-child(1) { object-position: 50% 40%; }   /* ハヤテ（顔のアップに切り出し） */
+.pp-trio img:nth-child(2) { object-position: 62% 30%; }   /* ヒナタ（ソファ） */
+.pp-trio img:nth-child(3) { object-position: 30% 0%; }   /* コウタ（横顔・左右反転） */
+.pp-other h2 { font-size: clamp(1.15rem, 2.2vw, 1.4rem); }
+
+/* ── ③ コーヒー（テーマ曲）── */
+.pp-coffee { background: linear-gradient(160deg, #f6e1bf 0%, var(--coffee) 100%); color: var(--ink); }
+.pp-coffee-inner { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: clamp(1.75rem, 5vw, 4rem); align-items: center; max-width: 64rem; margin: 0 auto; padding: clamp(3rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 2.5rem); }
+.pp-jacket { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 24px 50px -24px rgba(90, 40, 10, .6); }
+.pp-coffee h2 { color: var(--burnt); }
+.pp-song-meta { font-family: "Zen Kaku Gothic New", sans-serif; font-size: .85rem; line-height: 1.9; color: #8a5a32; }
+.pp-song-lead { font-weight: 700; font-size: 1.12rem; color: var(--caramel); }
+.pp-player { display: block; width: 100%; max-width: 30rem; height: 80px; margin: 1.4em 0 0; border: 0; border-radius: 12px; }   /* Spotify のプレーヤー（12/19） */
+.pp-services { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.4em 0 1.6em; padding: 0; }
+.pp-services a { display: inline-flex; align-items: center; min-height: 40px; padding: .3rem 1rem; border: 1px solid rgba(122, 58, 18, .45); background: rgba(255, 255, 255, .5); border-radius: 999px; font-family: "Zen Kaku Gothic New", sans-serif; font-size: .85rem; text-decoration: none; }
+.pp-services a:hover { background: #fff; }
+.pp .pp-coffee .pp-button-syrup { background: var(--burnt); border-color: var(--burnt); color: #fff4dc; }
+.pp .pp-coffee .pp-button-syrup:hover { background: var(--caramel); border-color: var(--caramel); color: #fff; }
+
+/* ── ④ 手紙 ── */
+.pp-letter { border-radius: 14px !important; width: min(100% - 2.5rem, 50rem); margin: clamp(3rem, 7vw, 5rem) auto 0; padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 5vw, 3.25rem); background: #fffaf0; border-radius: 4px; box-shadow: 0 1px 0 rgba(58, 36, 23, .08), 0 18px 40px -28px rgba(58, 36, 23, .5); }
+.pp-signature { text-align: right; font-weight: 700; letter-spacing: .2em; margin: 2em 0 0; }
+
+/* シェア（12/19） */
+.pp-share { width: min(100% - 2.5rem, 46rem); margin: clamp(2.5rem, 6vw, 3.5rem) auto 0; text-align: center; }
+.pp-share-label { font-family: "Zen Kaku Gothic New", sans-serif; font-size: .85rem; letter-spacing: .12em; color: #8a5a32; margin: 0 0 .8rem; }
+.pp-share-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.pp .pp-share-btn { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 1.2rem; border: 1.5px solid var(--caramel); border-radius: 999px; background: #fff8ea; color: var(--burnt); font: 500 .9rem "Zen Kaku Gothic New", sans-serif; letter-spacing: .04em; text-decoration: none; cursor: pointer; }
+.pp .pp-share-btn:hover { background: var(--caramel); color: #fff; }
+.pp-share-toast { min-height: 1.4em; margin: .7rem 0 0; font-family: "Zen Kaku Gothic New", sans-serif; font-size: .85rem; color: var(--caramel); }
+.pp-end { padding-top: clamp(1.5rem, 4vw, 2.5rem) !important; }
+.pp-end { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; width: min(100% - 2.5rem, 46rem); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4rem) 0; }
+
+/* ── フッター ── */
+.pp-footer { background: var(--burnt); color: #ffe9c9; text-align: center; padding: 3rem 1.25rem 2.5rem; font-size: .95rem; }
+.pp-footer p { margin: 0 0 .4em; }
+.pp-footer-project { font: 600 .95rem "Cormorant Garamond", serif; letter-spacing: .1em; color: #ffd08a; }
+.pp-footer .pp-wordmark { display: inline-block; margin: .6rem 0 1.2rem; }
+.pp-footer-note { font-family: "Zen Kaku Gothic New", sans-serif; font-size: .72rem; line-height: 1.8; color: #f0cfa4; }
+
+/* ── スマホ ── */
+@media (max-width: 760px) {
+  .pp-hero-inner { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tagline title" "figure figure" "foot foot"; }
+  .pp-tagline { padding-top: 2.5em; justify-self: end; }
+  .pp-title-main { font-size: clamp(3.6rem, 17vw, 5.2rem); }
+  .pp-hero-foot { flex-direction: column; align-items: stretch; text-align: center; }
+  .pp-coffee-inner { grid-template-columns: 1fr; }
+  .pp-jacket { max-width: 18rem; margin: 0 auto; }
+  .pp-layer > a, .pp-layer > div { grid-template-columns: 4.4rem minmax(0, 1fr); }
+  .pp-state { grid-column: 2; justify-self: start; }
+  .pp-about-body { grid-template-columns: 1fr; }
+  .pp-quote { writing-mode: horizontal-tb; flex-direction: column; gap: .2rem; padding: .4rem 0 .4rem 1rem; border-left: 3px solid var(--caramel); }
+  .pp-quote figcaption { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pp * { transition: none !important; animation: none !important; } }
+
+/* 2026-12-23 テーマ曲に SWEETs を足した：2 つめの曲との間・関連エピソードの行 */
+.pp-coffee-inner + .pp-coffee-inner { padding-top: 0; }
+.pp-related { margin: 1.2em 0 0; font-size: .92rem; }
+.pp-related a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }

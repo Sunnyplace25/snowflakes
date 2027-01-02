@@ -66,34 +66,34 @@ window.SF_ARCS = [
     shorts: [{ title: 'Under tone', chara: 'kouta', note: '短篇', url: 'https://ncode.syosetu.com/n1628mq/' }],   // うさぎ編とスノーフレークス編の間の話（2026-11-07 ユーザー）
     songs: [], gallery: [] },
   { id: 'snowflakes', group: 'ch1', no: 8, title: 'スノーフレークス編', en: 'Snow flakes',
-    parts: [{ name: 'スノーフレークス編', from: 162, to: 188 }],
+    parts: [{ name: 'スノーフレークス編', from: 162, to: 190 }],
     kindle: null, lead: "仕事も生活も変わり、三人はそれぞれの場所で新しい選択を重ねていく。\n\nバンドが大きくなるほど、これまで当たり前だった関係にも変化が生まれる。\n\n守りたいものは何か。変えずにいたいものは何か。\n\nSnow flakesという名前のもとで、三人はもう一度、自分たちの音と向き合う。",
     shorts: [{ title: '出禁', chara: 'kouta', note: '短篇', url: 'https://ncode.syosetu.com/n1609mm/' },
       { title: 'もっとこわいこと', note: 'まだ、鳴っている 第8話', url: 'https://ncode.syosetu.com/n8678mk/8/' }],   // 2026-11-07 ユーザー：出禁のあと
     songs: [], gallery: [] },
   { id: 'hinata', group: 'ch1', no: 9, title: 'ヒナタ編', en: 'Hinata',
-    parts: [{ name: 'ヒナタ編', from: 189, to: 200 }],
+    parts: [{ name: 'ヒナタ編', from: 191, to: 202 }],
     kindle: null, lead: "ハヤテとコウタがそれぞれの人生を歩き始める中で、ヒナタにも向き合わなければならない想いがあった。\n\nずっと音にしてきたもの。言葉にできずにいたこと。\n\n三人で鳴らし続けてきた音と、ひとりの人間としての選択。\n\nSnow flakes第一章、最後の物語。", shorts: [{ title: '始まりのベース', chara: 'kouta', note: '短篇', url: 'https://ncode.syosetu.com/n5432lz/' }], songs: [], gallery: [] },
   { id: 'qf', group: 'qf', no: null, title: 'Quietly Falling', en: 'Quietly Falling',
-    parts: [{ name: 'Quietly Falling', from: 201, to: 289 }],
+    parts: [{ name: 'Quietly Falling', from: 203, to: 291 }],
     kindle: null, lead: "物語が終わっても、三人の日常は続いていく。\n\n本編のその先の、何気ない日々のひとこま。", instagram: true,
     shorts: [   // 「まだ、鳴っている」は話ごとに時期が違うので、いったん載せない（各話の時期が決まったら、編ごとに eps でその話だけ出せる）
       { title: '怖', note: 'まだ、鳴っている 第6話', url: 'https://ncode.syosetu.com/n8678mk/6/' },   // 2026-11-07 ユーザー
       { title: '音の鳴る石', note: '連載', url: 'https://ncode.syosetu.com/n5455ml/' }],
     songs: [], gallery: [] },
   { id: 'produce', group: 'mid', no: 10, title: 'プロデュース編', en: 'Produce',
-    parts: [{ name: 'プロデュース編', from: 290, to: 301 }],
+    parts: [{ name: 'プロデュース編', from: 292, to: 303 }],
     kindle: null, lead: "今度は、自分たちではない誰かのために曲を作る。\n\n新しい歌い手たちとの出会い。打ち合わせを重ね、言葉を選び、音を形にしていく時間。\n\n誰のための歌なのか。何を届けたいのか。\n\nSnow flakesが、音楽を作ることの新しい意味に触れていく物語。", shorts: [],
     songs: [{ title: '届く場所', jacket: 'Discography/towa_todoku_basho.webp', url: '../../../../releases/song.html?id=todoku-basho' },
       { title: '届く場所（MV）', mv: 'dhL9OJBSksE', embed: true }],   // TOWA（2026-11-07 ユーザー）。embed：ページの中で再生（2026-11-14 ユーザー）
     gallery: [] },
   { id: 'before-the-sound', group: 'mid', no: 0, title: 'Before the Sound', en: 'Before the Sound',
-    parts: [{ name: 'Before the Sound', from: 302, to: 309 }],
+    parts: [{ name: 'Before the Sound', from: 304, to: 311 }],
     kindle: null, lead: "まだSnow flakesという名前も、バンドも存在しなかった頃。\n\n幼いヒナタのそばには、小雪がいた。\n\n公園の音、古いカセット、初めて触れたギター。\n\n何気ない日々の中で、少年は少しずつ音楽と出会っていく。\n\nすべての音が鳴り始める前の、小さな物語。",
     shorts: [],
     songs: [], gallery: [] },
   { id: 'after-the-snow', group: 'ch2', no: 1, color: 'mikoto', title: 'After the Snow', en: 'After the Snow',
-    parts: [{ name: '前編', no: 11, from: 310, to: 355 }, { name: '後編', no: 12, from: 356, to: null }],   // no：編ごとのピル（After the Snow 前編＝11・後編＝12。2026-11-14 ユーザー）
+    parts: [{ name: '前編', no: 11, from: 312, to: 357 }, { name: '後編', no: 12, from: 358, to: null }],   // no：編ごとのピル（After the Snow 前編＝11・後編＝12。2026-11-14 ユーザー）
       // ep.356 から後編（2026-11-14 ユーザー）。to: null … 連載中（episodes.js の最後まで）
     kindle: null, lead: "音楽が特別なものではない家で\n三人の子どもたちは育った。\n\n誰かが教えたわけでもなく\n誰かに求められたわけでもない。\nただ、日常の中に音があった。\n\n遊びの延長のように触れた音は\n成長とともに、少しずつ重さを持ちはじめる。\n\n好きなままでいられるのか。\n距離を置きたくなる日は来るのか。\n\n三人は同じ場所にいながら\nそれぞれ違う角度で、音と向き合っていく。\n\n比べるためではなく\n同じである必要もなく。\n\n一度置いた音は、消えない。\n続けた時間も\n迷った時間も\n確かにそこに残る。\n\nこれは、三人がそれぞれの速度で\n音と生き方を探していく物語。", ongoing: true, shorts: [], songs: [], gallery: [],
     // 登場人物（2026-11-14 ユーザー）。img はこのフォルダからのパス、c は枠の色（hinata / kouta / hayate）

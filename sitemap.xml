@@ -218,4 +218,13 @@
   <url><loc>https://sunnyplace25.github.io/snowflakes/artists/amaoto-club/lyrics/kinou-made-no-oto/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://sunnyplace25.github.io/snowflakes/artists/amaoto-club/lyrics/nande-motenee-ndayo/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://sunnyplace25.github.io/snowflakes/artists/amaoto-club/lyrics/kigen-warui-nde/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url>
+    <loc>https://sunnyplace25.github.io/snowflakes/stories/nigai-purin/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://sunnyplace25.github.io/snowflakes/stories/nigai-purin/hero.webp</image:loc>
+    </image:image>
+  </url>
 </urlset>

@@ -607,6 +607,8 @@
     if (window.SF_HOME_POPUP === 'none') return;
     try { localStorage.setItem('sf_home_popup_day', JSON.stringify({ day: today, last: window.SF_HOME_POPUP === 'np' ? seen.last : window.SF_HOME_POPUP, np: window.SF_HOME_POPUP === 'np' })); } catch (e) {}
   }, { once: true });
+  /* 2026-12-19 ことりさん：2027-01-02 21:00〜01-17 は苦いプリンのお知らせを優先 */
+  var npNow = Date.now(); if (npNow >= Date.parse('2027-01-02T21:00:00+09:00') && npNow <= Date.parse('2027-01-17T23:59:59+09:00') && seen.day !== today && !seen.np) window.SF_HOME_POPUP = 'np';   // 1日おき（同じものを続けて出さない）
 })();
 </script>
 <script src="sweets/top-pop.js?v=20261229" data-href="sweets/"></script>
@@ -1134,6 +1136,49 @@ function closeTowaSpotifyPopup() {
 }
 </script>
 
+<!-- 苦いプリン Popup — 連載1周年記念の幕間（2027-01-02 21:00〜01-17 JST のみ表示・2026-12-19 ことりさん） -->
+<div id="nigai-purin-popup" role="dialog" aria-modal="true" aria-label="幕間 苦いプリン 追加公開"
+     style="display:none;position:fixed;inset:0;z-index:10003;background:rgba(36,19,10,0.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);align-items:center;justify-content:center;padding:16px;">
+  <div style="max-width:330px;width:100%;background:linear-gradient(#b9631f,#7a3a12);border-radius:22px;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(0,0,0,0.5);">
+    <button onclick="closeNigaiPurinPopup()" aria-label="閉じる"
+            style="position:absolute;top:10px;right:12px;background:rgba(0,0,0,0.45);border:none;color:#fff4e0;font-size:20px;line-height:1;width:32px;height:32px;cursor:pointer;border-radius:8px;z-index:2;">×</button>
+    <img id="nigai-purin-popup-img" src="" alt="夜の部屋のソファで、マグカップを持つ小雪と、ガラスのプリンを手に小雪を見て笑うヒナタ" width="330" height="412"
+         style="width:100%;height:auto;display:block;border-radius:46% 46% 0 0 / 18% 18% 0 0;">
+    <div style="padding:16px 20px 20px;color:#fff4e0;">
+      <p style="font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;font-size:11px;letter-spacing:2px;color:#ffe7c2;margin:0 0 6px;">Snow flakes 連載1周年記念</p>
+      <p style="font-family:'Shippori Mincho B1','Noto Serif JP',serif;font-size:21px;font-weight:700;letter-spacing:2px;margin:0 0 4px;">幕間｜苦いプリン</p>
+      <p style="font-family:'Noto Serif JP',serif;font-size:12px;letter-spacing:1px;color:#ffe1a8;margin:0 0 16px;">前編・後編　本編に追加公開しました</p>
+      <a href="stories/nigai-purin/" onclick="if(typeof gtag==='function')gtag('event','popup_click',{campaign:'nigai_purin_2027',source:'homepage_popup'});closeNigaiPurinPopup()"
+         style="display:flex;align-items:center;justify-content:center;background:#fff4dc;color:#7a3a12;text-decoration:none;font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;border-radius:100px;padding:12px 20px;">特設ページを見る</a>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  var START = new Date('2027-01-02T21:00:00+09:00').getTime();
+  var END   = new Date('2027-01-17T23:59:59+09:00').getTime();
+  if (Date.now() < START || Date.now() > END) return;
+  if (window.SF_HOME_POPUP !== 'np') return;
+  if (sessionStorage.getItem('sf_nigai_purin_closed') === '1') return;
+  var el = document.getElementById('nigai-purin-popup');
+  el.addEventListener('click', function(e) { if (e.target === el) closeNigaiPurinPopup(); });
+  /* 占い（今日のワンオラクル）のあとに出す。ほかのお知らせと同じ順番 */
+  document.addEventListener('sf:daily-oracle-finished', function () {
+    var img = document.getElementById('nigai-purin-popup-img');
+    if (img) img.src = 'stories/nigai-purin/hero.webp';
+    el.style.display = 'flex';
+    if (typeof gtag === 'function') gtag('event', 'popup_view', { campaign: 'nigai_purin_2027', source: 'homepage_popup' });
+    document.addEventListener('keydown', function npEsc(e) { if (e.key === 'Escape') { closeNigaiPurinPopup(); document.removeEventListener('keydown', npEsc); } });
+  }, { once: true });
+})();
+function closeNigaiPurinPopup() {
+  var el = document.getElementById('nigai-purin-popup');
+  if (!el || el.style.display === 'none') return;
+  el.style.display = 'none';
+  sessionStorage.setItem('sf_nigai_purin_closed', '1');
+}
+</script>
+
 <canvas id="snow"></canvas>
 
 <nav>
@@ -1260,6 +1305,16 @@ function sfShare(anchor) {
 <!-- Topics -->
 <section id="topics" style="padding:80px 24px;position:relative;z-index:1;background:rgba(255,255,255,0.02);">
   <p style="font-size:11px;letter-spacing:7px;color:var(--muted);text-align:center;margin-bottom:12px;font-family:'Cormorant Garamond',serif;">TOPICS</p>
+  <a class="pudding-topic" href="stories/nigai-purin/">
+    <span>Snow flakes 連載1周年記念</span>
+    <strong>幕間「苦いプリン」追加公開のお知らせ</strong>
+  </a>
+  <style>
+    .pudding-topic{display:grid;gap:.3rem;max-width:640px;margin:1rem auto 1.5rem;padding:.9rem 1.2rem;border:1px solid #81654e;border-radius:4px;background:#171827;color:#f6e3cb;text-align:center;text-decoration:none}
+    .pudding-topic span{color:#e9b677;font-size:.78rem}
+    .pudding-topic strong{font-weight:500}
+    .pudding-topic:hover,.pudding-topic:focus-visible{border-color:#e9b677}
+  </style>
   <h2 style="font-size:clamp(24px,3.5vw,34px);font-weight:300;color:white;text-align:center;margin-bottom:16px;font-family:'Noto Serif JP',serif;" data-i18n="topics-h2">最新情報</h2>
   <div style="text-align:center;margin-bottom:36px;">
     <button onclick="sfShare('topics')" title="シェアして❄ Snowをゲット" style="background:none;border:1px solid rgba(147,197,253,0.2);cursor:pointer;padding:6px 20px;border-radius:100px;font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:3px;color:#475569;transition:all 0.2s;" onmouseenter="this.style.color='#93c5fd';this.style.borderColor='rgba(147,197,253,0.5)'" onmouseleave="this.style.color='#475569';this.style.borderColor='rgba(147,197,253,0.2)'">↗ share</button>
@@ -1323,6 +1378,78 @@ function sfShare(anchor) {
 
   <!-- Sweet Encore 特設バナー（2026-11-28 ユーザー「デイリーの更新に特設バナー」「ショーケースの時と同じ」）。
        表示：11/29 0:00〜12/31 24:00（日本時間・11/29 前倒し）。連載 12/11〜12/25 毎日20時・全15話。状態は日付で自動 -->
+  <!-- 2026-12-25 ことりさん「スノフレの幕間(1/2)追加した日は 最新情報に作品ページだす」「7日間くらい」「いろはオレンジ カラメルっぽい」：2027-01-02 21:00〜01-09 21:00 だけ出す -->
+  <style>
+    #banner-nigai { display: none; max-width: 680px; margin: 0 auto 16px; }
+    #banner-nigai a { position: relative; display: block; overflow: hidden; border-radius: 20px; text-decoration: none; aspect-ratio: 16 / 9;
+      border: 1px solid rgba(224,164,88,0.55); box-shadow: 0 0 0 1px rgba(224,164,88,0.12), 0 10px 40px rgba(196,120,50,0.22); }
+    #banner-nigai img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+    #banner-nigai .bn-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 24px 18px; background: linear-gradient(to top, rgba(26,14,6,0.96) 0%, rgba(26,14,6,0.86) 55%, rgba(26,14,6,0.45) 82%, rgba(26,14,6,0) 100%); padding-top: 48px; }
+    #banner-nigai .bn-kind { font-size: 12px; letter-spacing: 2px; color: #f0b56a; margin: 0 0 4px; }
+    #banner-nigai .bn-title { font-family: 'Noto Serif JP', serif; font-size: clamp(22px, 4vw, 30px); font-weight: 400; color: #fff4e2; letter-spacing: .08em; margin: 0 0 8px; }
+    #banner-nigai .bn-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    #banner-nigai .bn-when { font-size: 14px; color: #f6dcb6; margin: 0; }
+    #banner-nigai .bn-go { font-size: 14px; padding: 5px 16px; border-radius: 999px; background: #e0a458; color: #2a1607; font-weight: 500; }
+    @media (max-width: 560px) {
+      #banner-nigai a { aspect-ratio: auto; border-radius: 16px; }
+      #banner-nigai img { position: static; aspect-ratio: 16 / 9; height: auto; display: block; }
+      #banner-nigai .bn-text { position: static; padding: 12px 16px 14px; background: #1c1008; }
+      #banner-nigai .bn-when, #banner-nigai .bn-go { font-size: 13px; }
+    }
+  </style>
+  <div id="banner-nigai">
+    <a href="stories/nigai-purin/">
+      <img src="stories/nigai-purin/hero.webp" alt="苦いプリン" loading="lazy">
+      <div class="bn-text">
+        <p class="bn-kind">Snow flakes 連載1周年記念｜幕間</p>
+        <p class="bn-title">苦いプリン</p>
+        <div class="bn-row">
+          <p class="bn-when">1月2日 21時 前編・後編 同時公開</p>
+          <span class="bn-go">作品ページへ →</span>
+        </div>
+      </div>
+    </a>
+  </div>
+  <!-- 2026-12-25 ことりさん「バナーで ep◯◯ 苦いプリン(前編)、(後編)もだしてほしい。7日間くらい(いまの青く光るやつみたいなイメージで)」：2027-01-02 21:00〜01-09 21:00。前編 ep.182・後編 ep.183（現行 181 と 182 の間に入る） -->
+  <style>
+    #nigai-eps { display: none; max-width: 680px; margin: 0 auto 16px; border-radius: 20px; padding: 26px 30px; position: relative; overflow: hidden;
+      background: rgba(224,164,88,0.05); border: 1px solid rgba(224,164,88,0.45); animation: nigaiGlow 3s ease-in-out infinite; }
+    #nigai-eps::before { content: ''; pointer-events: none; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(240,181,106,0.12) 0%, transparent 70%); }
+    @keyframes nigaiGlow { 0%,100% { box-shadow: 0 0 18px rgba(224,164,88,0.18), inset 0 0 12px rgba(224,164,88,0.05); } 50% { box-shadow: 0 0 34px rgba(224,164,88,0.38), inset 0 0 18px rgba(224,164,88,0.09); } }
+    #nigai-eps .ne-label { position: relative; font-family: 'Cormorant Garamond', serif; font-size: 10px; letter-spacing: 7px; color: #f0b56a; margin: 0 0 12px; }
+    #nigai-eps a { position: relative; display: flex; align-items: center; gap: 16px; padding: 12px 4px; text-decoration: none; border-top: 1px solid rgba(224,164,88,0.22); }
+    #nigai-eps a:first-of-type { border-top: none; }
+    #nigai-eps .ne-dot { width: 10px; height: 10px; border-radius: 50%; background: #f0b56a; flex-shrink: 0; box-shadow: 0 0 10px #f0b56a; animation: nigaiDot 2.2s ease-in-out infinite; }
+    @keyframes nigaiDot { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+    #nigai-eps .ne-ep { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: #f0b56a; letter-spacing: 1px; flex-shrink: 0; min-width: 3.6em; }
+    #nigai-eps .ne-title { flex: 1; min-width: 0; font-family: 'Noto Serif JP', serif; font-size: clamp(17px, 3.4vw, 22px); font-weight: 400; color: #fff1dc; letter-spacing: .06em; }
+    #nigai-eps .ne-go { color: #f0b56a; font-size: 20px; animation: arrowSlide 1.6s ease-in-out infinite; }
+    #nigai-eps a:hover .ne-title { color: #fff; }
+    #nigai-eps .ne-sub { position: relative; font-size: 12px; color: #e3c08f; letter-spacing: 2px; margin: 10px 0 0; }
+    @media (max-width: 560px) { #nigai-eps { padding: 20px 18px; } #nigai-eps a { gap: 12px; } }
+  </style>
+  <div id="nigai-eps">
+    <p class="ne-label">NEW EPISODES</p>
+    <a href="https://ncode.syosetu.com/n9009lo/182/" target="_blank" rel="noopener">
+      <span class="ne-dot"></span><span class="ne-ep">ep.182</span><span class="ne-title">苦いプリン（前編）</span><span class="ne-go">→</span>
+    </a>
+    <a href="https://ncode.syosetu.com/n9009lo/183/" target="_blank" rel="noopener">
+      <span class="ne-dot"></span><span class="ne-ep">ep.183</span><span class="ne-title">苦いプリン（後編）</span><span class="ne-go">→</span>
+    </a>
+    <p class="ne-sub">Snow flakes 幕間｜小説家になろうで読む</p>
+  </div>
+  <script>
+  (function () {
+    // ?preview=2027-01-02T21:30 のように付けると、その時刻の見え方を確かめられる（公開前の確認用）
+    var m = /[?&]preview=([^&]+)/.exec(location.search), base = m ? Date.parse(decodeURIComponent(m[1]) + (/[+Z]/.test(decodeURIComponent(m[1])) ? '' : '+09:00')) : null, start0 = Date.now();
+    function now() { return base ? base + (Date.now() - start0) : Date.now(); }
+    var A = Date.parse('2027-01-02T21:00:00+09:00'), B = Date.parse('2027-01-09T21:00:00+09:00');
+    function update() { var n = now(), vis = n >= A && n < B;
+      ['banner-nigai', 'nigai-eps'].forEach(function (id) { var e = document.getElementById(id); if (e) e.style.display = vis ? 'block' : 'none'; }); }
+    update(); setInterval(update, 60000);
+  })();
+  </script>
+
   <style>
     #banner-sweet { display: none; max-width: 680px; margin: 0 auto 16px; }
     /* 画像は夜のスタジオ（小雪）。文字は下側の暗い帯に載せる */
@@ -1747,6 +1874,8 @@ function sfShare(anchor) {
         new Date('2026-07-22T18:00:00'), // #240 18時公開
         new Date('2026-08-17T21:00:00'), // #268 同時2本
         new Date('2026-10-18T21:00:00'), // #330 同時2本（#329 譜面・#330 嬉しい日）
+        new Date('2027-01-02T21:00:00'), // 苦いプリン（前編）を 181 と 182 の間に入れる（全体が 1 話ふえる）
+        new Date('2027-01-02T21:00:00'), // 苦いプリン（後編）（同じく 1 話ふえる）。この日の本編のデイリーはおやすみ（12/30 ことりさん）
       ];
 
       // 更新なしの日（21時になっても話数を増やさない）
